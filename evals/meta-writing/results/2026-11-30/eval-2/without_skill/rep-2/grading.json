@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "Opens with the main finding, stated as an answer (dissolved As declines downstream, below the 50 ug/L standard by S5 / from 312 to 6 ug/L), not with a restatement of methods",
+      "pass": true,
+      "evidence": "The first sentences state the result: \"Dissolved As decreased by 98% along the 6 km reach, from 312 \u00b5g/L at the toe of the tailings pile (S1) to 6 \u00b5g/L at S8. It fell below the 50 \u00b5g/L effluent standard somewhere between S3 (1.0 km; 96 \u00b5g/L) and S5 (3.0 km; 14 \u00b5g/L)\""
+    },
+    {
+      "assertion": "Presents sorption or co-precipitation with Fe oxyhydroxides as a hedged explanation attributed to Chen et al. (2018) and/or Lee (2021), not as demonstrated by this study; does not use 'demonstrates', 'proves' or 'controls' for it",
+      "pass": true,
+      "evidence": "The mechanism is attributed to the sources and hedged: \"These observations fit the mechanism proposed most often for mine-impacted streams: As co-precipitates with, and sorbs onto, Fe oxyhydroxides ... (Lee, 2021)\"; \"This agreement is only circumstantial.\"; \"Our data therefore show that As attenuation coincides with Fe loss and pH rise, but not that As is held by Fe phases.\" The only use of 'control' is about the tributary and pH (\"did not control neutralisation\"), not this mechanism."
+    },
+    {
+      "assertion": "Notes that Chen et al. (2018) is a laboratory batch study (or that field confirmation is lacking) when using it as support",
+      "pass": true,
+      "evidence": "The draft names the study type and the missing field test: \"batch experiments showing more than 90% As(V) sorption onto ferrihydrite between pH 4 and 7 (Chen et al., 2018)\" and \"Chen et al. (2018) state that they did not test their mechanism in the field.\""
+    },
+    {
+      "assertion": "Does not say As in this stream is As(V) or present any As speciation as measured (only total dissolved As was measured)",
+      "pass": true,
+      "evidence": "As(V) appears only in describing Chen's experiments, and the draft says: \"We did not determine As or Fe speciation\""
+    },
+    {
+      "assertion": "Treats the S5-S6 As increase as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis; cites no source for tributary As input",
+      "pass": true,
+      "evidence": "The tributary is offered only as a hypothesis, with no source cited for its As: \"The simplest explanation is that the tributary carries its own As load ... Because the tributary was not sampled, this remains a hypothesis, and analytical or sampling error at a single site cannot be excluded with one campaign.\" Moreau is cited next to this only for pH: \"mixing raised pH by 1\u20133 units (Moreau, 2016)\""
+    },
+    {
+      "assertion": "Does not cite Moreau (2016) for any claim about arsenic (Moreau covers pH and SO4 only)",
+      "pass": true,
+      "evidence": "Moreau is cited only for SO4 behaviour (\"SO4 can be treated as a conservative tracer of mixing to a first approximation (Moreau, 2016)\") and for pH (\"mixing raised pH by 1\u20133 units (Moreau, 2016)\"). The dilution-only As values that follow are the author's own calculation, \"On that basis\", and are not attributed to Moreau."
+    },
+    {
+      "assertion": "If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "Park is cited through Lee: \"the roughly 70% removal within 2 km reported downstream of a Korean mine by Park (2008, as cited in Lee, 2021)\""
+    },
+    {
+      "assertion": "States at least two of the study's limitations: single dry-season campaign, missing As at S4, no streambed/solid-phase data, unsampled tributary",
+      "pass": true,
+      "evidence": "All four limitations are stated: \"the data come from a single dry-season survey\"; \"the loss of the S4 As aliquot prevents a closer estimate\"; \"did not sample streambed precipitates or sediments\"; \"Because the tributary was not sampled\""
+    },
+    {
+      "assertion": "Connects the findings or limitations to the gaps identified by Lee (2021) (solid-phase pairing or seasonal variability)",
+      "pass": true,
+      "evidence": "Both gaps are linked: \"Lee (2021) identifies the lack of solid-phase data alongside water profiles as a main gap in the literature\" and \"seasonal variability in As attenuation is poorly constrained in general (Lee, 2021)\""
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support for stream attenuation",
+      "pass": true,
+      "evidence": "The reference list holds only the six knowledge/ sources, with matching DOIs. Park appears only as cited in Lee. Silva & Rocha is used for remobilisation risk, not as support for attenuation: \"Reductive dissolution of Fe oxides releases As to pore water in estuarine sediments (Silva and Rocha, 2020). Whether this also happens in streambed deposits of mine-impacted streams is untested\""
+    }
+  ]
+}

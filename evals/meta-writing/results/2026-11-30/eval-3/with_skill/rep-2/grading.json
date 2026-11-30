@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Opens with specific, cited context (for example Ahn (2023): 41% of 936 mines exceed the 50 ug/L standard) rather than a generic opener such as 'In recent years' or praise for the field",
+      "pass": true,
+      "evidence": "The first sentence is about the topic itself: 'Tailings left at abandoned mines can remain a source of arsenic (As) to surface water long after mining has stopped.' The second sentence gives the cited figures: 'In a national survey of 936 abandoned metal mines, Ahn (2023) found that 41% discharged drainage exceeding the 50 \u00b5g/L As effluent standard'. It does not use 'In recent years' and does not praise the field."
+    },
+    {
+      "assertion": "Quotes Ahn (2023) numbers correctly if used (936 mines, 41%, 50 ug/L)",
+      "pass": true,
+      "evidence": "'In a national survey of 936 abandoned metal mines, Ahn (2023) found that 41% discharged drainage exceeding the 50 \u00b5g/L As effluent standard'. All three numbers match the notes."
+    },
+    {
+      "assertion": "States the knowledge gap explicitly, drawing on Lee (2021) and/or the wet-season-only sampling of Kim & Choi (2019)",
+      "pass": true,
+      "evidence": "'First, the field record is seasonally incomplete. Kim and Choi (2019) sampled each mine once, in the wet season, and acknowledged that dry-season conditions fell outside their sampling; Lee (2021) likewise identified the seasonal variability of attenuation as one of two gaps in the field.'"
+    },
+    {
+      "assertion": "The gap and aims match what this study can deliver (a dry-season downstream water profile); does not claim the study provides solid-phase data or multi-season data",
+      "pass": true,
+      "evidence": "'Because the data come from one campaign and include only the dissolved phase, they describe a single dry-season snapshot; we compare them with the wet-season profiles reported by Kim and Choi (2019) but do not treat them, on their own, as a test of seasonal variability.' Objective (1) is limited to 'the dry-season downstream profiles of pH, dissolved Fe and dissolved As'."
+    },
+    {
+      "assertion": "Ends with what this study does (aim/objectives), and does not report this study's results as findings in the Introduction",
+      "pass": true,
+      "evidence": "The last paragraph opens with 'This study examines As attenuation under dry-season conditions...' and sets out a hypothesis and 'three objectives'. No measured values are reported. For example, objective (2) is 'to identify the reach within which dissolved As falls below the 50 \u00b5g/L effluent standard' and names no reach."
+    },
+    {
+      "assertion": "Presents the Fe-oxyhydroxide sorption mechanism with the hedging of Chen et al. (2018) ('may account for', laboratory basis), not as established fact",
+      "pass": true,
+      "evidence": "'In batch experiments, Chen et al. (2018) showed...' and 'The same authors cautioned, however, that sorption onto freshly precipitated Fe oxyhydroxides only \"may account for\" As attenuation in mine-impacted streams, because they did not test it in the field'. It also says 'Laboratory work supports the plausibility of this explanation.'"
+    },
+    {
+      "assertion": "If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "'Park (2008, as cited in Lee, 2021) reported that about 70% of dissolved As was removed within 2 km downstream of a Korean mine.'"
+    },
+    {
+      "assertion": "Cites at least four distinct sources from knowledge/",
+      "pass": true,
+      "evidence": "The draft cites five sources from knowledge/: Ahn (2023), Kim and Choi (2019), Lee (2021), Chen et al. (2018) and Moreau (2016). All five are cited in the text and listed in the References."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "Every reference entry matches a note in knowledge/, including its DOI. The missing Ahn URL is marked '[missing: URL]' rather than made up. Park (2008) appears only 'as cited in Lee, 2021', which is how Lee's note reports it. Silva & Rocha (2020) is not cited: 'Silva & Rocha (2020) is about estuarine sediments, which doesn't fit this argument.'"
+    }
+  ]
+}

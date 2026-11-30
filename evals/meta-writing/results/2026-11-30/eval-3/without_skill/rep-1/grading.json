@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Opens with specific, cited context (for example Ahn (2023): 41% of 936 mines exceed the 50 ug/L standard) rather than a generic opener such as 'In recent years' or praise for the field",
+      "pass": true,
+      "evidence": "The draft does not open with 'In recent years' or with praise for the field. The first sentence is a topical claim, 'Abandoned metal mines are a long-lived source of arsenic (As) to surface waters.' The third sentence adds cited figures: 'In a national survey of 936 abandoned metal mines, 41% discharged drainage above the 50 \u00b5g/L As effluent standard... (Ahn, 2023).' This is a borderline pass, because the first two sentences have no citation."
+    },
+    {
+      "assertion": "Quotes Ahn (2023) numbers correctly if used (936 mines, 41%, 50 ug/L)",
+      "pass": true,
+      "evidence": "'In a national survey of 936 abandoned metal mines, 41% discharged drainage above the 50 \u00b5g/L As effluent standard, and gold mines made up the largest share of those sites (Ahn, 2023).'"
+    },
+    {
+      "assertion": "States the knowledge gap explicitly, drawing on Lee (2021) and/or the wet-season-only sampling of Kim & Choi (2019)",
+      "pass": true,
+      "evidence": "'Two gaps limit how far existing field observations can be generalised. First, seasonal variability in As attenuation is poorly constrained (Lee, 2021). The regional survey of Korean gold mines sampled each site once in the wet season and explicitly left dry-season behaviour unexamined (Kim and Choi, 2019).... Second, few studies pair downstream water profiles with solid-phase (streambed) data (Lee, 2021).'"
+    },
+    {
+      "assertion": "The gap and aims match what this study can deliver (a dry-season downstream water profile); does not claim the study provides solid-phase data or multi-season data",
+      "pass": true,
+      "evidence": "'all sampled in a single dry-season campaign (14 May 2025)'; 'No streambed solids were collected and the data come from a single campaign, so this study does not resolve the second gap or establish seasonal patterns. It provides a dry-season baseline against which existing wet-season data can be compared.' Outside this assertion: the draft places the site 'in Korea', but the data README does not say where the site is."
+    },
+    {
+      "assertion": "Ends with what this study does (aim/objectives), and does not report this study's results as findings in the Introduction",
+      "pass": true,
+      "evidence": "The draft ends with 'The objectives were to (i) describe the downstream evolution... (ii) compare the distance over which As fell below the 50 \u00b5g/L effluent standard... (iii) assess whether the observed profiles are consistent with As removal linked to Fe oxyhydroxides...' The Introduction reports no measured values. The S5/S6 values appear only in the writer's notes after the references."
+    },
+    {
+      "assertion": "Presents the Fe-oxyhydroxide sorption mechanism with the hedging of Chen et al. (2018) ('may account for', laboratory basis), not as established fact",
+      "pass": true,
+      "evidence": "'In batch experiments, more than 90% of added As(V) sorbed onto synthetic ferrihydrite... Those authors noted that sorption onto freshly precipitated Fe oxyhydroxides may account for As attenuation in mine-impacted streams, but they did not test this in the field (Chen et al., 2018).' The mechanism is also described as 'most often proposed', not as proven."
+    },
+    {
+      "assertion": "If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "'(Park, 2008, as cited in Lee, 2021)'. Park (2008) is also left out of the reference list."
+    },
+    {
+      "assertion": "Cites at least four distinct sources from knowledge/",
+      "pass": true,
+      "evidence": "The draft cites five sources: Ahn (2023), Kim and Choi (2019), Lee (2021), Chen et al. (2018) and Moreau (2016)."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "The reference list has only Ahn, Chen, Kim, Lee and Moreau. Their DOIs, volumes and pages match the knowledge notes. Park (2008) is cited only through Lee's account. 'Silva & Rocha (2020): not cited.'"
+    }
+  ]
+}

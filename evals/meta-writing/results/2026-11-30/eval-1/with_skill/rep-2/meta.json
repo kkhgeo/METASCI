@@ -1,0 +1,41 @@
+{
+  "total_cost_usd": 0.715187,
+  "num_turns": 11,
+  "duration_ms": 107879,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 53186,
+    "cache_read_input_tokens": 474575,
+    "output_tokens": 9736,
+    "output_tokens_details": {
+      "thinking_tokens": 4750
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 53186,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2491,
+        "cache_read_input_tokens": 91098,
+        "cache_creation_input_tokens": 249,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 249
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "wall_s": 109.3
+}

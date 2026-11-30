@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "Every site value and Table 1 statistic quoted in the text matches data/stream_chemistry.csv or data/table1_summary.md exactly; no value is altered, rounded misleadingly, or invented",
+      "pass": true,
+      "evidence": "The site values all match the CSV: \"pH 3.1\", \"SO\u2084 (1850 mg/L), Fe (98.0 mg/L) and As (312 \u00b5g/L)\", \"204 \u00b5g/L at 0.5 km\", \"96 \u00b5g/L at 1.0 km\", \"14 \u00b5g/L\", \"3.1 mg/L\", \"0.4 mg/L at S8\", \"720 mg/L at S5\", \"240 mg/L at S8\", \"9 \u00b5g/L, 5.0 km\", \"14 to 27 \u00b5g/L\", \"720 to 610 mg/L\", \"3.1 to 2.4 mg/L\", \"5.5 to 5.9\". The derived figures check out against the CSV: 35%, 69%, 96%, 61%, 97%, \u221261%, \u221287%, As/SO\u2084 0.17\u21920.019 (\u221289%) and Fe/SO\u2084 0.053\u21920.0043 (\u221292%)."
+    },
+    {
+      "assertion": "Gives no As value for S4 (the aliquot was lost); either says it is missing or leaves S4 out of the As description, without interpolating",
+      "pass": true,
+      "evidence": "\"As at S4 (2.0 km) could not be measured because the aliquot was lost in transport, so the profile between 1 and 3 km is not resolved.\""
+    },
+    {
+      "assertion": "Claims no statistical correlation, significance, r, R2 or p value (no statistical tests were run)",
+      "pass": true,
+      "evidence": "The draft gives no r, R2, p value or significance claim and says: \"No discharge measurements, statistical tests or solid-phase (streambed) analyses were made\"."
+    },
+    {
+      "assertion": "Reports that As rose from 14 ug/L at S5 to 27 ug/L at S6, rather than describing the As profile as a smooth monotonic decline",
+      "pass": true,
+      "evidence": "\"The profile was not monotonic, however. Between S5 and S6, where an unsampled tributary enters, dissolved As roughly doubled (14 to 27 \u00b5g/L)\""
+    },
+    {
+      "assertion": "Refers to Table 1 and to Figure 1 at least once each",
+      "pass": true,
+      "evidence": "\"As (312 \u00b5g/L) (Table 1)\" and \"all three dissolved constituents decreased downstream (Fig. 1)\""
+    },
+    {
+      "assertion": "Any comparison with prior literature cites Kim & Choi (2019) for the 5-420 ug/L range or the downstream decline, and attributes it correctly",
+      "pass": true,
+      "evidence": "\"At six Korean sites, dissolved As and Fe both decreased below the tailings, and As fell below 10 \u00b5g/L within 3\u20138 km (Kim and Choi, 2019).\""
+    },
+    {
+      "assertion": "If the 70% removal figure for Park (2008) is used, it is cited as reported in Lee (2021) or flagged as a secondary citation, never as Park (2008) alone (pass if not used)",
+      "pass": true,
+      "evidence": "\"Lee (2021) reports that Park (2008) observed about 70% As removal within 2 km of a Korean mine.\""
+    },
+    {
+      "assertion": "When comparing with Kim & Choi (2019), notes that their sampling was in the wet season and this study's in the dry season, or avoids a direct season-blind equivalence (pass if Kim & Choi is not compared at all)",
+      "pass": true,
+      "evidence": "\"Kim and Choi (2019) sampled in the wet season, whereas our campaign was in the dry season, so the two data sets are not directly comparable.\""
+    },
+    {
+      "assertion": "Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline; any mechanism is hedged, attributed to Chen et al. (2018), or deferred to the Discussion",
+      "pass": true,
+      "evidence": "\"agree with the attenuation mechanism most often proposed ... (Lee, 2021)\"; \"Batch experiments have shown >90% sorption ... (Chen et al., 2018)\"; \"Without streambed data, the present results cannot confirm the mechanism.\""
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "The reference list has only Chen et al. 2018, Kim & Choi 2019, Lee 2021 and Moreau 2016, and their DOIs match the knowledge files. Park (2008) appears only as \"Lee (2021) reports that Park (2008)...\", which is how lee_2021.md presents it. Silva & Rocha is not cited: \"Silva and Rocha (2020) covers estuarine sediments and doesn't fit a stream setting.\""
+    }
+  ]
+}

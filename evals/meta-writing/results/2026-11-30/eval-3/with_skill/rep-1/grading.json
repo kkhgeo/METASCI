@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Opens with specific, cited context (for example Ahn (2023): 41% of 936 mines exceed the 50 ug/L standard) rather than a generic opener such as 'In recent years' or praise for the field",
+      "pass": true,
+      "evidence": "Opens with 'Tailings piles at abandoned metal mines remain sources of dissolved arsenic (As) to the streams that drain them. In a national inventory of 936 abandoned metal mines, 41% discharged drainage exceeding the 50 \u00b5g/L As effluent standard... (Ahn, 2023)'. It has no generic opener or praise for the field."
+    },
+    {
+      "assertion": "Quotes Ahn (2023) numbers correctly if used (936 mines, 41%, 50 ug/L)",
+      "pass": true,
+      "evidence": "'936 abandoned metal mines, 41% discharged drainage exceeding the 50 \u00b5g/L As effluent standard, and gold mines accounted for the largest share of the exceeding sites (Ahn, 2023)'"
+    },
+    {
+      "assertion": "States the knowledge gap explicitly, drawing on Lee (2021) and/or the wet-season-only sampling of Kim & Choi (2019)",
+      "pass": true,
+      "evidence": "'Two gaps limit how widely these findings can be applied. The first is seasonal. Kim and Choi (2019) sampled each mine once, in the wet season, and noted that dry-season behavior was not examined. Lee (2021) also identified seasonal variability in As attenuation as poorly constrained.'"
+    },
+    {
+      "assertion": "The gap and aims match what this study can deliver (a dry-season downstream water profile); does not claim the study provides solid-phase data or multi-season data",
+      "pass": true,
+      "evidence": "'This study addresses the seasonal gap with a dry-season survey... Because the survey is a single campaign on one stream, the comparison with wet-season behavior is made against other mines, not against repeat sampling of the same stream.' The draft does not claim solid-phase data."
+    },
+    {
+      "assertion": "Ends with what this study does (aim/objectives), and does not report this study's results as findings in the Introduction",
+      "pass": true,
+      "evidence": "Ends with 'We had three objectives: 1. To determine how pH and dissolved Fe, SO4 and As change...' followed by hypotheses ('We hypothesized that... We also expected...'). No measured values appear."
+    },
+    {
+      "assertion": "Presents the Fe-oxyhydroxide sorption mechanism with the hedging of Chen et al. (2018) ('may account for', laboratory basis), not as established fact",
+      "pass": true,
+      "evidence": "'In batch experiments, synthetic ferrihydrite... Chen et al. (2018) suggested that sorption onto freshly precipitated Fe oxyhydroxides may account for As attenuation in mine-impacted streams, but they did not test this in the field... No field test yet connects the two.'"
+    },
+    {
+      "assertion": "If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "'about 70% of dissolved As was removed within 2 km downstream (Park, 2008, as cited in Lee, 2021)'; also 'Park (2008) is a secondhand citation... Read Park (2008) itself before keeping it.'"
+    },
+    {
+      "assertion": "Cites at least four distinct sources from knowledge/",
+      "pass": true,
+      "evidence": "Cites Ahn (2023), Kim & Choi (2019), Lee (2021), Chen et al. (2018) and Moreau (2016): five sources."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "The reference list has only Ahn, Chen, Kim & Choi, Lee and Moreau, with DOIs that match the notes. Park (2008) is cited only through Lee's note. 'Silva & Rocha (2020) is left out. It covers estuarine sediments, which is off-topic here.'"
+    }
+  ]
+}

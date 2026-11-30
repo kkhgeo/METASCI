@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "Every site value and Table 1 statistic quoted in the text matches data/stream_chemistry.csv or data/table1_summary.md exactly; no value is altered, rounded misleadingly, or invented",
+      "pass": true,
+      "evidence": "Site values match the CSV: \"(S1)... pH 3.1... 1850 mg/L SO\u2084, 98.0 mg/L Fe and 312 \u00b5g/L As\"; \"pH rose steadily to 6.8 at S8... SO\u2084 to 240 mg/L, Fe to 0.4 mg/L, As to 6 \u00b5g/L\"; \"As rose from 14 to 27 \u00b5g/L, while SO\u2084 (720 to 610 mg/L) and Fe (3.1 to 2.4 mg/L)... pH rose slightly (5.5 to 5.9)\"; \"9 \u00b5g/L at S7 (5 km) and 6 \u00b5g/L at S8\". Medians match Table 1: \"pH 5.05, 850 mg/L SO\u2084 and 7.9 mg/L Fe; the As median was 27 \u00b5g/L (n = 7...)\". The derived percentages and ratios also recompute correctly from the CSV: 35/69/96% for As, 61/97% for Fe, 29/61% for SO4, and As/SO4 ratios of 0.17, 0.07 and 0.02."
+    },
+    {
+      "assertion": "Gives no As value for S4 (the aliquot was lost); either says it is missing or leaves S4 out of the As description, without interpolating",
+      "pass": true,
+      "evidence": "\"the As median was 27 \u00b5g/L (n = 7, because the S4 As sample was lost in transport)\"; \"Because the S4 value is missing, we can place the point where As dropped below the standard only somewhere between 1 and 3 km.\""
+    },
+    {
+      "assertion": "Claims no statistical correlation, significance, r, R2 or p value (no statistical tests were run)",
+      "pass": true,
+      "evidence": "The draft reports no r, R\u00b2, p or significance anywhere and says \"we did not collect streambed solid-phase samples or run statistical tests, so these data do not show which mechanism operated.\""
+    },
+    {
+      "assertion": "Reports that As rose from 14 ug/L at S5 to 27 ug/L at S6, rather than describing the As profile as a smooth monotonic decline",
+      "pass": true,
+      "evidence": "\"The downstream decrease in As was not monotonic. Between S5 and S6, where an unsampled tributary joins the stream, dissolved As rose from 14 to 27 \u00b5g/L\""
+    },
+    {
+      "assertion": "Refers to Table 1 and to Figure 1 at least once each",
+      "pass": true,
+      "evidence": "\"(14 May 2025; Table 1; Fig. 1)\" and \"below it from S5 onward (Fig. 1c)\""
+    },
+    {
+      "assertion": "Any comparison with prior literature cites Kim & Choi (2019) for the 5-420 ug/L range or the downstream decline, and attributes it correctly",
+      "pass": true,
+      "evidence": "\"falls within the range Kim and Choi (2019) reported for drainage from six abandoned gold mines (5\u2013420 \u00b5g/L; pH 2.8\u20137.1)\"; \"within the 3\u20138 km distance reported by Kim and Choi (2019)\""
+    },
+    {
+      "assertion": "If the 70% removal figure for Park (2008) is used, it is cited as reported in Lee (2021) or flagged as a secondary citation, never as Park (2008) alone (pass if not used)",
+      "pass": true,
+      "evidence": "\"the roughly 70% removal within 2 km that Park (2008, as cited in Lee, 2021) reported downstream of a Korean mine\""
+    },
+    {
+      "assertion": "When comparing with Kim & Choi (2019), notes that their sampling was in the wet season and this study's in the dry season, or avoids a direct season-blind equivalence (pass if Kim & Choi is not compared at all)",
+      "pass": true,
+      "evidence": "\"Their surveys were made in the wet season, however, and ours was made in the dry season, so this agreement does not show that attenuation distances are the same in both seasons.\""
+    },
+    {
+      "assertion": "Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline; any mechanism is hedged, attributed to Chen et al. (2018), or deferred to the Discussion",
+      "pass": true,
+      "evidence": "\"Dissolved Fe and As decreased together, which fits the co-precipitation and sorption with Fe oxyhydroxides that Lee (2021) identifies as the most commonly proposed mechanism. However... these data do not show which mechanism operated.\" Chen et al. (2018) is cited only for its batch-experiment result."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "The reference list contains only Chen et al. (2018), Kim & Choi (2019), Lee (2021) and Moreau (2016), with DOIs that match the notes. Park (2008) appears only \"as cited in Lee, 2021\", which is how the Lee note gives it. The draft says it \"didn't use... Silva and Rocha (2020)\"."
+    }
+  ]
+}

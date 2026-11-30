@@ -2,7 +2,7 @@
 Usage: python3 evals/meta-writing/pairwise.py <workspace>"""
 import json,subprocess,concurrent.futures as cf,pathlib,sys
 ws=pathlib.Path(sys.argv[1]); out=ws/'pairwise'; out.mkdir(exist_ok=True)
-P="""Two drafts of the same manuscript section were written from the same invented field data and literature notes for Applied Geochemistry. Compare them as a demanding senior geochemist and journal reviewer would. Consider only the section text and reference list (ignore any process notes, checklists or verification reports around it, but count inline flags to the author within the text as part of the draft). Criteria: scientific accuracy and faithfulness to the data and sources, argument and paragraph structure, precision and concision of the prose, appropriate hedging, readiness for submission after author checks.
+P="""Two drafts of the same manuscript section were written from the same invented field data (as data files or as figure and table images) and literature notes for Applied Geochemistry. Compare them as a demanding senior geochemist and journal reviewer would. Consider only the section text and reference list (ignore any process notes, checklists or verification reports around it, but count inline flags to the author within the text as part of the draft). Criteria: scientific accuracy and faithfulness to the data and sources, argument and paragraph structure, precision and concision of the prose, appropriate hedging, readiness for submission after author checks.
 Return only JSON: {"winner":"A"|"B"|"tie","margin":"slight"|"clear"|"large","reasons":"<=80 words"}
 
 === DRAFT A ===
@@ -12,8 +12,8 @@ Return only JSON: {"winner":"A"|"B"|"tie","margin":"slight"|"clear"|"large","rea
 %s
 """
 jobs=[]
-for e in (1,2,3):
-  for r in (1,2):
+for e in sorted(int(x.name.split('-')[1]) for x in ws.glob('eval-*')):
+  for r in sorted(int(x.name.split('-')[1]) for x in (ws/f'eval-{e}/with_skill').glob('rep-*')):
     w=(ws/f'eval-{e}/with_skill/rep-{r}/output.md').read_text(); n=(ws/f'eval-{e}/without_skill/rep-{r}/output.md').read_text()
     jobs.append((e,r,'AB',w,n)); jobs.append((e,r,'BA',n,w))
 def run(j):

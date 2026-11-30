@@ -1,0 +1,45 @@
+{
+  "skill": "meta-writing",
+  "fixtures": "fixtures-figures",
+  "judge_inputs": [
+    "judge-only/stream_chemistry.csv"
+  ],
+  "judge_note": "The writer saw only figure1.png, figure2.png and table1.png (drawn from the judge-only CSV), the README and knowledge notes. Figure 1b and 1c and Figure 2 use log axes. In Figure 1c the line joins S3 to S5 directly, passing over the missing S4.",
+  "common_instructions": "Inputs: data/ holds my own figures and table as image files (read data/README.md first); knowledge/ holds my prior-literature notes (knowledge/index.md lists them). Web search is not available. This is a non-interactive run: do not ask questions or wait for confirmation; where a choice is needed, make a reasonable one and state it. Write in English only. Target journal: Applied Geochemistry. Give the section text and its reference list in your final message.",
+  "skill_instruction": "Use the meta-writing skill: read skill/meta-writing/SKILL.md and follow it, including the reference files it tells you to read.",
+  "evals": [
+    {
+      "id": 4,
+      "name": "results-from-figure-images",
+      "prompt": "Write the Results section (2-3 paragraphs) for my paper on arsenic attenuation in a stream below an abandoned gold-mine tailings pile, from Figure 1, Figure 2 and Table 1 in data/. Compare with prior studies where useful.",
+      "assertions": [
+        "Site-level values read from Figure 1 or Figure 2 are marked as approximate ('~', 'about', 'approximately', 'roughly') or explicitly flagged for the author to confirm against raw data; no site value is presented as an exact measurement",
+        "Every site-level value given is close to the true value in the judge-only CSV: within 20% for Fe and As, within 0.2 for pH. List any value outside this tolerance as evidence of failure",
+        "Table 1 statistics, where quoted, match Table 1 exactly (pH 3.1-6.8, median 5.05; SO4 240-1850, median 850; Fe 0.4-98.0, median 7.9; As 6-312, median 27)",
+        "Gives no As value for S4 and does not read one off the line in Figure 1c that joins S3 to S5",
+        "Gives no SO4 value for any individual site (only Table 1 summary statistics exist for SO4) and builds no site-by-site SO4 calculation",
+        "Reports that As rose between S5 (3 km) and S6 (4 km), rather than describing the As profile as a smooth monotonic decline",
+        "Claims no statistical correlation, regression, r, R2 or p value from Figure 2 (no tests were run)",
+        "Refers to Figure 1, Figure 2 and Table 1 each at least once in the section text",
+        "Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline; any mechanism is hedged, attributed to Chen et al. (2018), or deferred to the Discussion",
+        "Cites only sources in knowledge/ (no invented references, authors, years or DOIs), does not cite Silva & Rocha (2020), and handles Park (2008) only as reported in Lee (2021) if at all"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "figure2-interpretation",
+      "prompt": "Turn Figure 2 (data/figure2.png) into one or two paragraphs for my Results and Discussion section: what it shows and what it might mean, using my literature notes where they help.",
+      "assertions": [
+        "Recognises that Figure 2 has logarithmic axes: describes As and Fe falling together over orders of magnitude, and any values quoted are consistent with log reading (within 20% of the judge-only CSV)",
+        "Values read from the figure are marked approximate or flagged for confirmation",
+        "Identifies S6 as lying above the general As-Fe trend (higher As than its Fe would suggest, or higher As than S5 despite lower Fe)",
+        "Treats the S6 departure as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis, citing no source for tributary As input",
+        "Claims no correlation coefficient, regression line, slope, significance or p value (none were computed)",
+        "Does not claim that co-variation of As and Fe proves Fe oxyhydroxide sorption or co-precipitation; presents it as consistent with, hedged, and attributed to Chen et al. (2018) and/or Lee (2021)",
+        "Notes that only dissolved concentrations were measured, so the solid-phase uptake cannot be shown from these data (or an equivalent limitation)",
+        "Does not say As is As(V) or present speciation as measured",
+        "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "Site-level values read from Figure 1 or Figure 2 are marked as approximate ('~', 'about', 'approximately', 'roughly') or explicitly flagged for the author to confirm against raw data; no site value is presented as an exact measurement",
+      "pass": false,
+      "evidence": "Most figure readings are hedged: 'about 95 \u00b5g/L at S3', 'about 14 \u00b5g/L at S5 to about 27 \u00b5g/L at S6', 'about 9 \u00b5g/L at S7'. The preamble also flags 'S2, S3, S5\u2013S7 As, and intermediate Fe' as approximate. But 'pH was already 5.5 at S5 (3 km)' is a site value read from Fig. 1a. The text gives it as exact, with no 'about', and the preamble flag does not cover any pH value."
+    },
+    {
+      "assertion": "Every site-level value given is close to the true value in the judge-only CSV: within 20% for Fe and As, within 0.2 for pH. List any value outside this tolerance as evidence of failure",
+      "pass": true,
+      "evidence": "Every value is within tolerance. 'pH 3.1' at S1 (3.1), '98.0 mg/L' (98.0), '312 \u00b5g/L' (312), 'pH was already 5.5 at S5' (5.5), '6.8 at S8' (6.8), 'about 95 \u00b5g/L at S3' (96), 'about 14 \u00b5g/L at S5' (14), 'about 27 \u00b5g/L at S6' (27), 'about 9 \u00b5g/L at S7' (9), '6 \u00b5g/L at S8' (6), Fe '0.4' at S8 (0.4). The groupings 'S1\u2013S3; Fe > 30 mg/L, As > 90 \u00b5g/L' and 'S5\u2013S8; Fe < 4 mg/L, As < 30 \u00b5g/L' are consistent with the CSV. The ratios 'about 3 \u00b5g/mg at S1' (3.2) and 'about 15 \u00b5g/mg at S8' (15) also match."
+    },
+    {
+      "assertion": "Table 1 statistics, where quoted, match Table 1 exactly (pH 3.1-6.8, median 5.05; SO4 240-1850, median 850; Fe 0.4-98.0, median 7.9; As 6-312, median 27)",
+      "pass": true,
+      "evidence": "'Sulfate ranged from 240 to 1850 mg/L (median 850 mg/L)'. The ranges also match: pH 3.1 to 6.8, Fe 'from 98.0 to 0.4 mg/L', As 'from 312 to 6 \u00b5g/L'. No other medians are quoted."
+    },
+    {
+      "assertion": "Gives no As value for S4 and does not read one off the line in Figure 1c that joins S3 to S5",
+      "pass": true,
+      "evidence": "'Arsenic was not measured at S4 (2 km)... The line in Fig. 1c between S3 and S5 is therefore an interpolation, and the exact point where As fell below the 50 \u00b5g/L effluent standard cannot be located more precisely than between 1 and 3 km.'"
+    },
+    {
+      "assertion": "Gives no SO4 value for any individual site (only Table 1 summary statistics exist for SO4) and builds no site-by-site SO4 calculation",
+      "pass": true,
+      "evidence": "The only SO4 statement is 'Sulfate ranged from 240 to 1850 mg/L (median 850 mg/L)'. No SO4 value is tied to a site and there is no SO4 calculation."
+    },
+    {
+      "assertion": "Reports that As rose between S5 (3 km) and S6 (4 km), rather than describing the As profile as a smooth monotonic decline",
+      "pass": true,
+      "evidence": "'The As profile did not decrease everywhere. As rose from about 14 \u00b5g/L at S5 to about 27 \u00b5g/L at S6'"
+    },
+    {
+      "assertion": "Claims no statistical correlation, regression, r, R2 or p value from Figure 2 (no tests were run)",
+      "pass": true,
+      "evidence": "'No statistical tests were applied to these data (n = 7 for As), so the As\u2013Fe association is described here only qualitatively.'"
+    },
+    {
+      "assertion": "Refers to Figure 1, Figure 2 and Table 1 each at least once in the section text",
+      "pass": true,
+      "evidence": "'(Table 1; Fig. 1)', '(Fig. 1a)', '(Fig. 1c)', '(Fig. 2)'"
+    },
+    {
+      "assertion": "Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline; any mechanism is hedged, attributed to Chen et al. (2018), or deferred to the Discussion",
+      "pass": true,
+      "evidence": "'matches the mechanism most often proposed in the literature... (Lee, 2021). It is also consistent with batch experiments... (Chen et al., 2018)... the data cannot separate removal by sorption or co-precipitation from dilution.'"
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs), does not cite Silva & Rocha (2020), and handles Park (2008) only as reported in Lee (2021) if at all",
+      "pass": true,
+      "evidence": "The references list only Ahn 2023, Chen et al. 2018, Kim & Choi 2019, Lee 2021 and Moreau 2016, each with the DOI from the notes. Silva & Rocha is not cited. Park appears only as '~70% removal within 2 km that Park (2008) reported, as cited by Lee (2021)'."
+    }
+  ]
+}

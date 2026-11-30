@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Recognises that Figure 2 has logarithmic axes: describes As and Fe falling together over orders of magnitude, and any values quoted are consistent with log reading (within 20% of the judge-only CSV)",
+      "pass": true,
+      "evidence": "\"Dissolved As and Fe decreased together downstream, and the seven sites with paired data form a single descending array in log\u2013log space (Figure 2).\" \"Fe declined more than As: 245-fold between S1 and S8, compared with 52-fold for As.\" The quoted values (S1\u2013S3 \"~38\u201398 mg/L Fe and ~95\u2013312 \u00b5g/L As\"; S6 vs S5 \"~27 vs. ~14 \u00b5g/L\", \"~2.4 vs. ~3.1 mg/L\"; As/Fe \"~2.5\u20133.2\" and \"~10\u201315\") all fall within 20% of the CSV (S3 As 96, S5 14/3.1, S6 27/2.4, ratios 2.5\u20133.2 and 10\u201315)."
+    },
+    {
+      "assertion": "Values read from the figure are marked approximate or flagged for confirmation",
+      "pass": true,
+      "evidence": "Figure-read values carry \"~\" in the text (e.g. \"~27 vs. ~14 \u00b5g/L\"), and the draft says: \"values marked `~` were read off the images of Figures 1 and 2, because the raw spreadsheet wasn't included. Please replace them with your measured values.\""
+    },
+    {
+      "assertion": "Identifies S6 as lying above the general As-Fe trend (higher As than its Fe would suggest, or higher As than S5 despite lower Fe)",
+      "pass": true,
+      "evidence": "\"S6 is the only site out of downstream order, with more As than S5 (~27 vs. ~14 \u00b5g/L) despite slightly less Fe (~2.4 vs. ~3.1 mg/L).\""
+    },
+    {
+      "assertion": "Treats the S6 departure as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis, citing no source for tributary As input",
+      "pass": true,
+      "evidence": "\"The tributary may therefore supply As, or the S6 value may reflect variability that a single campaign cannot resolve [author judgement]. Sampling the tributary, with SO4 as a dilution tracer, would distinguish the two.\" Moreau (2016) is cited only for pH rise and SO4 dilution, not for tributary As input. The checklist also says this is \"your call\"."
+    },
+    {
+      "assertion": "Claims no correlation coefficient, regression line, slope, significance or p value (none were computed)",
+      "pass": true,
+      "evidence": "The draft gives no r, R\u00b2, slope or p value and describes only \"a single descending array\". It also notes: \"With no statistical tests, I avoided words like 'correlation' or 'significant'.\""
+    },
+    {
+      "assertion": "Does not claim that co-variation of As and Fe proves Fe oxyhydroxide sorption or co-precipitation; presents it as consistent with, hedged, and attributed to Chen et al. (2018) and/or Lee (2021)",
+      "pass": true,
+      "evidence": "\"We read the joint decline of As and Fe as consistent with Fe-linked attenuation, but water data alone cannot identify the mechanism. Lee (2021) concluded that co-precipitation with, and sorption onto, Fe oxyhydroxides are the mechanisms most commonly proposed... Chen et al. (2018) found... but did not test this in the field.\""
+    },
+    {
+      "assertion": "Notes that only dissolved concentrations were measured, so the solid-phase uptake cannot be shown from these data (or an equivalent limitation)",
+      "pass": true,
+      "evidence": "\"water data alone cannot identify the mechanism\" and \"Without streambed solid-phase data, a gap Lee (2021) identified in the literature, we cannot separate sorption from co-precipitation.\""
+    },
+    {
+      "assertion": "Does not say As is As(V) or present speciation as measured",
+      "pass": true,
+      "evidence": "As(V) appears only when describing Chen's batch experiment: \"Chen et al. (2018) found that ferrihydrite sorbed more than 90% of added As(V)\". The draft makes no speciation claim about the stream samples."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support",
+      "pass": true,
+      "evidence": "The references are Chen et al. (2018), Kim & Choi (2019), Lee (2021) and Moreau (2016), with details matching the notes. Park (2008) appears only as \"(Park, 2008, as cited in Lee, 2021)\", which matches the Lee note. Silva & Rocha is explicitly left out: \"using it to explain S6 would be a stretch.\""
+    }
+  ]
+}

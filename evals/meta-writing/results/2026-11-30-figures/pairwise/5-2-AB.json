@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B builds a fuller argument: pH-linked oxyhydroxide removal, a reasoned As/Fe-ratio explanation, an S6 input-versus-desorption test, and explicit limitations. It also uses Elsevier reference style, which suits Applied Geochemistry. A is careful but leaves key interpretations as inline author flags and uses APA style, so it is less ready to submit. B has minor flaws: Chen's range does not quite cover S3 (pH ~3.9), and the load-versus-concentration caveat on Park is speculative. A's point about the S4 gap is a nice touch.",
+ "eval": 5,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

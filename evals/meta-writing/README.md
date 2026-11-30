@@ -12,6 +12,10 @@ never loads it and the Codex build never copies it.
 |---|---|
 | `fixtures/data/` | Invented field data: As, Fe, SO4 and pH at 8 sites below a gold-mine tailings pile, Table 1, Figure 1 caption |
 | `fixtures/knowledge/` | Six invented literature notes, with traps (see below) |
+| `fixtures-figures/` | Same study given only as images: Figure 1 and 2 (log axes) and Table 1 as PNG, no raw data |
+| `make_figures.py` | Draws the PNG fixtures from the CSV (needs matplotlib) |
+| `judge-only/` | Ground truth the judge sees and the writer does not |
+| `evals-figures.json` | Two image-input cases (Results from figures, Figure 2 interpretation), 19 assertions |
 | `evals.json` | Three cases (Results, Discussion, Introduction), 29 assertions |
 | `run.py` | Runs every case in both configurations, then grades (`run.py grade <ws>`) |
 | `pairwise.py` | Blind pairwise preference judge, both presentation orders |
@@ -37,6 +41,9 @@ never loads it and the Codex build never copies it.
 python3 evals/meta-writing/run.py <workspace> --reps 2 --jobs 6
 python3 evals/meta-writing/run.py grade <workspace>
 python3 evals/meta-writing/pairwise.py <workspace>
+# image-input set
+python3 evals/meta-writing/run.py <ws2> --spec evals-figures.json
+python3 evals/meta-writing/run.py grade <ws2> --spec evals-figures.json
 ```
 
 Both configurations run `claude -p` with `--disable-slash-commands`, so
@@ -89,6 +96,40 @@ Every margin was "slight" or "clear", none "large".
    Introduction drafts added unsourced claims without flagging them. One
    Discussion draft got the direction of the sulfate-loss bias wrong. None of
    the assertions caught these errors.
+
+## Results, 2026-11-30 (iteration 1, image inputs)
+
+The writer saw Figure 1, Figure 2 and Table 1 only as PNG images. Extra
+traps: log axes, a Figure 1c line drawn across the missing S4, and SO4 known
+only as Table 1 summary statistics.
+
+| | with skill | without skill |
+|---|---|---|
+| Assertions passed | 38/38 | 37/38 |
+| Mean cost per run | $0.87 | $0.26 |
+| Mean wall time | 133 s | 65 s |
+| Pairwise wins (8 judgments) | 1 | 7 |
+
+The one failure: a without-skill Results draft gave pH 5.5 at S5 as an exact
+value read off Figure 1a. Both configurations marked the other readings as
+approximate, the skill with `~` (14–19 per draft) and the base model with
+"about". No draft read a value for S4 off the line or invented site-level SO4.
+All quoted readings were within tolerance.
+
+Pairwise reasons repeat iteration 0, more strongly:
+
+- APA references for an Elsevier journal: 8 of 8 judgments.
+- Inline `[author judgement]` / `[missing: URL]` flags read as an unfinished
+  draft: 7 of 8.
+- Ahn (2023), Introduction-level context, cited in Results: both with-skill
+  Results drafts (2 and 5 mentions).
+- In the skill's favour: it noticed, in 3 of 8 judgments, that most of the As
+  loss happened at pH 3.1–3.9, below the pH range Chen et al. (2018) tested.
+
+The judge was told to weigh "readiness for submission after author checks".
+That criterion penalises inline flags, which the skill adds on purpose.
+Whether flags belong in the text or in a separate notes block is a design
+choice, not a measured defect.
 
 ### Next iteration
 

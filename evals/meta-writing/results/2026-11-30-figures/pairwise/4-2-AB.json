@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "B is closer to submission: its subsections are clearly organised, it uses Elsevier author–year style, it notes that pH was already 5.5 upstream of the tributary, and it hedges sorption against dilution carefully. A is tight and stays strictly with Results, and its pH-step comparison with Moreau is sharper. However, A's APA references need reformatting, and it mixes literature comparisons into the data paragraphs. B brings in mechanism that belongs in the Discussion, and its 1–3 unit Moreau figure isn't set against the observed ~0.4.",
+ "eval": 4,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

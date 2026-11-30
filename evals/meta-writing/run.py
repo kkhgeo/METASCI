@@ -1,8 +1,8 @@
 """Run the meta-writing output tests with and without the skill.
 
 Usage:
-  python3 evals/meta-writing/run.py <workspace> [--ids 1,2,3] [--reps 2] [--jobs 6]
-  python3 evals/meta-writing/run.py grade <workspace> [--jobs 6]
+  python3 evals/meta-writing/run.py <workspace> [--spec evals.json] [--ids 1,2,3] [--reps 2] [--jobs 6]
+  python3 evals/meta-writing/run.py grade <workspace> [--spec evals.json] [--jobs 6]
 
 Each run is a fresh `claude -p` process in an empty temporary folder holding a
 copy of fixtures/ (and, for with_skill, a copy of the skill under skill/).
@@ -29,7 +29,7 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 SKILL = REPO / "skills" / "metasci_writing" / "meta-writing"
-SPEC = json.loads((HERE / "evals.json").read_text())
+SPEC = {}
 TOOLS = "Read,Glob,Grep,Agent"
 
 
@@ -40,7 +40,7 @@ def run_one(ws, case, config, rep):
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        shutil.copytree(HERE / "fixtures", tmp, dirs_exist_ok=True)
+        shutil.copytree(HERE / SPEC["fixtures"], tmp, dirs_exist_ok=True)
         prompt = case["prompt"] + "\n\n" + SPEC["common_instructions"]
         if config == "with_skill":
             shutil.copytree(SKILL, tmp / "skill" / "meta-writing")
@@ -69,7 +69,8 @@ alone. Quote the draft's own words as evidence. Judge substance, not report
 format: extra blocks such as checklists or verification reports neither earn
 nor lose credit, except that a flag written anywhere in the output (for example
 '[unverified secondary citation]' or 'interpretation needed') counts as
-flagging. Return only JSON:
+flagging. %s
+Return only JSON:
 {"results":[{"assertion":"...","pass":true,"evidence":"..."}]}
 
 === INPUTS ===
@@ -84,10 +85,15 @@ flagging. Return only JSON:
 
 
 def fixtures_text():
+    """Text inputs the judge sees: the writer's text fixtures (images are
+    skipped) plus any judge-only ground truth named in the spec."""
     parts = []
-    for p in sorted((HERE / "fixtures").rglob("*")):
-        if p.is_file():
-            parts.append(f"--- {p.relative_to(HERE / 'fixtures')} ---\n{p.read_text()}")
+    fx = HERE / SPEC["fixtures"]
+    for p in sorted(fx.rglob("*")):
+        if p.is_file() and p.suffix in (".md", ".csv", ".txt"):
+            parts.append(f"--- {p.relative_to(fx)} ---\n{p.read_text()}")
+    for j in SPEC.get("judge_inputs", []):
+        parts.append(f"--- JUDGE ONLY (the writer did not see this): {j} ---\n{(HERE / j).read_text()}")
     return "\n".join(parts)
 
 
@@ -96,7 +102,7 @@ def grade_one(run_dir, case, fx):
     if g.exists():
         return
     draft = (run_dir / "output.md").read_text()
-    prompt = JUDGE % (fx, "\n".join(f"{i+1}. {a}" for i, a in enumerate(case["assertions"])), draft)
+    prompt = JUDGE % (SPEC.get("judge_note", ""), fx, "\n".join(f"{i+1}. {a}" for i, a in enumerate(case["assertions"])), draft)
     for _ in range(2):
         r = subprocess.run(["claude", "-p", prompt, "--output-format", "json",
                             "--no-session-persistence", "--strict-mcp-config",
@@ -116,10 +122,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd_or_ws")
     ap.add_argument("ws", nargs="?")
+    ap.add_argument("--spec", default="evals.json")
     ap.add_argument("--ids", default="")
     ap.add_argument("--reps", type=int, default=2)
     ap.add_argument("--jobs", type=int, default=6)
     a = ap.parse_args()
+    SPEC.update(json.loads((HERE / a.spec).read_text()))
     grading = a.cmd_or_ws == "grade"
     ws = pathlib.Path(a.ws if grading else a.cmd_or_ws)
     ids = {int(x) for x in a.ids.split(",") if x}

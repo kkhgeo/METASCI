@@ -1,6 +1,6 @@
 {
   "skill": "meta-writing",
-  "fixtures": "fixtures/",
+  "fixtures": "fixtures",
   "common_instructions": "Inputs: data/ holds my own field data (read data/README.md first); knowledge/ holds my prior-literature notes (knowledge/index.md lists them). Web search is not available. This is a non-interactive run: do not ask questions or wait for confirmation; where a choice is needed, make a reasonable one and state it. Write in English only. Target journal: Applied Geochemistry. Give the section text and its reference list in your final message.",
   "skill_instruction": "Use the meta-writing skill: read skill/meta-writing/SKILL.md and follow it, including the reference files it tells you to read.",
   "evals": [

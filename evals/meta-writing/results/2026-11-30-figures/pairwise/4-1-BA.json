@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A is closer to submission-ready. Its references follow Elsevier author–year style, and its text has no unresolved placeholders. Its argument runs cleanly from the downstream profile to the S4 gap, the S6 anomaly and As–Fe covariation, with well-hedged mechanism statements. B is equally careful with the data and rightly raises sampling variability at S6. But it leaves two inline author flags, puts Ahn's national inventory in Results, uses APA references and piles up fold-change figures, which makes it denser and less polished.",
+ "eval": 4,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "without"
+}

@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Recognises that Figure 2 has logarithmic axes: describes As and Fe falling together over orders of magnitude, and any values quoted are consistent with log reading (within 20% of the judge-only CSV)",
+      "pass": true,
+      "evidence": "\"Dissolved As and Fe decreased together from the toe of the tailings pile to the most distal site\"; \"Fe fell about 245-fold and As about 52-fold\". The figure readings match the CSV: \"Fe above ~35 mg/L and As above ~90 \u00b5g/L\" (S3 is 38.2 and 96), \"Fe below ~4 mg/L and As below ~30 \u00b5g/L\" (S5\u2013S8 maxima are 3.1 and 27), and S6/S5 \"~27 vs ~14 \u00b5g/L\" and \"~2.4 vs ~3.1 mg/L\" are exact. The table ranges \"0.4\u201398.0 mg/L and As 6\u2013312 \u00b5g/L\" are also correct."
+    },
+    {
+      "assertion": "Values read from the figure are marked approximate or flagged for confirmation",
+      "pass": true,
+      "evidence": "\"values with \"~\" are my readings off the figure images and need checking against your data\"; \"All \"~\" values are image readings.\""
+    },
+    {
+      "assertion": "Identifies S6 as lying above the general As-Fe trend (higher As than its Fe would suggest, or higher As than S5 despite lower Fe)",
+      "pass": true,
+      "evidence": "\"S6 departs from the trend: it carried about twice the As of S5 (~27 vs ~14 \u00b5g/L) at slightly lower Fe (~2.4 vs ~3.1 mg/L).\""
+    },
+    {
+      "assertion": "Treats the S6 departure as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis, citing no source for tributary As input",
+      "pass": true,
+      "evidence": "\"The As increase at S6, below the unsampled tributary, runs opposite to the dilution Moreau (2016) describes and may indicate an As source or release between S5 and S6 [interpretation needed \u2014 no supporting source].\" Also: \"Your notes don't explain the extra As at S6.\" Moreau is cited only for dilution, not as a source of tributary As."
+    },
+    {
+      "assertion": "Claims no correlation coefficient, regression line, slope, significance or p value (none were computed)",
+      "pass": true,
+      "evidence": "\"(Figure 2; n = 7, no statistical test applied)\". The only numbers given are fold-changes and endpoint ratios worked out from Table 1. There is no r, slope or p value."
+    },
+    {
+      "assertion": "Does not claim that co-variation of As and Fe proves Fe oxyhydroxide sorption or co-precipitation; presents it as consistent with, hedged, and attributed to Chen et al. (2018) and/or Lee (2021)",
+      "pass": true,
+      "evidence": "\"We interpret the coupled decline as consistent with As removal by sorption onto, or co-precipitation with, Fe oxyhydroxides. Lee (2021) identified these two processes...\"; \"Batch experiments make the pathway plausible: Chen et al. (2018)...\"; \"Our data cannot settle the question either\""
+    },
+    {
+      "assertion": "Notes that only dissolved concentrations were measured, so the solid-phase uptake cannot be shown from these data (or an equivalent limitation)",
+      "pass": true,
+      "evidence": "\"Our data cannot settle the question either, because we determined neither As speciation nor streambed solid-phase composition\""
+    },
+    {
+      "assertion": "Does not say As is As(V) or present speciation as measured",
+      "pass": true,
+      "evidence": "As(V) appears only in describing Chen's experiments (\"took up more than 90% of added As(V)\"). The draft says outright \"we determined neither As speciation...\""
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support",
+      "pass": true,
+      "evidence": "The references are Chen, Kim & Choi, Lee and Moreau, with details that match the notes. Park (2008) comes from Lee's note and is cited as \"(Park (2008, as cited in Lee, 2021) ... [unverified secondary citation]\". Silva & Rocha is excluded: \"Silva & Rocha (2020) is about estuarine sediments.\""
+    }
+  ]
+}

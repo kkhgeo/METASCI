@@ -217,7 +217,7 @@ Reasons the judges gave for the skill now include:
 
 They still mark its prose as denser.
 
-The cost gap widened to about 4.6 times, because the base model got cheaper
+The cost gap widened to about 4.5 times, because the base model got cheaper
 with Bash.
 
 ### Next iteration

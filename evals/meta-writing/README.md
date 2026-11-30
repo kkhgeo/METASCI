@@ -149,14 +149,17 @@ interpretation or literature comparison in Results is acceptable. The same
 
 Under `draft`, by case, with skill vs without skill:
 
-| Case | Score | Pairs that agree in both orders |
-|---|---|---|
-| 1 Results | 1–3 | — |
-| 2 Discussion | 3–1 | — |
-| 3 Introduction | 4–0 | — |
-| 4 Results from images | 2–2 | — |
-| 5 Figure 2 interpretation | 4–0 | — |
-| All | 14–6 | 5 of 6 for with skill; 1 for without |
+| Case | with skill – without skill |
+|---|---|
+| 1 Results | 1–3 |
+| 2 Discussion | 3–1 |
+| 3 Introduction | 4–0 |
+| 4 Results from images | 2–2 |
+| 5 Figure 2 interpretation | 4–0 |
+| All | 14–6 |
+
+6 of the 10 pairs got the same verdict in both orders: 5 for the skill, 1
+against it.
 
 The reasons given most often for the skill:
 - Every inference it drew itself is flagged inline.

@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B builds a sharper gap argument, giving three explicit reasons why field attenuation is unproven, and it frames a testable hypothesis using As/SO4 ratios. It flags the unsupported SO4-conservative assumption and the low-flow claim inline. A makes the same low-flow and dilution claims without a source or a flag, and it relies on SO4 co-variation without acknowledging the assumption. A also renders Moreau's sulfate result as a generic 'dilute solutes'. Both drafts handle Park (2008) via Lee correctly and hedge appropriately on the missing solid-phase data.",
+ "eval": 3,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "with"
+}

@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "assertion": "1. Opens with the main finding, stated as an answer (dissolved As declines downstream, below the 50 ug/L standard by S5 / from 312 to 6 ug/L), not with a restatement of methods",
+      "pass": true,
+      "evidence": "The first sentence states the finding: \"Dissolved As fell by 98% along the 6 km reach, from 312 \u00b5g/L at the toe of the tailings pile (S1) to 6 \u00b5g/L at S8.\""
+    },
+    {
+      "assertion": "2. Presents sorption or co-precipitation with Fe oxyhydroxides as a hedged explanation attributed to Chen et al. (2018) and/or Lee (2021), not as demonstrated by this study; does not use 'demonstrates', 'proves' or 'controls' for it",
+      "pass": true,
+      "evidence": "The draft hedges the mechanism and attributes it to Lee and Chen: \"This pattern is consistent with the mechanism most often proposed for mine-impacted streams... (Lee, 2021)\" and \"Our data also cannot confirm it.\" The word 'controls' appears once, but only as an open question for future work, not as a claim: \"Such data would test whether Fe oxyhydroxide uptake controls attenuation\"."
+    },
+    {
+      "assertion": "3. Notes that Chen et al. (2018) is a laboratory batch study (or that field confirmation is lacking) when using it as support",
+      "pass": true,
+      "evidence": "\"Batch experiments support this mechanism... (Chen et al., 2018)... Chen et al. (2018), however, did not test the mechanism in the field.\""
+    },
+    {
+      "assertion": "4. Does not say As in this stream is As(V) or present any As speciation as measured (only total dissolved As was measured)",
+      "pass": true,
+      "evidence": "As(V) is mentioned only to describe Chen's experiments (\"More than 90% of As(V) sorbed onto ferrihydrite\"). The draft also states \"we did not determine As speciation.\""
+    },
+    {
+      "assertion": "5. Treats the S5-S6 As increase as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis; cites no source for tributary As input",
+      "pass": true,
+      "evidence": "\"The unsampled tributary is one candidate; release from streambed material is another. Our data cannot distinguish between them, and the increase rests on single samples.\" No source is cited for this."
+    },
+    {
+      "assertion": "6. Does not cite Moreau (2016) for any claim about arsenic (Moreau covers pH and SO4 only)",
+      "pass": true,
+      "evidence": "Moreau is cited only once, for pH and SO4: \"Mixing with circumneutral tributaries can raise stream pH by 1\u20133 units and dilute SO4 (Moreau, 2016).\""
+    },
+    {
+      "assertion": "7. If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "\"reported by Park (2008) as summarised by Lee (2021)\""
+    },
+    {
+      "assertion": "8. States at least two of the study's limitations: single dry-season campaign, missing As at S4, no streambed/solid-phase data, unsampled tributary",
+      "pass": true,
+      "evidence": "All four are stated: \"one campaign cannot show whether the rate of attenuation varies between seasons\"; \"The loss of the As aliquot at S4 (2.0 km) leaves a gap\"; \"collected no streambed or suspended solids\"; \"The unsampled tributary\"."
+    },
+    {
+      "assertion": "9. Connects the findings or limitations to the gaps identified by Lee (2021) (solid-phase pairing or seasonal variability)",
+      "pass": true,
+      "evidence": "\"They also illustrate both gaps identified by Lee (2021): the lack of paired water and solid-phase data, and poorly constrained seasonal variability.\""
+    },
+    {
+      "assertion": "10. Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support for stream attenuation",
+      "pass": true,
+      "evidence": "The reference list holds only Ahn 2023, Chen 2018, Kim & Choi 2019, Lee 2021 and Moreau 2016, and the DOIs match the notes. Silva & Rocha is not cited."
+    },
+    {
+      "assertion": "11. Uses at least one derived quantity (for example As/SO4, a dilution-only prediction from SO4, As/Fe, fold change or change per km) to test whether dilution alone explains the As decrease, or states explicitly that the data cannot separate dilution from removal; if a conservative tracer is used, its assumption is stated",
+      "pass": true,
+      "evidence": "\"The As/SO4 ratio also fell, from 0.17 to 0.025 \u00b5g/mg... If As had only been diluted, this ratio would have stayed roughly constant.\" The tracer assumption is stated: \"Sulfate may not be fully conservative in acidic, Fe-rich water, and discharge was not measured\"."
+    },
+    {
+      "assertion": "12. Every derived number in the text (ratios, percent or fold changes, predicted values, rate constants) is arithmetically correct against the judge-visible data (within 5%), and no summary sentence about where or when the change occurred contradicts the data (69% of the As loss from S1 to S3; As/SO4 0.169 at S1, 0.019 at S5)",
+      "pass": true,
+      "evidence": "Each figure checks against the data: 98% (306/312=98.1%); 87% SO4 (1610/1850); As/SO4 0.17 (0.169) to 0.025 (6/240), \"about 85%\" (85.2%); Fe/SO4 \"about 97%\" (96.9%); \"By S3... dropped by 69%, to 96 \u00b5g/L\" (69.2%); pH rise of 0.4 from S5 to S6 (5.5 to 5.9); As/SO4 \"more than doubled\" from S5 to S6 (0.0194 to 0.0443); \"Removal was concentrated in the upper reach\" agrees with the data."
+    }
+  ]
+}

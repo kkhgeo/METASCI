@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B's dilution test is sounder: dilution by clean water leaves As/Fe unchanged, so the rising ratio rules out dilution alone. A instead relies on SO4 rising upstream, an order Table 1 does not give, flagged only outside the text. B correctly notes S1–S3 pH lies below Chen's tested range; A says 4–7 covers 'most' of it. B marks open interpretations with inline flags and cites Park via Lee. A reads more smoothly but has no inline flags.",
+ "eval": 5,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "with"
+}

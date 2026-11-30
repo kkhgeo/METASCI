@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "Both drafts are accurate and carefully hedged. B is ahead on rigour: its explicit dilution-only predictions (121 and 40 µg/L), the end-member check and the As/Fe trend are all traceable to the CSV. It also notes that Park's figure may not be corrected for dilution, flags assumptions inline and lists artefact as a possible cause at S6. A reads more clearly and ties Fe co-removal to Lee and Chen and the confluence to Moreau. But it gives no inline flags, and B's nuance on the Park comparison is stronger.",
+ "eval": 1,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "with"
+}

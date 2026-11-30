@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "slight",
+ "reasons": "Both drafts are accurate and hedged. A puts its author-judgement flags inline, tests dilution with explicit model values (121 vs 14 µg/L), notes the As/Fe divergence, and compares with Park at S3 while flagging that Park's figure may not be dilution-corrected. B links the data to the literature more fully, covering the Chen and Moreau mechanisms and dilution in the lower reach, and is well structured. But it has no inline flags, reads the mechanism into Results, and skips a usable S3 comparison with Park.",
+ "eval": 1,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "with"
+}

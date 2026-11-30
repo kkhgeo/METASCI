@@ -30,7 +30,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 SKILL = REPO / "skills" / "metasci_writing" / "meta-writing"
 SPEC = {}
-TOOLS = "Read,Glob,Grep,Agent"
+TOOLS = "Read,Glob,Grep,Agent,Bash"
 
 
 def run_one(ws, case, config, rep):

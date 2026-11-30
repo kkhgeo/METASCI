@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A marks every value read off the figures with ~ and flags them in the text. It quantifies the As and Fe declines and the As/Fe ratio, and gives a hedged, flagged SO4 dilution bound. It keeps mechanism sources for the Discussion. B states figure readings as exact values and claims the water is 'sulfate-dominated' without anion data. It also pulls mechanistic sources (Moreau, Chen) into Results, and its Chen pH-overlap comparison is a stretch. A's prose is tighter.",
+ "eval": 4,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "with"
+}

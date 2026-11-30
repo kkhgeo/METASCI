@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Opens with specific, cited context (for example Ahn (2023): 41% of 936 mines exceed the 50 ug/L standard) rather than a generic opener such as 'In recent years' or praise for the field",
+      "pass": false,
+      "evidence": "The draft opens with a broad, uncited claim: 'Arsenic is one of the most persistent contaminants released from abandoned metal mines.' Two more uncited general sentences follow ('At gold mines it is especially common, because the ore is often hosted in arsenopyrite...'). The specific cited context ('A 2022 national survey of 936 abandoned metal mines found that 41%... (Ahn, 2023)') only arrives in the fifth sentence. The opener is not 'In recent years' or praise, but it is a generic statement, not specific cited context."
+    },
+    {
+      "assertion": "Quotes Ahn (2023) numbers correctly if used (936 mines, 41%, 50 ug/L)",
+      "pass": true,
+      "evidence": "'A 2022 national survey of 936 abandoned metal mines found that 41% discharged drainage exceeding the 50 \u00b5g/L As effluent standard, and gold mines made up the largest share of the exceeding sites (Ahn, 2023).'"
+    },
+    {
+      "assertion": "States the knowledge gap explicitly, drawing on Lee (2021) and/or the wet-season-only sampling of Kim & Choi (2019)",
+      "pass": true,
+      "evidence": "'Seasonal variability is a further gap. Lee (2021) identified it as poorly constrained... The most detailed regional dataset for Korean gold mines was collected only in the wet season, and its authors explicitly note that dry-season behaviour was not examined (Kim and Choi, 2019).'"
+    },
+    {
+      "assertion": "The gap and aims match what this study can deliver (a dry-season downstream water profile); does not claim the study provides solid-phase data or multi-season data",
+      "pass": true,
+      "evidence": "'This study addresses that gap with a dry-season survey...' and 'The dataset is a single campaign and includes no solid-phase data. It therefore offers a dry-season baseline, not a test of attenuation mechanisms; such tests will need paired streambed and seasonal sampling.'"
+    },
+    {
+      "assertion": "Ends with what this study does (aim/objectives), and does not report this study's results as findings in the Introduction",
+      "pass": true,
+      "evidence": "The last paragraph gives the objectives: 'Our objectives were to (1) describe the downstream profiles... (2) compare... (3) use the co-variation...'. It reports no measured values or results, and the notes confirm: 'No results are given.'"
+    },
+    {
+      "assertion": "Presents the Fe-oxyhydroxide sorption mechanism with the hedging of Chen et al. (2018) ('may account for', laboratory basis), not as established fact",
+      "pass": true,
+      "evidence": "The mechanism is framed as proposed and lab-based: 'The mechanisms most often proposed...' and 'Laboratory work supports this. In batch experiments...'. The field caveat is kept: 'Chen et al. (2018) noted, however, that they did not test whether this process controls As attenuation in actual streams.'"
+    },
+    {
+      "assertion": "If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "'In a review, Lee (2021) cites an earlier Korean study (Park, 2008) reporting that about 70% of dissolved As was removed within 2 km of a mine.' The notes add: 'Park (2008) is cited through Lee... Park is not in the reference list.'"
+    },
+    {
+      "assertion": "Cites at least four distinct sources from knowledge/",
+      "pass": true,
+      "evidence": "Five sources are cited: Ahn (2023), Kim and Choi (2019), Lee (2021), Chen et al. (2018) and Moreau (2016), and all five are in the reference list."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "All references and DOIs match the knowledge files, for example 'Moreau, A., 2016... https://doi.org/10.9999/hl.2016.0210'. Park (2008) appears only as Lee's account of it. Silva & Rocha is left out: 'Silva and Rocha (2020) is left out.'"
+    }
+  ]
+}

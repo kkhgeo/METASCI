@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "slight",
+ "reasons": "A tests dilution quantitatively with SO4-based predictions, keeps As/Fe and As/SO4 ratios, and states its assumptions as inline author flags. It checks the data against Chen critically: removal at pH 3.4 is outside that study's pH range. A also flags the question about how Park's value is defined. B is clearer, better organised, and adds a useful Moreau pH comparison. However, B has no inline flags, gives a coarser dilution analysis, and generalises more loosely ('all six mines'). A's prose is denser.",
+ "eval": 1,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "with"
+}

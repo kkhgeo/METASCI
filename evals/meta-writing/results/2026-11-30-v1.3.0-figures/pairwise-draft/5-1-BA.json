@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B notes that S1–S3 had pH 3.1–3.9, below Chen et al.'s tested range of pH 4–7. A wrongly says that range covers nearly the whole reach. B uses the rising As/Fe ratio to argue against dilution alone. That is stronger reasoning than A's, which rests on SO4, and B states its conservative-mixing assumption openly. B marks unsupported interpretations with inline flags and cites a source for its desorption point. A reads more smoothly, but it has an uncited effluent standard and no flags for the author.",
+ "eval": 5,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "with"
+}

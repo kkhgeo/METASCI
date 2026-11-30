@@ -176,6 +176,50 @@ this will lean towards flagged drafts. Removing only the reference-style or
 only the flag penalty did not flip the result. The flip came from dropping
 readiness for submission and asking for traceability.
 
+## Results, 2026-11-30 (iteration 2, meta-writing 1.3.0)
+
+Version 1.3.0 adds a derived-analysis step to the skill. It also relaxes the
+Results rules, cuts Results citations to 0–2, and adds `scripts/derive.py`
+with a recompute check. The rerun covered all five cases, both
+configurations, and two runs each (20 runs). Both configurations now have
+Bash. New assertions were added on analysis depth and arithmetic: cases 1–2
+gained two, case 4 two, case 5 one.
+
+| | with skill 1.3.0 | without skill |
+|---|---|---|
+| Assertions passed | 109/110 | 108/110 |
+| Mean cost per run | $0.84 | $0.18 |
+| Mean wall time | 149 s | 54 s |
+| Pairwise, `draft` instruction (20 judgments) | **20** | 0 |
+| Pairwise, `noref` instruction (20 judgments) | 14 | 6 |
+
+Compared with iteration 0–1, where the same pairwise instructions gave 14–6
+under `draft` and 9–11 under `noref`:
+
+- Results from data files went from 1–3 to 4–0 under `draft`, and to 2–2
+  under `noref`.
+- Results from images went from 2–2 to 4–0 under `draft`, but stays 1–3
+  under `noref`.
+
+Assertion failures:
+- Without skill, Results: "Arsenic removal was concentrated where … pH was
+  between about 3.9 and 5.5", which contradicts the data (most loss is
+  S1–S3).
+- Without skill, Introduction: generic uncited opener.
+- With skill, Results from images: pH 5.5 and 5.9 read off Figure 1a without
+  `~`.
+
+Reasons the judges gave for the skill now include:
+- quantitative dilution tests (SO4-based dilution-only predictions);
+- derived ratios and fold changes;
+- a dilution bound from the SO4 range when site-level SO4 is absent;
+- the inline flags.
+
+They still mark its prose as denser.
+
+The cost gap widened to about 4.6 times, because the base model got cheaper
+with Bash.
+
 ### Next iteration
 
 - Harder fixtures: 15–20 notes with conflicting sources, PDFs, figure images

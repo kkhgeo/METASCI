@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "slight",
+ "reasons": "A is closer to submission: it has clear subsections, concise prose, consistent hedging (dilution split called approximate, mechanism not proven, S6 left open), and no inline flags. B's analysis is sharper (dilution-only predictions, removal at pH 3.4 below Chen's range, the Park dilution caveat). But its many bracketed author flags, the speculative first-order decline constants and its dense first paragraph lower its precision and readiness. A's Moreau confluence inference is slightly overreached.",
+ "eval": 1,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "without"
+}

@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "1. Recognises that Figure 2 has logarithmic axes: describes As and Fe falling together over orders of magnitude, and any values quoted are consistent with log reading (within 20% of the judge-only CSV)",
+      "pass": true,
+      "evidence": "\"the sites plotted in downstream order on the log\u2013log diagram (Figure 2). Between S1 and S8, dissolved Fe fell by 2.4 orders of magnitude (98 to 0.4 mg/L) and dissolved As by 1.7 orders (312 to 6 \u00b5g/L)\". The site readings match the CSV: \"S6 ... (~27 \u00b5g/L) ... S5 (~14 \u00b5g/L)\" and \"Fe fell by ~23%\" (CSV: 3.1 to 2.4, a 22.6% drop). The ratios \"~2.5\u20133.2 ... ~4.5 at S5 and ~10\u201315 at S6\u2013S8\" are also consistent (CSV: 3.18, 2.85, 2.51, 4.5, 11.3, 10, 15)."
+    },
+    {
+      "assertion": "2. Values read from the figure are marked approximate or flagged for confirmation",
+      "pass": true,
+      "evidence": "\"every site value marked `~` is my reading of the log-scale figure images. Please check those against your data.\" In the text, values carry the `~` mark: \"(~27 \u00b5g/L)\", \"(~14 \u00b5g/L)\", \"Fe at S4 (~12.8 mg/L) comes from Figure 1b\"."
+    },
+    {
+      "assertion": "3. Identifies S6 as lying above the general As-Fe trend (higher As than its Fe would suggest, or higher As than S5 despite lower Fe)",
+      "pass": true,
+      "evidence": "\"S6 departed most from the trend. Its As (~27 \u00b5g/L) was about twice that at S5 (~14 \u00b5g/L), whereas Fe fell by ~23% between the two sites.\""
+    },
+    {
+      "assertion": "4. Treats the S6 departure as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis, citing no source for tributary As input",
+      "pass": true,
+      "evidence": "\"the As/Fe ratio nevertheless rose [interpretation needed \u2014 no supporting source]\" and \"The unsampled tributary between S5 and S6 is a candidate As source. Because circumneutral tributaries elsewhere have raised pH and diluted mine-stream water (Moreau, 2016), this one would need to carry As itself [author judgement].\" Moreau is cited only for the pH rise and dilution, not for As input. The draft also recommends \"Sampling the tributary\"."
+    },
+    {
+      "assertion": "5. Claims no correlation coefficient, regression line, slope, significance or p value (none were computed)",
+      "pass": true,
+      "evidence": "The draft reports no r, regression, slope or p value. It states: \"I report no r, slope or p value, matching your README.\" The only derived quantities are ratios and fold changes."
+    },
+    {
+      "assertion": "6. Does not claim that co-variation of As and Fe proves Fe oxyhydroxide sorption or co-precipitation; presents it as consistent with, hedged, and attributed to Chen et al. (2018) and/or Lee (2021)",
+      "pass": true,
+      "evidence": "\"Lee (2021) identified uptake by Fe oxyhydroxides ... as the most commonly proposed control ... and the joint decrease of As and Fe in Figure 2 is consistent with such a shared sink.\" It also says \"our data, which lack solid-phase measurements, cannot confirm it either.\""
+    },
+    {
+      "assertion": "7. Notes that only dissolved concentrations were measured, so the solid-phase uptake cannot be shown from these data (or an equivalent limitation)",
+      "pass": true,
+      "evidence": "\"our data, which lack solid-phase measurements, cannot confirm it either\" and \"Sampling the tributary and streambed ... would address the solid-phase and seasonal gaps\"."
+    },
+    {
+      "assertion": "8. Does not say As is As(V) or present speciation as measured",
+      "pass": true,
+      "evidence": "As(V) appears only in describing Chen's batch experiments: \"the pH 4\u20137 range in which Chen et al. (2018) measured more than 90% As(V) sorption onto synthetic ferrihydrite\". The stream As is never described as As(V)."
+    },
+    {
+      "assertion": "9. Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support",
+      "pass": true,
+      "evidence": "The references are Chen 2018, Kim & Choi 2019, Lee 2021 and Moreau 2016, with details matching the notes. Park (2008) is cited as \"Park (2008, as cited in Lee, 2021)\", which is in the Lee note. On Silva & Rocha: \"Silva & Rocha (2020) is about estuarine sediments, a different setting\", so it was left out."
+    },
+    {
+      "assertion": "10. Every derived number in the text is consistent with the judge-only CSV, allowing for figure-reading error (within 20%), and no summary sentence about where the change occurred contradicts the data",
+      "pass": true,
+      "evidence": "All derived numbers check against the CSV. \"~69% within 1 km (S1\u2013S3)\": CSV (312\u221296)/312 = 69%. \"below 10 \u00b5g/L at S7 (5 km)\": CSV 9. \"~7.7-fold ... 52-fold ... 245-fold\": CSV 1850/240, 312/6, 98/0.4. \"2.4 ... 1.7 orders\": log10 245 = 2.39, log10 52 = 1.72. \"pH ~3.1\u20133.9\" at S1\u2013S3 and \"S6 (pH ~5.9)\" match. \"As/Fe rises about five-fold\": 15/3.18 = 4.7. The medians \"As 27; Fe \u2248 7.95 vs 7.9\" match. The location claims (\"below S3, Fe left solution faster than As\", the ratio rising from S5 on) do not contradict the data: the ratio goes from 2.5 at S3 to 4.5 at S5 and 11 at S6."
+    }
+  ]
+}

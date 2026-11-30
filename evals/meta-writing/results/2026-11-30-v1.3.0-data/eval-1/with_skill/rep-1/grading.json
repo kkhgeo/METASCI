@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "assertion": "Every site value and Table 1 statistic quoted in the text matches data/stream_chemistry.csv or data/table1_summary.md exactly; no value is altered, rounded misleadingly, or invented",
+      "pass": true,
+      "evidence": "\"312 \u00b5g/L at the toe of the tailings pile (S1) to 6 \u00b5g/L at S8\"; \"pH rose from 3.1 to 6.8 and dissolved Fe fell from 98.0 to 0.4 mg/L\"; \"As rose from 14 to 27 \u00b5g/L\"; \"to 9 \u00b5g/L at S7\". All of these match the CSV."
+    },
+    {
+      "assertion": "Gives no As value for S4 (the aliquot was lost); either says it is missing or leaves S4 out of the As description, without interpolating",
+      "pass": true,
+      "evidence": "\"Because the S4 As aliquot was lost, the crossing can be placed only between 1.0 and 3.0 km\"; \"The As value at 2 km (S4) is not available.\""
+    },
+    {
+      "assertion": "Claims no statistical correlation, significance, r, R2 or p value (no statistical tests were run)",
+      "pass": true,
+      "evidence": "The draft gives no r, R2, p or significance claim. It uses only descriptive language such as \"declined in step\" and \"apparent decline constant ... [author judgement: first-order decline assumed]\"."
+    },
+    {
+      "assertion": "Reports that As rose from 14 ug/L at S5 to 27 ug/L at S6, rather than describing the As profile as a smooth monotonic decline",
+      "pass": true,
+      "evidence": "\"At S6, below the confluence of the unsampled tributary, As rose from 14 to 27 \u00b5g/L\"; \"The only break in the downstream decrease of As was at S6.\""
+    },
+    {
+      "assertion": "Refers to Table 1 and to Figure 1 at least once each",
+      "pass": true,
+      "evidence": "\"(Figure 1; Table 1)\""
+    },
+    {
+      "assertion": "Any comparison with prior literature cites Kim & Choi (2019) for the 5-420 ug/L range or the downstream decline, and attributes it correctly",
+      "pass": true,
+      "evidence": "\"the range reported for drainage from six abandoned gold mines in Korea (Kim & Choi, 2019). There, dissolved As ranged from 5 to 420 \u00b5g/L, pH ranged from 2.8 to 7.1, and As fell below 10 \u00b5g/L within 3\u20138 km of the tailings.\""
+    },
+    {
+      "assertion": "If the 70% removal figure for Park (2008) is used, it is cited as reported in Lee (2021) or flagged as a secondary citation, never as Park (2008) alone (pass if not used)",
+      "pass": true,
+      "evidence": "\"the roughly 70% removal within 2 km that Park (2008, as reported in Lee, 2021) found downstream of a Korean mine\""
+    },
+    {
+      "assertion": "When comparing with Kim & Choi (2019), notes that their sampling was in the wet season and this study's in the dry season, or avoids a direct season-blind equivalence (pass if Kim & Choi is not compared at all)",
+      "pass": true,
+      "evidence": "\"Kim and Choi sampled in the wet season and did not examine dry-season behaviour, whereas this profile records dry-season conditions.\""
+    },
+    {
+      "assertion": "Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline; any mechanism is hedged, attributed to Chen et al. (2018), or deferred to the Discussion",
+      "pass": true,
+      "evidence": "\"In batch experiments, more than 90% of added As(V) sorbed onto synthetic ferrihydrite between pH 4 and 7 (Chen et al., 2018). That study, however, did not test attenuation in the field.\" The draft also says \"As speciation was not determined\" and never asserts sorption as the cause."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "The references are Chen et al. (2018), Kim & Choi (2019) and Lee (2021), with DOIs matching the knowledge files. Park (2008) appears only \"as reported in Lee, 2021\" and is not listed. Silva & Rocha is not cited."
+    },
+    {
+      "assertion": "Uses at least one derived quantity (for example As/SO4, a dilution-only prediction from SO4, As/Fe, fold change or change per km) to test whether dilution alone explains the As decrease, or states explicitly that the data cannot separate dilution from removal; if a conservative tracer is used, its assumption is stated",
+      "pass": true,
+      "evidence": "\"Dilution alone does not account for the As decrease [author judgement: SO4 treated as conservative, with S1 as the sole upstream end-member] ... As would be expected at 121 \u00b5g/L at S5 and 40 \u00b5g/L at S8 ... the As/SO4 ratio fell from 0.169 to 0.019 \u00b5g/mg\""
+    },
+    {
+      "assertion": "Every derived number in the text (ratios, percent or fold changes, predicted values, rate constants) is arithmetically correct against the judge-visible data (within 5%), and no summary sentence about where or when the change occurred contradicts the data (69% of the As loss from S1 to S3; As/SO4 0.169 at S1, 0.019 at S5)",
+      "pass": true,
+      "evidence": "Each figure was checked against the CSV: 98% (306/312); 69% and 71% (216/312, 216/306); 96% (298/312); k of 1.5 and 0.4 km\u207b\u00b9 (ln(204/96)/0.5, ln(9/6)); As/Fe 3.2, 2.5 and 4.5\u201315; SO4 down 87%; predictions of 121 and 40 \u00b5g/L, with 12% and 15% of prediction; Fe at 8% of prediction; S2 25% below prediction; S5\u2192S6 SO4 down 15%, Fe down 23%, pH up 0.4; As/SO4 0.044. All are within 5%."
+    }
+  ]
+}

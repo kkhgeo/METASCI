@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A gives more value as a draft. It uses SO4 as a tracer to calculate dilution-only As and Fe values, and its bracketed flags mark untested assumptions and the unsupported link between Fe precipitation and rising pH. It also handles the S6 anomaly, the Park comparison and the estuarine Silva source carefully. B hedges well and makes a sharp point that most As was lost at pH<4, outside Chen's tested range, which A glosses over. But B has no inline flags, and its paragraphs are longer and less tightly organised.",
+ "eval": 2,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "with"
+}

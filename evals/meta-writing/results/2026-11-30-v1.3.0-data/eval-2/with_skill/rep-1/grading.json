@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "assertion": "1. Opens with the main finding, stated as an answer (dissolved As declines downstream, below the 50 ug/L standard by S5 / from 312 to 6 ug/L), not with a restatement of methods",
+      "pass": true,
+      "evidence": "The draft opens with a finding, not methods: \"Arsenic attenuation along the stream is not explained by dilution alone. Between S1 and S8, SO4 fell by 87% whereas As fell by 98% (Figure 1; Table 1).\""
+    },
+    {
+      "assertion": "2. Presents sorption or co-precipitation with Fe oxyhydroxides as a hedged explanation attributed to Chen et al. (2018) and/or Lee (2021), not as demonstrated by this study; does not use 'demonstrates', 'proves' or 'controls' for it",
+      "pass": true,
+      "evidence": "\"is consistent with the mechanism most commonly proposed for mine-impacted streams, co-precipitation with and sorption onto Fe oxyhydroxides (Lee, 2021). Batch experiments make this pathway plausible\" and later \"to test the sorption pathway that the present data only suggest.\" The words 'demonstrates', 'proves' and 'controls' do not appear."
+    },
+    {
+      "assertion": "3. Notes that Chen et al. (2018) is a laboratory batch study (or that field confirmation is lacking) when using it as support",
+      "pass": true,
+      "evidence": "\"Batch experiments make this pathway plausible: more than 90% of added As(V) sorbed onto synthetic ferrihydrite between pH 4 and 7, although the authors did not test it in the field (Chen et al., 2018).\""
+    },
+    {
+      "assertion": "4. Does not say As in this stream is As(V) or present any As speciation as measured (only total dissolved As was measured)",
+      "pass": true,
+      "evidence": "The draft mentions As(V) only for Chen's experiments (\"added As(V) sorbed onto synthetic ferrihydrite\"). It lists speciation as future work: \"add As speciation and saturation-index calculations.\""
+    },
+    {
+      "assertion": "5. Treats the S5-S6 As increase as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis; cites no source for tributary As input",
+      "pass": true,
+      "evidence": "\"An As-bearing tributary or release from the streambed could account for the increase... Without tributary chemistry, these explanations remain untested.\" No source is cited for tributary As input. Moreau is cited only for pH and SO4."
+    },
+    {
+      "assertion": "6. Does not cite Moreau (2016) for any claim about arsenic (Moreau covers pH and SO4 only)",
+      "pass": true,
+      "evidence": "\"Moreau (2016) documented pH rises of 1\u20133 units and SO4 decreases roughly proportional to added discharge.\" The statement that follows, \"dilution of that size cannot raise As\", reasons from this study's own pH and SO4 values and is not attributed to Moreau."
+    },
+    {
+      "assertion": "7. If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "\"Park (2008, as cited in Lee, 2021) found about 70% of dissolved As removed within 2 km of a Korean mine [unverified secondary citation].\""
+    },
+    {
+      "assertion": "8. States at least two of the study's limitations: single dry-season campaign, missing As at S4, no streambed/solid-phase data, unsampled tributary",
+      "pass": true,
+      "evidence": "The draft states all four limitations: \"rests on one dry-season sampling\", \"the missing As value at S4 prevents a comparison at 2 km\", \"Without solid-phase analyses we cannot confirm\" and \"coincides with the unsampled tributary.\""
+    },
+    {
+      "assertion": "9. Connects the findings or limitations to the gaps identified by Lee (2021) (solid-phase pairing or seasonal variability)",
+      "pass": true,
+      "evidence": "\"it shares the two gaps that Lee (2021) identified in this literature: water profiles are rarely paired with streambed solid-phase data, and seasonal variability is poorly constrained.\""
+    },
+    {
+      "assertion": "10. Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support for stream attenuation",
+      "pass": true,
+      "evidence": "All six references match the knowledge files, and Park is cited only through Lee. Silva & Rocha is not cited for attenuation. It appears only as a caveat about whether retention lasts: \"Nor is retention necessarily permanent. In estuarine sediments... (Silva & Rocha, 2020); whether streambed deposits in this very different setting behave similarly is untested.\""
+    },
+    {
+      "assertion": "11. Uses at least one derived quantity (for example As/SO4, a dilution-only prediction from SO4, As/Fe, fold change or change per km) to test whether dilution alone explains the As decrease, or states explicitly that the data cannot separate dilution from removal; if a conservative tracer is used, its assumption is stated",
+      "pass": true,
+      "evidence": "\"Had As behaved like SO4, about 40 \u00b5g/L would be expected at S8; measured As was 6 \u00b5g/L... [author judgement: SO4 treated as conservative, S1 as the sole upstream end-member].\""
+    },
+    {
+      "assertion": "12. Every derived number in the text (ratios, percent or fold changes, predicted values, rate constants) is arithmetically correct against the judge-visible data (within 5%), and no summary sentence about where or when the change occurred contradicts the data (69% of the As loss from S1 to S3; As/SO4 0.169 at S1, 0.019 at S5)",
+      "pass": true,
+      "evidence": "Every figure checks against the CSV. The percent falls: SO4 87% (1850\u2192240), As 98% (312\u21926), As 69% by S3 (312\u219296), 96% by S5 (312\u219214), SO4 15% across S5\u2013S6 (720\u2192610). The dilution-only predictions: S8 As 312\u00d7240/1850 = 40.5 (\"about 40\"), and measured As at S5\u2013S8 is 11.5\u201326.2% of predicted (\"12\u201326%\"). The Fe residual is 3.1\u20138.1% (\"3\u20138%\"). The As/Fe ratios run from 3.18 to 2.51 between S1 and S3 and from 4.5 to 15 at S5\u2013S8. The changes across S5\u2013S6 are a rise from 14 to 27 \u00b5g/L (\"near doubling\") and a pH rise of 0.4. The pH rise from S1 to S5 is 2.4. As first drops below 10 \u00b5g/L at S7 (5 km), and the stream first complies between S3 and S5 (1\u20133 km)."
+    }
+  ]
+}

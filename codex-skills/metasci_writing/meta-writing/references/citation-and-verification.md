@@ -147,6 +147,22 @@ Knowledge에서 온 인용마다:
 2. 어떤 경우에도 미확인 2차 인용을 원문 확인한 것처럼 제시하지 않는다
 ```
 
+### Step 3b: 파생 수치 검증 (내부 모순 차단)
+
+```
+1. 본문의 모든 파생 수치(비, 백분율 변화, fold-change, 예측값, 감쇠 상수)를 목록화
+2. 데이터 파일이 있으면 scripts/derive.py 또는 Bash로 재계산해 대조
+   - 불일치 → 본문 수정. 이미지 판독 기반이면 ~ 표기와 저자 확인 표시 유지
+3. 요약 문장 대조: "감소의 대부분이 X–Y 구간", "S5 이후 안정" 같은 문장을 단계별
+   변화(derive.py change)와 비교. 맞지 않으면 문장을 고친다
+4. 입력에 없는 값으로 만든 파생량(요약 통계만 있는 변수의 지점별 값, 결측 구간 보간)이
+   있으면 삭제
+5. 통계량(r, R², 기울기, p값)이 본문에 있으면 출처(사용자 데이터 또는 명시한 계산)를 확인.
+   없으면 삭제
+```
+
+결과는 보고서의 "Derived-Number Check" 표에 남긴다.
+
 ### Step 4: 소스별 검증
 
 ```
@@ -197,6 +213,13 @@ My Data:
 | ⚠️ | Figure 2 | fig2_timeseries.png | 이미지 판독 (~근사, 저자 확인 필요) |
 | ❌ | Figure 3 | [FILE NOT FOUND] | - |
 | ⚠️ Unreferenced | - | table2_summary.csv | 제공되었으나 본문에서 미언급 |
+
+### Derived-Number Check
+
+| 상태 | 본문 수치 | 재계산 값 | 계산 (명령) | 가정 |
+|------|----------|----------|------------|------|
+| ✅ | As/SO4 0.17 → 0.02 µg/mg (S1→S5) | 0.169 → 0.019 | derive.py data.csv ratio As SO4 | SO4 보존성 |
+| ❌ → 수정 | "most removal between pH 3.9 and 5.5" | S1→S3에서 69% 감소 | derive.py data.csv change As | — |
 
 ### Format Validation
 

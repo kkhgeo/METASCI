@@ -1,5 +1,23 @@
 # CHANGELOG — meta-writing (metasci_writing / finalized)
 
+## 1.3.0 (2026-11-30)
+
+데이터 분석 깊이 강화 (사용자 결정). 근거: `evals/meta-writing/` 1차·2차 평가에서
+스킬 없는 쪽이 Results에서 앞선 이유가 파생 분석(As/SO4 비로 희석과 제거 분리)이었고,
+스킬 쪽 Results는 기술 통계에 머물며 서론용 문헌(Ahn 2023)으로 분량을 채웠다.
+
+- **파생 분석 단계 신설** — `writing_template.md` Loop 3 §3-2. 경쟁 설명을 먼저 적고
+  그것을 가르는 파생량을 계산한다. 절차와 지구화학 분석 메뉴는 새 파일
+  `references/data_analysis.md`. 기존 §3-2·§3-3은 §3-3·§3-4로 이동.
+- **Results 규칙 완화** — `section_guides.md`. "해석·논평은 하지 않는다", "사실 대조에서
+  멈춘다"를 바꿔, 내 데이터와 파생량이 직접 보여 주는 것은 Results에 쓴다. 문헌 기반
+  메커니즘 논증은 여전히 Discussion. 그림 해석 가이드에 1.5단계(파생 분석) 추가.
+- **Results 인용 밀도 3–4 → 0–2**, 섹션 `min_citations`는 Results에 적용하지 않음.
+- **계산 수단과 검증** — `scripts/derive.py`(표준 라이브러리; 비, 희석만 가정한 예측값,
+  단계·누적 변화, 1차 감쇠 상수; 결측은 보간하지 않음), allowed-tools에 Bash 추가,
+  Phase 4 Step 3b(파생 수치 재계산, 요약 문장과 수치의 모순 점검).
+- 유지한 설계: 초안 스킬, 본문 인라인 표시, APA 7, Results 속 짧은 토의 허용.
+
 ## 1.2.2 (2026-08-19)
 
 - description에 국문 섹션 작성 라우팅 추가 — meta-writing-korean 신설에 따름.

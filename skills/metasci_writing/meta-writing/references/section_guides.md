@@ -150,10 +150,11 @@ particularly in [conditions where gap exists].
   - My Data: 그림/표 참조
   - Knowledge 카테고리: (본 연구 데이터)
 
-단락 2: 패턴 및 관계
-  - My Data: 변수 간 상관관계
-  - My Data: 공간적/시간적 패턴
-  - Knowledge: 비교용 선행연구 데이터
+단락 2: 패턴, 관계, 파생 분석
+  - My Data: 공간적/시간적 패턴, 변수가 함께 변하는 양상
+  - My Data: 파생 분석 결과 (writing_template §3-2, data_analysis.md) — 경쟁 설명을
+    가르는 파생량 1–2개와, 그것이 이 데이터에 대해 보여 주는 것. 가정은 인라인 표시
+  - Knowledge: 필요할 때만
 
 단락 3: 선행연구와 비교  ← results_style: with-comparison 일 때만
   - My Data vs Knowledge: 유사점과 차이점 (사실 대조까지만)
@@ -162,8 +163,15 @@ particularly in [conditions where gap exists].
 ```
 
 > **results_style 분기**: `data-only`이면 단락 3을 생략하고 비교 문장 전체를 Discussion으로
-> 넘긴다. `with-comparison`(기본)이면 단락 3을 쓰되 **사실 대조에서 멈춘다** — "무엇이
-> 비슷하고 무엇이 다른가"까지가 Results, "왜 그런가"는 어느 설정에서도 Discussion이다.
+> 넘긴다. `with-comparison`(기본)이면 단락 3을 쓴다.
+>
+> **Results에 들어갈 수 있는 해석과 없는 해석을 구분한다.**
+> - 들어간다: 내 데이터와 그 파생량이 **직접** 보여 주는 것. 예: "희석만 가정하면 S5에서
+>   ~121 µg/L가 예상되나 측정값은 14 µg/L였다 — 희석만으로는 감소를 설명할 수 없다
+>   [author judgement: SO4 treated as conservative]." 선행연구와 짧게 대조하는 문장도 된다.
+> - 넣되 표시한다: 문헌에 기댄 메커니즘을 짧게 언급할 때는 헤징하고 출처를 붙인다
+>   ("consistent with sorption onto Fe oxyhydroxides (Chen et al., 2018)").
+> - Discussion으로 보낸다: 메커니즘의 본격 논증, 여러 문헌을 엮은 해석, 함의.
 
 ### My Data → Knowledge 비교 패턴
 
@@ -210,7 +218,11 @@ not been previously reported in [relevant domain/context]."
 
 ### Results 작성 규칙
 
-- **관찰한 것을 기술한다. 해석·논평은 하지 않는다.** 방법을 다시 설명하지 않는다.
+- **관찰한 것과, 내 데이터가 직접 보여 주는 것을 쓴다.** 파생 분석으로 경쟁 설명을 가를
+  수 있으면 그 결론까지 Results에 쓴다 (가정은 인라인 표시). 문헌 기반 메커니즘 논증은
+  Discussion 몫이다. 방법을 다시 설명하지 않는다.
+- **파생 수치와 요약 문장이 서로 맞아야 한다.** "감소의 대부분이 X–Y 구간에서 일어났다"
+  같은 요약은 계산된 단계별 변화와 대조한 뒤 쓴다.
 - **표·그림에 이미 실린 값을 본문에서 되풀이하지 않는다.** 표 전체를 산문으로 재서술하는
   것은 금지다. 다만 비교나 논지 전개에 필요한 **핵심 수치 1-2개**는 본문에 인용해도 된다.
   판단 기준: 그 수치를 빼면 문장의 논지가 성립하지 않는가, 아니면 표를 보라고 하면 되는가?
@@ -306,6 +318,10 @@ not been previously reported in [relevant domain/context]."
 - 데이터 포인트 분포와 패턴 식별
 - 정량적 정보 추출 (범위, 그룹, 추세)
 ```
+
+**1.5단계: 파생 분석** — writing_template §3-2와 `data_analysis.md`. 그림이 보여 주는 패턴을
+두고 어떤 설명들이 경쟁하는지 적고, 그림·표에서 계산할 수 있는 파생량으로 가른다.
+이미지에서 읽은 값으로 만든 파생량은 근사값(~)이다.
 
 **2단계: Knowledge와 비교**
 ```
@@ -515,7 +531,8 @@ values] in [different context]."
 
 - Introduction: 단락당 3-5개
 - Methods: 단락당 2-3개
-- Results: 단락당 3-4개 (비교 시)
+- Results: 단락당 0-2개. Results의 분량은 내 데이터 분석이 채운다. 서론용 배경 문헌(국가 통계, 일반 현황)을
+  Results에 넣지 않는다. 섹션 전체 `min_citations`는 Results에 적용하지 않는다
 - Discussion: 단락당 4-6개
 
 ### 시제 사용

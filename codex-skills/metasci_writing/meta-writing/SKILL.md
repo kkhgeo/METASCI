@@ -78,7 +78,7 @@ Knowledge Sources:
   web_search: [allowed/not allowed]
 
 Settings:
-  min_citations: [distinct sources across the whole section, default 5]
+  min_citations: [distinct sources across the whole section, default 5; not applied to Results]
   paragraphs: [1-3, default 2]
   words_per_paragraph: [150-250]
   citation_style: APA 7
@@ -93,8 +93,8 @@ Settings:
 > comparison sentences out of Results and into Discussion.
 > `min_citations` counts **distinct sources across the section**. Citations *per paragraph*
 > vary by section and are set in one place only — `section_guides.md` §공통 주의사항 §인용 밀도
-> (Introduction 3-5, Methods 2-3, Results 3-4, Discussion 4-6). Use that table, not a
-> single global number.
+> (Introduction 3-5, Methods 2-3, Results 0-2, Discussion 4-6). Use that table, not a
+> single global number. In Results the space goes to analysing My Data, not to citations.
 ```
 
 ### Section Reference
@@ -135,6 +135,8 @@ Loop 2: Knowledge Reading
 
 Loop 3: My Data Analysis + Additional Sources
   - Analyze My Data figures/tables (extract patterns, values)
+  - Derived analysis: name the competing explanations, compute the quantities
+    that separate them (writing_template §3-2, references/data_analysis.md)
   - Generate comparison pairs between My Data and Knowledge
   - Read additional Knowledge/PDF files
   - Intermediate Result B
@@ -154,7 +156,7 @@ sequentially.
 
 | Gap Type | Judgment Criteria | Response |
 |----------|------------------|----------|
-| Insufficient citations | Below minimum citation count | Additional PDF/Web search |
+| Insufficient citations | Below minimum citation count (not checked for Results) | Additional PDF/Web search |
 | Insufficient comparison data | No prior studies matching My Data patterns | Web search |
 | Insufficient recent research | No studies after 2023 | Web search |
 | Insufficient interpretation basis | No theories/mechanisms to cite in Discussion | PDF/Web search |
@@ -194,6 +196,18 @@ and is what to consult when the manual and another reference here appear to disa
 - My Data is described directly without citations. Reference as "(Figure 1)", "(Table 2)".
 - Knowledge Sources must always be cited in (Author, Year) format.
 - When mixing My Data and Knowledge in a single sentence, clearly indicate which is original research and which is prior literature.
+
+**Derived Analysis Rule (Results, Discussion, figure/table requests):**
+- Description is not enough. Before drafting, run writing_template §3-2: list the
+  explanations the data must choose between and compute the quantities that separate
+  them, following `references/data_analysis.md`.
+- Compute with `scripts/derive.py` or Bash when a data file exists. Never do the
+  arithmetic in your head. Values derived from figure readings are approximate (`~`).
+- State each derived result's assumption inline, for example
+  `[author judgement: SO4 treated as conservative]`. Where the data cannot separate two
+  explanations, say so. That is a result.
+- What the derived quantities show about this data set belongs in Results. The
+  literature-based argument for why belongs in Discussion.
 
 **Paragraph Writing Rules:**
 1. Topic sentence: Begin with the central claim
@@ -244,6 +258,9 @@ about to be deleted is wasted effort.
       Do Results and Discussion follow the same sequence as Methods?
 - [ ] **Coverage** — is any claim in the section left unsupported, and is any collected
       source left unused for no reason?
+- [ ] **Analysis depth** (Results, Discussion, figure/table requests) — does the draft
+      use at least one derived quantity to separate competing explanations, or say
+      that the data cannot? Is any Results citation there only to reach a count?
 
 ### Local pass (language)
 
@@ -271,6 +288,9 @@ post-verification correction rules, and the report template Step 5 fills in.
 Step 1: Citation-Reference matching (in-text citations <-> References)
 Step 2: APA 7 format verification (required fields, formatting)
 Step 3: Claim-Source fidelity (does the cited work actually support the claim?)
+Step 3b: Derived-number check (recompute every derived value in the text from the
+         data with scripts/derive.py or Bash; check every summary sentence, such as
+         "most of the decrease occurred between X and Y", against those numbers)
 Step 4: Source-specific verification (Knowledge original cross-check, PDF metadata, Web URL)
 Step 5: Generate verification report (PASS / ISSUES FOUND status + issue list)
 ```
@@ -290,6 +310,9 @@ states it. Mark anything you cannot confirm as `[unverified claim]` and report i
 - [ ] My Data references (Figure/Table) match actual files
 - [ ] **Every supplied figure/table is referenced somewhere in the text** (reverse check)
 - [ ] Values read from figure images are marked approximate unless taken from raw data
+- [ ] **Every derived value was recomputed and matches; no summary sentence contradicts
+      the draft's own numbers**
+- [ ] No r, R², slope or p value appears unless the data or a stated computation supplies it
 - [ ] No fabrication of DOI/URL/year/author
 - [ ] No verbatim sentences carried over from sources without quotation marks
 
@@ -353,6 +376,8 @@ the numbers themselves.
 
 - Carry Figure/Table numbers through exactly as the source files number them
 - Report each value as the data file states it
+- Derive only from values the inputs hold: no site-level value for a variable that the
+  inputs give only as summary statistics, and nothing interpolated across a missing value
 - **Values read off a figure image are approximations.** If raw data (CSV/Excel) exists,
   take numbers from it. Numbers read only from an image are written with `~` and must be
   confirmed by the author before they stand as reported values. If axis labels, units, or
@@ -365,6 +390,8 @@ the numbers themselves.
 | File | Read when | What only this file has |
 |------|-----------|-------------------------|
 | `references/writing_template.md` | Phase 2-3 | Extraction formats, My Data analysis procedure, gap-report template, web-search rules, per-source handling, output templates |
+| `references/data_analysis.md` | Loop 3 §3-2 — Results, Discussion, figure/table requests | Competing-explanation procedure, menu of derived quantities with the assumption each needs, where derived results go |
+| `scripts/derive.py` | Loop 3 §3-2 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
 | `references/parallel-processing.md` | Loop 1 counts 3+ Knowledge files, 2+ PDFs, or figures and tables both | Dispatch thresholds, subagent prompts, merge rule |
 | `references/section_guides.md` | Phase 3, 3.5 — per section | **How** to write it: structure, transitions, worked phrasing, tense table, voice policy, reporting verbs, citation density, expressions to avoid. Covers Introduction, Methods, Results, Discussion, Abstract, Conclusion, and figure/table interpretation |
 | `references/citation-and-verification.md` | Phase 4 | APA 7 required fields, in-text forms per source type, Step 3 fidelity procedure, report template, post-verification correction rules |
@@ -379,4 +406,4 @@ the field, restating the abstract, chaining objectives together — are in the m
 
 ---
 
-**Version**: 1.2.2
+**Version**: 1.3.0

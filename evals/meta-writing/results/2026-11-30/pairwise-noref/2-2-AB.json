@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B separates dilution from removal with tracer-based predictions plus As/SO4 and Fe/SO4 ratios. Its hedging is more rigorous: it states the mechanism as consistent with the data but not demonstrated, and it names the limits on speciation, solids and statistics. It also treats S4 and S6 well and needs no inline flags. A is accurate, but its third paragraph is crowded and it leaves unresolved flags. B's weaknesses: overlong paragraphs, a slightly inconsistent claim about the pH range where most removal occurred, and an unsourced suggestion for the tributary As source.",
+ "eval": 2,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

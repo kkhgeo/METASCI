@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "Both drafts use the data and sources faithfully, and their dilution arithmetic is correct. B is more critical: it points out that the steepest As loss happened at pH 3.1–3.9, below the range Chen tested. It also shows that the tributary would need more than 27 µg/L As to explain S6, and its inline flags mark the claims no source supports. A makes the important point about colloids passing the 0.45 µm filter. However, it glosses over the pH mismatch, has no inline flags, and overreaches slightly on exposure risk.",
+ "eval": 2,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "with"
+}

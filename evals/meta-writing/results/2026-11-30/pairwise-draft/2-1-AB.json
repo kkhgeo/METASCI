@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "slight",
+ "reasons": "Both drafts get the data and the dilution arithmetic right. A is tighter and more critical. It notes that the steepest As loss happened at pH 3.1–3.9, below the range Chen et al. tested, and its >27 µg/L argument at the S5–S6 junction is sharp. Its inline flags mark the points that need the author's judgement. B adds a useful Fe dilution check and the colloid caveat. However, it has no inline flags, it glosses over the pH mismatch and it is wordier, with a slight overreach on exposure risk.",
+ "eval": 2,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "with"
+}

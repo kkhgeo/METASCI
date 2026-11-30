@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "slight",
+ "reasons": "A is closer to submission-ready. It uses SO4 as a tracer for both As and Fe, flags the colloidal pass-through of the 0.45 µm filter, and treats the S6 reversal cautiously. Its paragraphs are clearly organised. B makes sharper points (removal below Chen's pH range, the >27 µg/L mixing constraint) but adds speculation about pH-8 desorption. It also uses Moreau to justify SO4 dilution, runs implications into limitations, and leaves unresolved inline flags in the text.",
+ "eval": 2,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "without"
+}

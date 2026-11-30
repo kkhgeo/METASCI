@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A is the better draft. It flags the points the author must judge inline: the SO4 conservativeness assumption, the rising As/Fe ratio, the S6 anomaly and Park as a secondary citation. It also notes that the steep S1–S3 decline (pH ~3.1–3.9) falls below the range Chen tested. B reads more fluently, but it adds its own explanations without flagging them: pH- and speciation-dependent sorption for the As/Fe rise, and dismissing desorption at S6. It also wrongly says Chen's range covers S3, and gives the author no inline flags.",
+ "eval": 5,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "with"
+}

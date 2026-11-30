@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "Both drafts are faithful and hedged, and neither invents values. B marks figure-read values with '~' in the text, ties its arithmetic to Table 1 (245-fold vs 52-fold) and uses the observed ~0.4 pH step at the confluence to test Moreau. A cites Moreau's 1–3 unit rise but never compares it with its own data. A's sorption-versus-dilution caveat and its S5 pH observation are useful. Still, its approximate values go unmarked, and some interpretation would sit better in the Discussion.",
+ "eval": 4,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "with"
+}

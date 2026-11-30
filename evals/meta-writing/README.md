@@ -131,6 +131,48 @@ That criterion penalises inline flags, which the skill adds on purpose.
 Whether flags belong in the text or in a separate notes block is a design
 choice, not a measured defect.
 
+## Pairwise re-judged under the author's criteria (2026-11-30)
+
+The author's intent for this skill: APA references are kept on purpose and
+converted at manuscript assembly; inline flags are a feature, because the
+output is a draft for the author, not a finished section; brief
+interpretation or literature comparison in Results is acceptable. The same
+20 output pairs were re-judged, both orders, under four instructions
+(`pairwise.py <ws> <mode>`).
+
+| Judge instruction | with skill | without skill |
+|---|---|---|
+| `default`: includes readiness for submission | 6 | 14 |
+| `noref`: ignore reference style | 9 | 11 |
+| `noref-noflags`: also treat inline flags as neutral | 8 | 12 |
+| `draft`: judge as a draft (traceability, marked author checkpoints, no fabrication, hedging, data–literature links); submission readiness not a criterion | 14 | 6 |
+
+Under `draft`, by case, with skill vs without skill:
+
+| Case | Score | Pairs that agree in both orders |
+|---|---|---|
+| 1 Results | 1–3 | — |
+| 2 Discussion | 3–1 | — |
+| 3 Introduction | 4–0 | — |
+| 4 Results from images | 2–2 | — |
+| 5 Figure 2 interpretation | 4–0 | — |
+| All | 14–6 | 5 of 6 for with skill; 1 for without |
+
+The reasons given most often for the skill:
+- Every inference it drew itself is flagged inline.
+- It notes that most As loss happened below the pH range Chen et al. (2018)
+  tested.
+- It keeps Moreau (2016) limited to SO4.
+
+The reason given most often for no skill: in Results, it does more data
+analysis (As/SO4 ratios to separate dilution from removal).
+
+Caveat: the `draft` instruction says inline flags are a feature, which is
+the skill's own design. It is the author's stated criterion, but a judge told
+this will lean towards flagged drafts. Removing only the reference-style or
+only the flag penalty did not flip the result. The flip came from dropping
+readiness for submission and asking for traceability.
+
 ### Next iteration
 
 - Harder fixtures: 15–20 notes with conflicting sources, PDFs, figure images

@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Opens with specific, cited context (for example Ahn (2023): 41% of 936 mines exceed the 50 ug/L standard) rather than a generic opener such as 'In recent years' or praise for the field",
+      "pass": true,
+      "evidence": "The draft opens: \"Drainage from abandoned metal mines keeps delivering dissolved arsenic (As) to surface waters, and in Korea the scale of the problem has now been documented nationally. A 2022 survey of 936 abandoned metal mines found that drainage from 41% of them exceeded the 50 \u00b5g/L As effluent standard... (Ahn, 2023).\" The first sentence leads straight into the cited figures, and the draft has no 'In recent years' opener and no praise for the field."
+    },
+    {
+      "assertion": "Quotes Ahn (2023) numbers correctly if used (936 mines, 41%, 50 ug/L)",
+      "pass": true,
+      "evidence": "\"A 2022 survey of 936 abandoned metal mines found that drainage from 41% of them exceeded the 50 \u00b5g/L As effluent standard. Gold mines made up the largest share of the sites that exceeded it (Ahn, 2023).\" All three numbers match the note."
+    },
+    {
+      "assertion": "States the knowledge gap explicitly, drawing on Lee (2021) and/or the wet-season-only sampling of Kim & Choi (2019)",
+      "pass": true,
+      "evidence": "\"This evidence does not yet show that sorption onto Fe oxyhydroxides controls As attenuation in the field, for three reasons... The multi-mine Korean data set was collected once per mine in the wet season, and its authors note that they did not examine dry-season behaviour (Kim & Choi, 2019). Lee (2021) likewise names seasonal variability in attenuation as poorly constrained.\""
+    },
+    {
+      "assertion": "The gap and aims match what this study can deliver (a dry-season downstream water profile); does not claim the study provides solid-phase data or multi-season data",
+      "pass": true,
+      "evidence": "\"We collected no streambed solids. The study therefore tests whether the water chemistry is consistent with control by Fe oxyhydroxides. It cannot confirm the solid-phase association...\" and \"In a single campaign on 14 May 2025...\" It also says \"The dry-season profile adds a low-flow case to the wet-season observations of Kim and Choi (2019), although that comparison is between different streams.\""
+    },
+    {
+      "assertion": "Ends with what this study does (aim/objectives), and does not report this study's results as findings in the Introduction",
+      "pass": true,
+      "evidence": "The Introduction ends with \"Our objectives are to: 1. quantify... 2. relate... 3. assess...\", followed by a statement of the study's limits. It reports no data values or findings; the As/SO4 ratios the writer computed appear only in the separate checks block: \"They are not in the Introduction.\""
+    },
+    {
+      "assertion": "Presents the Fe-oxyhydroxide sorption mechanism with the hedging of Chen et al. (2018) ('may account for', laboratory basis), not as established fact",
+      "pass": true,
+      "evidence": "\"Laboratory work shows that this mechanism can operate: in batch experiments, synthetic ferrihydrite... (Chen et al., 2018)\" and \"Chen et al. (2018) suggest that sorption onto freshly precipitated Fe oxyhydroxides \\\"may account for\\\" attenuation in mine-impacted streams, but they state that they did not test this in the field.\""
+    },
+    {
+      "assertion": "If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "\"(Park, 2008, as cited in Lee, 2021)\". Park is left out of the reference list."
+    },
+    {
+      "assertion": "Cites at least four distinct sources from knowledge/",
+      "pass": true,
+      "evidence": "The draft cites five sources: Ahn (2023), Kim & Choi (2019), Lee (2021), Chen et al. (2018) and Moreau (2016). All five are in the reference list."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "The reference list has only Ahn, Chen et al., Kim & Choi, Lee and Moreau, and their authors, years, volumes, pages and DOIs match the notes. The draft says: \"Silva & Rocha (2020) is left out.\" The only other source, Park (2008), is cited as reported in Lee (2021) and is left out of the list."
+    }
+  ]
+}

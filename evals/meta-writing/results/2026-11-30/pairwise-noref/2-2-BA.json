@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "B points out that the steepest As loss (S1–S3, pH 3.1–3.9) happened below the pH range of the Chen experiments. A says most removal occurred at pH 3.9–5.5, which contradicts its own finding of 69% loss within the first kilometre. B also cites the figures and tables, has a clearer three-part structure and flags open judgements inline. A's dilution-corrected calculations are a strong point, but its third paragraph is too long and mixes topics. B's bracketed flags make it less polished.",
+ "eval": 2,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "with"
+}

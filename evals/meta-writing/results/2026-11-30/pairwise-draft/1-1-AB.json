@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "B links the data to the literature more usefully. Its As/SO4 ratio analysis (checked against the data, assumption stated) argues for removal beyond dilution. The Chen and Lee mechanism comparisons are hedged and admit that solid-phase data are missing. Its reading of the As rise at the tributary is sharper. A is faithful and careful and has valuable inline flags, such as Park's concentration-versus-load question, but it stays mostly descriptive. B has no inline flags and gives more interpretation than Results needs.",
+ "eval": 1,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "without"
+}

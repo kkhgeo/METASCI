@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A gives more precise data analysis: dilution-only predictions, the As/Fe decoupling, the early As loss at pH 3.9 lying outside Chen's tested range, and a quantitative Moreau comparison. It also flags points for the author inline. A has the SO4-removal logic right: SO4 precipitation would make the removal estimate conservative. B gets that direction backwards, which is a scientific error. B is clear and well hedged but less analytical, and it has no inline flags.",
+ "eval": 2,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "with"
+}

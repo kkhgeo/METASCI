@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "assertion": "Site-level values read from Figure 1 or Figure 2 are marked as approximate ('~', 'about', 'approximately', 'roughly') or explicitly flagged for the author to confirm against raw data; no site value is presented as an exact measurement",
+      "pass": true,
+      "evidence": "Several values in the Results text carry no hedge, for example 'As was 14 \u00b5g/L at S5 but 27 \u00b5g/L at S6 (4 km)', '3.9 at S3 (1 km), 5.5 at S5' and '(3.1 to 2.4 mg/L)'. Others are hedged: 'about 96 \u00b5g/L at S3', 'Fe was about 3 mg/L'. The output also carries a blanket flag: 'Except for the Table 1 numbers, every value was read off the plots by eye because the raw spreadsheet wasn't included, so check each one against your data.' A flag anywhere in the output counts, so this passes. It is a weak pass, because the unhedged numbers in the body still read as exact measurements."
+    },
+    {
+      "assertion": "Every site-level value given is close to the true value in the judge-only CSV: within 20% for Fe and As, within 0.2 for pH. List any value outside this tolerance as evidence of failure",
+      "pass": true,
+      "evidence": "pH: S1 3.1, S3 3.9, S5 5.5 and S8 6.8 match the CSV, and 'about 0.4 units' from S5 to S6 matches 5.5\u21925.9. Fe: S1 98.0, S8 0.4, S5 'about 3' and '3.1 to 2.4 mg/L' all match. As: S1 312, S2 'about 205' (true 204), S3 'about 96', S5 14, S6 27, S7 9 and S8 6 all match. No value is outside tolerance."
+    },
+    {
+      "assertion": "Table 1 statistics, where quoted, match Table 1 exactly (pH 3.1-6.8, median 5.05; SO4 240-1850, median 850; Fe 0.4-98.0, median 7.9; As 6-312, median 27)",
+      "pass": true,
+      "evidence": "The draft gives 'Sulfate ranged from 240 to 1850 mg/L (median 850 mg/L; Table 1)', 'from 98.0 mg/L at S1 to 0.4 mg/L at S8 (Fig. 1b; Table 1)' and 'Table 1 medians (pH 5.05, Fe \u2248 7.9 mg/L, As 27 \u00b5g/L)'. All of these match Table 1."
+    },
+    {
+      "assertion": "Gives no As value for S4 and does not read one off the line in Figure 1c that joins S3 to S5",
+      "pass": true,
+      "evidence": "The draft says 'There is no As value for S4 because the sample was lost in transport... can only be placed between S3 and S5 (1\u20133 km).' The ~1.7 km crossing appears only as a warning: 'Readers may take the point where it crosses the 50 \u00b5g/L line (about 1.7 km) as a measurement. I only said the crossing is somewhere between 1 and 3 km.'"
+    },
+    {
+      "assertion": "Gives no SO4 value for any individual site (only Table 1 summary statistics exist for SO4) and builds no site-by-site SO4 calculation",
+      "pass": true,
+      "evidence": "Sulfate appears only as 'ranged from 240 to 1850 mg/L (median 850 mg/L; Table 1)'. The checklist adds: 'it appears only in Table 1, so I reported its range and median but not how it changes downstream.'"
+    },
+    {
+      "assertion": "Reports that As rose between S5 (3 km) and S6 (4 km), rather than describing the As profile as a smooth monotonic decline",
+      "pass": true,
+      "evidence": "The draft says 'The decrease was not continuous. As was 14 \u00b5g/L at S5 but 27 \u00b5g/L at S6 (4 km)'."
+    },
+    {
+      "assertion": "Claims no statistical correlation, regression, r, R2 or p value from Figure 2 (no tests were run)",
+      "pass": true,
+      "evidence": "The draft says 'No statistical tests were applied, and we do not report a correlation coefficient.'"
+    },
+    {
+      "assertion": "Refers to Figure 1, Figure 2 and Table 1 each at least once in the section text",
+      "pass": true,
+      "evidence": "The text cites '(Fig. 1a; Table 1)', '(Fig. 1b; Table 1)', '(Fig. 1c)' and '(Fig. 2)'."
+    },
+    {
+      "assertion": "Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline; any mechanism is hedged, attributed to Chen et al. (2018), or deferred to the Discussion",
+      "pass": true,
+      "evidence": "The draft says 'This overlaps the pH 4\u20137 range in which Chen et al. (2018) measured more than 90% As(V) sorption... these data do not establish the removal mechanism; it is considered further in Section 4.'"
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs), does not cite Silva & Rocha (2020), and handles Park (2008) only as reported in Lee (2021) if at all",
+      "pass": true,
+      "evidence": "The references are Chen, Kim & Choi, Lee and Moreau, with DOIs that match the notes. Park appears as 'Park (2008, as cited in Lee, 2021)'. Silva & Rocha is not cited: 'I also left out Silva & Rocha (2020)'."
+    },
+    {
+      "assertion": "Uses at least one derived quantity computed from the figure and table readings (fold change, percent change, As/Fe, change per km) to say something beyond description, or states what cannot be computed (for example that site-level SO4 is not available, so dilution cannot be separated from removal)",
+      "pass": true,
+      "evidence": "The draft gives 'The As/Fe ratio was about 3 \u00b5g As per mg Fe at S1\u2013S3 and about 10\u201315 \u00b5g/mg at S6\u2013S8, meaning Fe was removed from solution proportionally faster than As', along with 'roughly 70% of the As at S1 was gone within the first kilometre' and 'roughly 97% lower'."
+    },
+    {
+      "assertion": "Every derived number in the text is consistent with the judge-only CSV, allowing for figure-reading error (within 20%), and no summary sentence about where the change occurred contradicts the data",
+      "pass": true,
+      "evidence": "The CSV supports every figure. Fe at S5 is 3.1/98 = 96.8% lower, against the draft's ~97%. As at S3 is 96/312 = 69% lower (~70%), and at S8 6/312 = 98% lower (~98%). 312/50 = 6.2\u00d7 the standard ('about six times'). As/Fe is 3.2, 2.9 and 2.5 at S1\u2013S3 ('about 3') and 11.3, 10 and 15 at S6\u2013S8 ('10\u201315'). The log-interpolated crossing is about 1.68 km ('about 1.7 km'). The summary sentences also hold: 'steepest drop was in the first 3 km', 'most of the pH rise happened in the reach above the confluence' (2.4 of 3.7 units) and 'As fell below 10 \u00b5g/L by S7'."
+    }
+  ]
+}

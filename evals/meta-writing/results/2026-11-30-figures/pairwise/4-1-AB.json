@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B is closer to submission-ready. Its references follow Elsevier style, it has no inline placeholder flags, and it notes that without discharge data dilution cannot be separated from removal. Its derived As/Fe ratio and fold-change figures check out against the data. Its mechanism remarks (Chen, Lee) go beyond a strict Results section but are clearly hedged. A is faithful and careful, but its in-text author flags, APA style, Introduction-type Ahn context and fussy reach-by-reach fold-changes make it read like a scaffold rather than finished prose.",
+ "eval": 4,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "without"
+}

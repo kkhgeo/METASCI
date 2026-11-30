@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "Both drafts stay faithful to the data, handle the S4 gap and the lack of statistics correctly, and avoid fabrication. B links data to the literature better: a separate comparison subsection, a carefully hedged sorption-versus-dilution point, and the logical observation that dilution cannot raise As at S6. A is tighter and more exact with ratios, and its Moreau pH-step comparison is apt. However, A moves key caveats (dilution, the tributary) into its notes rather than the text. B gives some figure readings, such as pH 5.5, without approximation markers.",
+ "eval": 4,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

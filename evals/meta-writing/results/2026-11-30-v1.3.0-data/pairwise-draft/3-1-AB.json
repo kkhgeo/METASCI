@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A ties every claim to a source and flags the uncertain points inline: the country covered by the Ahn inventory, the unsupported dry-season reasoning, SO4 treated as conservative, and its own linking arguments. Its testable dilution-versus-removal hypothesis, with SO4 as tracer, links the data to the literature well. B is cleaner and well scoped. But inside the text it applies Ahn's survey to Korea without a flag, makes uncited claims about tailings chemistry and dry-season dilution, and measures stream water against an effluent standard.",
+ "eval": 3,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "with"
+}

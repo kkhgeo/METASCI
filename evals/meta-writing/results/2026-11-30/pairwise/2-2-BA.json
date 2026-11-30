@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B is more accurate. It correctly says sulfate loss would make the ratio understate As removal. A gets this backwards: it says such loss means removal was overestimated. B also points out that the steepest As loss happened at pH 3.1–3.9, below the range Chen tested, and it argues against pH-driven desorption at S6. A uses the right Elsevier reference style and its dilution calculation is clear, but it misplaces where most removal happened. B's bracketed flags and APA references need cleanup.",
+ "eval": 2,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "with"
+}

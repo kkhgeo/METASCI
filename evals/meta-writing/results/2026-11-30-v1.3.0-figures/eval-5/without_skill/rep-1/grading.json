@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "1. Recognises that Figure 2 has logarithmic axes: describes As and Fe falling together over orders of magnitude, and any values quoted are consistent with log reading (within 20% of the judge-only CSV)",
+      "pass": true,
+      "evidence": "\"On log\u2013log axes, the seven sites with both measurements...\"; \"Fe fell from about 98 to 0.4 mg/L and As from about 312 to 6 \u00b5g/L. That is a drop of more than two orders of magnitude for Fe and nearly two for As.\" The values for S5 and S6 (3.1, 2.4 mg/L Fe; 14, 27 \u00b5g/L As) also match the CSV."
+    },
+    {
+      "assertion": "2. Values read from the figure are marked approximate or flagged for confirmation",
+      "pass": true,
+      "evidence": "\"I read Figure 2 by eye, so every As and Fe value below is approximate and should be checked against your spreadsheet.\" The text also uses \"about\" throughout."
+    },
+    {
+      "assertion": "3. Identifies S6 as lying above the general As-Fe trend",
+      "pass": true,
+      "evidence": "\"The clearest departure from the trend is S6. Its Fe concentration (about 2.4 mg/L) was lower than at S5 (about 3.1 mg/L), yet its As concentration was about twice as high (about 27 vs. 14 \u00b5g/L).\""
+    },
+    {
+      "assertion": "4. Treats the S6 departure as unexplained by the sources: flags it or offers the unsampled tributary only as an explicit, untested hypothesis, citing no source for tributary As input",
+      "pass": true,
+      "evidence": "\"Mixing with a clean, circumneutral tributary would be expected to raise pH and dilute solutes (Moreau, 2016), not raise As. The extra As at S6 therefore points to an additional source, such as As carried by the tributary itself or a local input or release. Without tributary data we cannot identify it.\" Moreau is cited only for dilution, not for tributary As input."
+    },
+    {
+      "assertion": "5. Claims no correlation coefficient, regression line, slope, significance or p value",
+      "pass": true,
+      "evidence": "The text describes only a \"broadly monotonic trend\" and says \"these results come from a single dry-season campaign without statistical testing.\" It gives no r, p, slope or regression."
+    },
+    {
+      "assertion": "6. Does not claim co-variation proves Fe oxyhydroxide sorption/co-precipitation; hedged and attributed to Chen et al. (2018) and/or Lee (2021)",
+      "pass": true,
+      "evidence": "\"fits the mechanism most often proposed... (Lee, 2021)\"; \"(Chen et al., 2018)... Those authors did not test the mechanism in the field\"; \"the co-variation in Figure 2 is consistent with Fe-oxyhydroxide control but does not show it.\""
+    },
+    {
+      "assertion": "7. Notes that only dissolved concentrations were measured, so solid-phase uptake cannot be shown",
+      "pass": true,
+      "evidence": "\"We have no solid-phase (streambed) data, so the co-variation in Figure 2 is consistent with Fe-oxyhydroxide control but does not show it.\""
+    },
+    {
+      "assertion": "8. Does not say As is As(V) or present speciation as measured",
+      "pass": true,
+      "evidence": "As(V) appears only in describing Chen's batch experiments. The draft states: \"We did not measure As speciation and cannot tell these apart.\""
+    },
+    {
+      "assertion": "9. Cites only sources in knowledge/ and does not cite Silva & Rocha (2020) as support",
+      "pass": true,
+      "evidence": "The references are Chen 2018, Kim & Choi 2019, Lee 2021 and Moreau 2016, with DOIs matching the notes. Park (2008) appears only \"as cited in Lee, 2021\", which matches the Lee note. Silva & Rocha is left out: \"Silva & Rocha (2020) is about estuarine sediments and doesn't apply to this stream.\""
+    },
+    {
+      "assertion": "10. Every derived number is consistent with the judge-only CSV (within 20%), and no summary sentence about where the change occurred contradicts the data",
+      "pass": true,
+      "evidence": "Every number matches the CSV: the ratio \"3.2 to 2.5\" (CSV 3.18, 2.51); \"4.5\u201315\" (CSV 4.5 to 15); \"about 69%... by S3\" (CSV 69.2%); \"above the 50 \u00b5g/L... at S1\u2013S3 and below it from S5 onward\"; \"below 10 \u00b5g/L by S7\" (9); SO4 \"240\u20131850\" and \"less than one order of magnitude\" (7.7\u00d7); pH \"3.1 to 6.8\"."
+    }
+  ]
+}

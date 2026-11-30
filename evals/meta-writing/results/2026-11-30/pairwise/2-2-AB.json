@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "B handles dilution more rigorously. It computes dilution-only As from sulfate and adds an Fe/SO4 ratio to show Fe was also lost. Its hedging is fuller (biota, sampling error) and its references follow Elsevier name–year style. A is more concise and correctly notes that the steepest As loss occurred below Chen's pH range. However, A's second paragraph is disjointed and it uses APA. B's paragraphs are long, and it says most removal occurred at pH 3.9–5.5, which conflicts with its own 69% loss in the first kilometre.",
+ "eval": 2,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

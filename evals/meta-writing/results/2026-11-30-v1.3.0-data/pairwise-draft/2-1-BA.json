@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "A gets the sulfate-sink logic backwards. If SO4 is partly removed by precipitation, dilution is smaller than SO4 implies, so As removal is underestimated. A says the opposite. B states this correctly (the removal estimate is conservative). B also gives a dilution-only As prediction (~40 µg/L at S8) and catches the As/Fe decoupling and the S3 pH sitting below Chen's tested range. It adds useful inline author flags and uses Silva with a caveat. B is longer, but it is a stronger draft.",
+ "eval": 2,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "with"
+}

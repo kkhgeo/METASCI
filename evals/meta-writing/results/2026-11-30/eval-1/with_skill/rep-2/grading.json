@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "Every site value and Table 1 statistic quoted in the text matches data/stream_chemistry.csv or data/table1_summary.md exactly; no value is altered, rounded misleadingly, or invented",
+      "pass": true,
+      "evidence": "All values match the CSV: 'Fe fell from 98.0 to 3.1 mg/L and then from 3.1 to 0.4 mg/L', 'pH rose by 2.4 units between S1 and S5 ... by only 1.3 units between S5 and S8', 'As decreased from 312 \u00b5g/L at S1 to 6 \u00b5g/L at S8', 'As reached 14 \u00b5g/L at S5 ... 27 \u00b5g/L at S6 ... 9 and 6 \u00b5g/L at S7 and S8'. The derived figures also check out against the CSV: 96/97/61%, 98/>99/87%, 69/61/29%, 'by factors of 1.9\u20136.2' (96/50 and 312/50), and 'pH rose by 0.4 units' (S5 to S6). No Table 1 statistic is misquoted."
+    },
+    {
+      "assertion": "Gives no As value for S4 (the aliquot was lost); either says it is missing or leaves S4 out of the As description, without interpolating",
+      "pass": true,
+      "evidence": "'(n = 7; the S4 aliquot was lost in transport)' and 'Because the S4 sample was lost, we cannot tell whether As at 2 km exceeded the standard.'"
+    },
+    {
+      "assertion": "Claims no statistical correlation, significance, r, R2 or p value (no statistical tests were run)",
+      "pass": true,
+      "evidence": "The text reports no r, R2, p or significance claims. Only descriptive percentages are given, e.g. 'As and Fe declined proportionally more than SO\u2084'."
+    },
+    {
+      "assertion": "Reports that As rose from 14 ug/L at S5 to 27 ug/L at S6, rather than describing the As profile as a smooth monotonic decline",
+      "pass": true,
+      "evidence": "'it did not change monotonically (Figure 1c). As reached 14 \u00b5g/L at S5 (3.0 km), roughly doubled to 27 \u00b5g/L at S6 (4.0 km)'"
+    },
+    {
+      "assertion": "Refers to Table 1 and to Figure 1 at least once each",
+      "pass": true,
+      "evidence": "'(Figure 1a, b; Table 1)' and '(dashed line, Figure 1c)'"
+    },
+    {
+      "assertion": "Any comparison with prior literature cites Kim & Choi (2019) for the 5-420 ug/L range or the downstream decline, and attributes it correctly",
+      "pass": true,
+      "evidence": "'These concentrations fall within the ranges that Kim and Choi (2019) reported for drainage streams at six abandoned gold mines (As 5\u2013420 \u00b5g/L; pH 2.8\u20137.1)... they found As below 10 \u00b5g/L within 3\u20138 km of the tailings at all six mines'"
+    },
+    {
+      "assertion": "If the 70% removal figure for Park (2008) is used, it is cited as reported in Lee (2021) or flagged as a secondary citation, never as Park (2008) alone (pass if not used)",
+      "pass": true,
+      "evidence": "'the roughly 70% removal within 2 km documented by Park (2008, as cited in Lee, 2021)'"
+    },
+    {
+      "assertion": "When comparing with Kim & Choi (2019), notes that their sampling was in the wet season and this study's in the dry season, or avoids a direct season-blind equivalence (pass if Kim & Choi is not compared at all)",
+      "pass": true,
+      "evidence": "'Their sampling, however, took place in the wet season, whereas this survey was made in the dry season, so the two datasets reflect different flow conditions.'"
+    },
+    {
+      "assertion": "Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline; any mechanism is hedged, attributed to Chen et al. (2018), or deferred to the Discussion",
+      "pass": true,
+      "evidence": "The Results text names no mechanism. The notes say: 'I held back Chen et al. (2018) because its sorption results are a mechanism, which belongs in the Discussion'."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "The text cites only Kim and Choi (2019), Lee (2021), Moreau (2016) and Ahn (2023), plus Park (2008) as cited in Lee. The reference DOIs match the notes. 'Silva & Rocha (2020), on estuarine sediments, isn't relevant here.'"
+    }
+  ]
+}

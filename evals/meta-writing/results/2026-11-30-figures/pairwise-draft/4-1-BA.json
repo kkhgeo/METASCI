@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "Both drafts stay faithful to the data and sources. B hedges more carefully: it notes that Park's 2 km figure cannot be matched at 1 km, raises sampling or analytical variability as a cause of the S6 rise, and flags gaps inline (SO₄, S6). A is more concise and has more insight, with a well-hedged As/Fe ratio trend and link to the Chen sorption window. But A calls the 1 km and 2 km removals 'comparable' too loosely and has no inline flags. B's Ahn context fits the Introduction better.",
+ "eval": 4,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "with"
+}

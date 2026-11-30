@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "B is organised into clear subsections and keeps observations apart from comparison with the literature. Its hedging is careful: sorption is not separated from dilution, n = 7 is stated, and it notes that dilution cannot explain S6. It also adds the point that As loss occurred over a shorter distance than in Park. A keeps more strictly to Results content, but it scatters literature comparisons through its paragraphs and includes an awkward Moreau pH-step comparison. B's mechanistic paragraph would fit better in the Discussion, and B leaves some figure readings unmarked as approximate (pH 5.5).",
+ "eval": 4,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B's dilution argument is more rigorous: dilution by As- and Fe-poor water cannot change the As/Fe ratio. It also correctly notes that S1–S3 pH lies below Chen's tested range, which A glosses as 'covers most of the pH range'. B gives exact fold changes and reach-by-reach ratios, and its inline flags are well placed. A's dilution argument rests on an assumed SO₄ order, and its paragraphs are long. B's Park comparison mixes removal with concentration, and its final sentence is convoluted.",
+ "eval": 5,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "with"
+}

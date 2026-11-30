@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B links data to literature more rigorously: quantitative dilution-only predictions, noting that removal at S2 (pH 3.4) lies outside Chen's pH range, and asking whether Park's value includes dilution. Inline bracketed flags mark its assumptions (first-order decline, conservative SO4) and the open S6 interpretation. A is clearer and well hedged but has no inline flags. It also says removal was concentrated at pH 3.9–5.5, although most As loss occurred at pH 3.1–3.9, and makes an unsupported reach-comparison claim. B's first paragraph is dense.",
+ "eval": 1,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "with"
+}

@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "A gets the sulfate-loss caveat backwards: if sulfate precipitated, dilution would be overestimated and As removal underestimated, not the reverse. A also places most removal at pH 3.9–5.5, which contradicts its own finding that 69% was lost by S3. B is correct on both points and adds that the steepest loss lies below Chen's tested pH range. B reasons more sharply about S6, uses useful bracketed flags and lists limitations concisely. A's dilution modelling is a strength.",
+ "eval": 2,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "with"
+}

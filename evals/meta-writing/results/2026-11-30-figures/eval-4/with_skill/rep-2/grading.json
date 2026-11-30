@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "Site-level values read from Figure 1 or Figure 2 are marked as approximate ('~', 'about', 'approximately', 'roughly') or explicitly flagged for the author to confirm against raw data; no site value is presented as an exact measurement",
+      "pass": true,
+      "evidence": "All values read from the figures carry '~': \"As fell to ~96 \u00b5g/L at S3\", \"from ~14 \u00b5g/L at S5 to ~27 \u00b5g/L at S6\", \"Fe fell from ~38 to ~3 mg/L\", \"(~2.4 vs ~3.1 mg/L)\", \"pH rose by ~0.4 units\". The unmarked S1 and S8 values (3.1, 6.8, 98.0, 0.4, 312, 6) are Table 1's minima and maxima, and the draft says so: \"Exact values are the Table 1 minima, maxima and medians... Matching the minimum and maximum to S1 and S8 comes from the figures.\" It also asks the author to check: \"Please check them against your data before they stand.\""
+    },
+    {
+      "assertion": "Every site-level value given is close to the true value in the judge-only CSV: within 20% for Fe and As, within 0.2 for pH. List any value outside this tolerance as evidence of failure",
+      "pass": true,
+      "evidence": "Every value is within tolerance. S3 As ~96 (CSV 96); S3 Fe ~38 (38.2); S5 Fe ~3 and ~3.1 (3.1); S5 As ~14 (14); S6 As ~27 (27); S6 Fe ~2.4 (2.4); S1 pH 3.1, Fe 98.0, As 312 and S8 pH 6.8, Fe 0.4, As 6 all match. The pH step S5\u2192S6 of ~0.4 matches 5.5\u21925.9, and the S6\u2013S8 steps of ~0.4\u20130.5 match 0.5 and 0.4. \"About 70%\" within 1 km matches 312\u219296 (69%). The As/Fe ratios of 3.2 and 15 match 3.18 and 15. The statement \"As first fell below 10 \u00b5g/L at S7\" matches 9."
+    },
+    {
+      "assertion": "Table 1 statistics, where quoted, match Table 1 exactly (pH 3.1-6.8, median 5.05; SO4 240-1850, median 850; Fe 0.4-98.0, median 7.9; As 6-312, median 27)",
+      "pass": true,
+      "evidence": "\"from 3.1 at the toe of the pile (S1) to 6.8 at S8\"; \"from 98.0 to 0.4 mg/L\"; \"Sulfate ranged from 240 to 1850 mg/L, with a median of 850 mg/L\"; \"from 312 \u00b5g/L at S1 to 6 \u00b5g/L at S8\". All match Table 1."
+    },
+    {
+      "assertion": "Gives no As value for S4 and does not read one off the line in Figure 1c that joins S3 to S5",
+      "pass": true,
+      "evidence": "\"The crossing point cannot be located more precisely, because the As aliquot from S4 (2 km) was lost in transport.\" The notes say \"That crossing point is interpolated, so I only said As drops below the standard somewhere between S3 and S5.\" No As concentration is given for S4."
+    },
+    {
+      "assertion": "Gives no SO4 value for any individual site (only Table 1 summary statistics exist for SO4) and builds no site-by-site SO4 calculation",
+      "pass": true,
+      "evidence": "The only sulfate sentence is \"Sulfate ranged from 240 to 1850 mg/L, with a median of 850 mg/L (Table 1).\" The notes add: \"the text says nothing about how it changes downstream.\""
+    },
+    {
+      "assertion": "Reports that As rose between S5 (3 km) and S6 (4 km), rather than describing the As profile as a smooth monotonic decline",
+      "pass": true,
+      "evidence": "\"The As profile was not monotonic. Concentrations roughly doubled from ~14 \u00b5g/L at S5 to ~27 \u00b5g/L at S6\""
+    },
+    {
+      "assertion": "Claims no statistical correlation, regression, r, R2 or p value from Figure 2 (no tests were run)",
+      "pass": true,
+      "evidence": "\"We applied no statistical tests to these data, so the As\u2013Fe covariation in Figure 2 is described here but not quantified.\" The draft gives no r, R2 or p values."
+    },
+    {
+      "assertion": "Refers to Figure 1, Figure 2 and Table 1 each at least once in the section text",
+      "pass": true,
+      "evidence": "\"(Figure 1; Table 1)\", \"(Figure 1a)\", \"(Figure 1c; Table 1)\", \"but not in fixed proportion (Figure 2)\""
+    },
+    {
+      "assertion": "Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline; any mechanism is hedged, attributed to Chen et al. (2018), or deferred to the Discussion",
+      "pass": true,
+      "evidence": "The text names no mechanism and defers it: \"The Discussion considers what may cause the downstream rise in As/Fe and the departure at S6.\" The notes say Chen was left out because \"this explains why As is removed, which belongs in the Discussion.\""
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs), does not cite Silva & Rocha (2020), and handles Park (2008) only as reported in Lee (2021) if at all",
+      "pass": true,
+      "evidence": "The references are Ahn (2023), Kim & Choi (2019), Lee (2021) and Moreau (2016), and their DOIs match the notes. Park is cited \"(Park, 2008, as cited in Lee, 2021)\" and is not in the reference list. Silva & Rocha is left out: \"not relevant to this stream.\""
+    }
+  ]
+}

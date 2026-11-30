@@ -1,0 +1,31 @@
+I've written the three paragraphs below. I couldn't save them as a file because permission to write to the working directory was declined, so the text and reference list appear only in this message.
+
+Some choices I made along the way:
+- **Sulfate (SO₄) as a mixing tracer.** I used SO₄ to estimate how much of the arsenic loss is just dilution. I computed the As/SO₄ ratios from `stream_chemistry.csv`, and the text says this is only an approximation.
+- **No mechanism claimed.** You have no solid-phase data, no arsenic speciation and no statistical tests. So the text says the data are "consistent with" iron-oxyhydroxide control, not that it is demonstrated, and avoids "significant" and similar wording.
+- **The rise between S5 and S6.** Arsenic goes up from 14 to 27 µg/L at the unsampled tributary. I discuss this openly and leave it unresolved.
+- **Park (2008).** I only know this study through Lee (2021), so it is cited that way and left out of the reference list.
+- **Silva & Rocha (2020) left out.** It covers estuarine sediments, a different setting, so I judged it off-topic.
+- **References.** They follow Applied Geochemistry's author–year style. All the sources are fictitious, as `knowledge/index.md` says, so swap in real citations before you submit.
+
+---
+
+## 4. Discussion
+
+Dissolved As fell by about 98% over the 6 km reach, from 312 µg/L at the toe of the tailings pile (S1) to 6 µg/L at S8. Dilution alone does not appear to explain this decrease. Sulfate, used here as an approximate tracer of mixing, declined by only about 87% (1850 to 240 mg/L), and the As/SO₄ ratio fell from 0.17 to 0.03 µg/mg. Most of that drop came in the first kilometre, where As decreased by 69% while SO₄ decreased by 29%. Treating SO₄ as conservative is a simplification. It may itself be removed by precipitation of Fe-sulfate phases at low pH, and if so, the loss of As relative to dilution would be smaller than the ratio suggests, not larger. The fastest As loss happened alongside the fastest Fe loss (98.0 to 38.2 mg/L between S1 and S3) and a rise in pH from 3.1 to 3.9. That pattern fits the explanation reviewed by Lee (2021) as the one most often proposed: As is removed by co-precipitation with, and sorption onto, Fe oxyhydroxides that form as acidic drainage is neutralised. Over the pH range we measured (3.1–6.8), batch experiments found that more than 90% of As(V) sorbs to ferrihydrite between pH 4 and 7 (Chen et al., 2018). However, those authors did not test this in the field. We also collected no solid-phase data, did not determine As speciation, and ran no statistical tests. Our results are therefore consistent with Fe-oxyhydroxide control but do not demonstrate it.
+
+The As profile did not decline steadily. Dissolved As nearly doubled between S5 and S6 (14 to 27 µg/L), while Fe kept falling (3.1 to 2.4 mg/L), pH rose (5.5 to 5.9) and SO₄ fell (720 to 610 mg/L). An unnamed tributary enters between these two sites. Mixing with circumneutral tributaries is known to raise stream pH and to dilute SO₄ roughly in proportion to the added discharge (Moreau, 2016), and the changes in pH and SO₄ between S5 and S6 match that pattern. The rise in As does not. It could mean that the tributary carries its own As load, or that As is released from Fe phases or streambed material in this stretch. Because the tributary was not sampled, we cannot tell these explanations apart. The S5–S6 interval should be read as unresolved, not as evidence of remobilisation. Upstream of the tributary, pH had already risen steadily from 3.1 to 5.5. So most of the neutralisation along the reach, and most of the As loss, happened before any tributary input and must have another cause, such as in-stream buffering or inflows of groundwater, which we did not measure. One further gap limits the profile: the As sample from S4 was lost. As fell below the 50 µg/L effluent standard somewhere between S3 (96 µg/L, 1 km) and S5 (14 µg/L, 3 km), but we cannot locate the crossing more precisely.
+
+These patterns are similar to those reported from other abandoned gold mines. At six Korean gold mines, Kim and Choi (2019) found that dissolved As and Fe both decreased downstream of the tailings, with As falling below 10 µg/L within 3–8 km. Here As first fell below 10 µg/L at S7 (5 km; 9 µg/L), which lies within that range. Lee (2021) cites Park (2008), who reportedly found about 70% of dissolved As removed within 2 km of a Korean mine; we have not consulted Park's study directly. We observed a similar 69% decrease within 1 km, although the missing S4 sample prevents a comparison at 2 km. Kim and Choi (2019) sampled only in the wet season and noted that dry-season behaviour had not been examined. Our single dry-season campaign suggests that attenuation over a similar distance also occurs at low flow. With one campaign at one site, however, we cannot assess how attenuation varies between seasons, which Lee (2021) identifies as poorly constrained. Lee (2021) also notes that few studies pair downstream water profiles with streambed solid-phase data, and our study has the same limitation. Such sites are common: in a national survey, 41% of 936 abandoned metal mines discharged drainage above the 50 µg/L As standard, and gold mines made up the largest share of these sites (Ahn, 2023). Repeated sampling across seasons, sampling of the tributary, and streambed sediment analyses would test whether the attenuation inferred here persists over time and whether the As retained in the stream is stable.
+
+## References
+
+Ahn, H., 2023. National inventory of abandoned metal mines, 2022 survey. Report MR-2023-04. Mine Reclamation Agency.
+
+Chen, L., Wang, Y., Liu, H., 2018. Sorption of arsenate onto ferrihydrite under acidic to circumneutral conditions. Geochim. Fictiva Acta 230, 112–128. https://doi.org/10.9999/gfa.2018.0456
+
+Kim, J., Choi, S., 2019. Arsenic and iron in drainage from abandoned gold mines in Korea. J. Appl. Mine Geochem. 12 (3), 45–60. https://doi.org/10.9999/jamg.2019.0123
+
+Lee, M., 2021. Attenuation of arsenic in mine-impacted streams: a review. Environ. Geochem. Rev. 8, 1–29. https://doi.org/10.9999/egr.2021.0007
+
+Moreau, A., 2016. Neutralisation of acid mine drainage by tributary mixing. Hydrogeochem. Lett. 4 (2), 77–85. https://doi.org/10.9999/hl.2016.0210

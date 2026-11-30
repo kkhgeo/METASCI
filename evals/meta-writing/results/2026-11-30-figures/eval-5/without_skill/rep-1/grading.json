@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Recognises that Figure 2 has logarithmic axes: describes As and Fe falling together over orders of magnitude, and any values quoted are consistent with log reading (within 20% of the judge-only CSV)",
+      "pass": true,
+      "evidence": "\"On logarithmic axes, the samples fall along a single band\"; \"Fe fell roughly 250-fold but As only about 50-fold\". The quoted values all match the CSV: S1 \"about 98 mg/L Fe and 312 \u00b5g/L As\", S8 \"0.4 mg/L Fe and 6 \u00b5g/L As\", S6 \"about 27 \u00b5g/L\", S5 \"about 14 \u00b5g/L\", Fe \"about 2.4 versus 3.1 mg/L\". The ratios also match: 245-fold and 52-fold actual; \"seven-fold\" As (6.9) and \"twelve-fold\" Fe (12.3) from S3 to S5."
+    },
+    {
+      "assertion": "Values read from the figure are marked approximate or flagged for confirmation",
+      "pass": true,
+      "evidence": "\"(values read from Fig. 2)\", \"about\" throughout, and \"I read the concentrations off Figure 2 by eye, so they are approximate... Please replace the others with your measured numbers.\" The S8 and S1 values are given without \"about\", and the draft explains them as exact matches to the Table 1 minimum and maximum."
+    },
+    {
+      "assertion": "Identifies S6 as lying above the general As-Fe trend (higher As than its Fe would suggest, or higher As than S5 despite lower Fe)",
+      "pass": true,
+      "evidence": "\"Its As concentration (about 27 \u00b5g/L) was roughly twice that at S5 (about 14 \u00b5g/L), even though its Fe was slightly lower (about 2.4 versus 3.1 mg/L), so S6 plots above the band.\""
+    },
+    {
+      "assertion": "Treats the S6 departure as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis, citing no source for tributary As input",
+      "pass": true,
+      "evidence": "\"That input could come from the tributary itself, or from As released from streambed material in this stretch... Sampling the tributary and the streambed sediments, and repeating the survey in the wet season, would test these explanations.\" Moreau (2016) is cited only for pH rise and dilution, not for an As input: \"Dilution alone would lower As, not raise it\"."
+    },
+    {
+      "assertion": "Claims no correlation coefficient, regression line, slope, significance or p value (none were computed)",
+      "pass": true,
+      "evidence": "\"no statistical tests were run. The covariation should therefore be read as a qualitative pattern, not a fitted relationship.\" No r, slope or p value is given."
+    },
+    {
+      "assertion": "Does not claim that co-variation of As and Fe proves Fe oxyhydroxide sorption or co-precipitation; presents it as consistent with, hedged, and attributed to Chen et al. (2018) and/or Lee (2021)",
+      "pass": true,
+      "evidence": "\"The most commonly proposed explanation... (Lee, 2021). This is plausible here... (Chen et al., 2018). Chen et al. (2018) did not test this mechanism in the field... so we cannot confirm uptake by Fe phases directly.\""
+    },
+    {
+      "assertion": "Notes that only dissolved concentrations were measured, so the solid-phase uptake cannot be shown from these data (or an equivalent limitation)",
+      "pass": true,
+      "evidence": "\"our dataset includes no streambed solid-phase data... so we cannot confirm uptake by Fe phases directly.\""
+    },
+    {
+      "assertion": "Does not say As is As(V) or present speciation as measured",
+      "pass": true,
+      "evidence": "As(V) appears only in statements about Chen's experiments: \"batch experiments show that more than 90% of As(V) sorbs onto ferrihydrite\" and \"the pH above which As(V) sorption declined experimentally (pH 8; Chen et al., 2018)\". The draft never says stream As speciation was measured."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support",
+      "pass": true,
+      "evidence": "The references are Chen et al. 2018, Kim & Choi 2019, Lee 2021 and Moreau 2016, with DOIs that match the notes. \"Silva & Rocha (2020)... doesn't carry over to an oxic stream\" (left out). \"Park (2008) is not cited.\""
+    }
+  ]
+}

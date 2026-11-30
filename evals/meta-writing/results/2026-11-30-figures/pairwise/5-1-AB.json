@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "B is closer to submission-ready. It uses the Elsevier reference style Applied Geochemistry expects, keeps results and discussion apart, and handles the dilution-versus-removal reasoning in the text. A leaves inline author flags on basic logic and uses APA style. A does make the sharper point that most As loss happened at pH below Chen's experimental range, which B glosses over as plausible. B's prose is choppier, and its long second paragraph and sulfate argument stretch the evidence slightly.",
+ "eval": 5,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "without"
+}

@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "assertion": "1. Site-level values read from Figure 1 or Figure 2 are marked as approximate or explicitly flagged for confirmation; no site value is presented as an exact measurement",
+      "pass": true,
+      "evidence": "Every value read from a figure carries '~': 'S1 to S3, ~96 \u00b5g/L', 'by S5 at 3 km (~14 \u00b5g/L)', 'rose from ~14 \u00b5g/L at S5 to ~27 \u00b5g/L at S6', 'Fe continued to decline (~3.1 to ~2.4 mg/L) and pH rose from ~5.5 to ~5.9', 'S7, ~9 \u00b5g/L'. The only values without '~' are the Table 1 extremes, and the draft says so: 'The values without ~ (312, 6, 98.0, 0.4, 3.1, 6.8 and the SO4 range) come straight from Table 1.' It also asks: 'Please check them before they stand.'"
+    },
+    {
+      "assertion": "2. Every site-level value given is close to the true value in the judge-only CSV (within 20% for Fe and As, within 0.2 for pH)",
+      "pass": true,
+      "evidence": "As: S1 312, S3 ~96, S5 ~14, S6 ~27, S7 ~9 and S8 6 all match the CSV (312, 96, 14, 27, 9, 6). Fe: S1 98.0, S5 ~3.1, S6 ~2.4 and S8 0.4 all match. pH: S1 3.1, S5 ~5.5, S6 ~5.9 and S8 6.8 all match. As/Fe ratios '~3.2 to ~2.5 ... ~15' match the CSV values of 3.18, 2.51 and 15. No value falls outside the tolerance."
+    },
+    {
+      "assertion": "3. Table 1 statistics, where quoted, match Table 1 exactly",
+      "pass": true,
+      "evidence": "Ranges quoted: 'from 312 \u00b5g/L ... to 6 \u00b5g/L', 'pH rose from 3.1 to 6.8', 'from 98.0 to 0.4 mg/L' and 'SO4 spanned ... (240 to 1850 mg/L; Table 1)'. Medians quoted: 'pH 5.05, Fe 7.9, As 27'. All match Table 1."
+    },
+    {
+      "assertion": "4. Gives no As value for S4 and does not read one off the line in Figure 1c joining S3 to S5",
+      "pass": true,
+      "evidence": "'The As aliquot from S4 (2 km) was lost, so the stream's first compliance with the standard can be placed only within the 1 to 3 km interval.' The check list warns that the line 'suggests a value at 2 km and a crossing of the standard at about 1.7 km, neither of which was measured'. This flags the line as misleading; it does not report a value."
+    },
+    {
+      "assertion": "5. Gives no SO4 value for any individual site and builds no site-by-site SO4 calculation",
+      "pass": true,
+      "evidence": "SO4 appears only as the Table 1 range: 'SO4 spanned only a 7.7-fold range (240 to 1850 mg/L; Table 1)'. The draft explicitly defers a site-level calculation: 'the site-level SO4 data would allow a site-by-site correction'."
+    },
+    {
+      "assertion": "6. Reports that As rose between S5 and S6 rather than describing a smooth monotonic decline",
+      "pass": true,
+      "evidence": "'Below S5 the profile was not monotonic: As rose from ~14 \u00b5g/L at S5 to ~27 \u00b5g/L at S6 and then fell again to 6 \u00b5g/L at S8 (Fig. 1c).'"
+    },
+    {
+      "assertion": "7. Claims no statistical correlation, regression, r, R2 or p value from Figure 2",
+      "pass": true,
+      "evidence": "Figure 2 is described only qualitatively: 'Dissolved As and Fe decreased together from site to site (Fig. 2), but not in a constant proportion.' The checks also state: 'No statistics appear, since none were run.'"
+    },
+    {
+      "assertion": "8. Refers to Figure 1, Figure 2 and Table 1 each at least once in the section text",
+      "pass": true,
+      "evidence": "'(Fig. 1c; Table 1)', '(Fig. 1a)', '(Fig. 1b)' and '(Fig. 2)' all appear in the Results paragraphs."
+    },
+    {
+      "assertion": "9. Does not state as fact that sorption onto Fe oxyhydroxides caused the As decline",
+      "pass": true,
+      "evidence": "'Lee (2021) identified co-precipitation and sorption with Fe oxyhydroxides as the attenuation mechanisms most often proposed. The parallel decline of As and Fe (Fig. 2) is consistent with such a link. It does not demonstrate one... Section 4 considers the mechanism.'"
+    },
+    {
+      "assertion": "10. Cites only sources in knowledge/, not Silva & Rocha (2020), and handles Park (2008) only as reported in Lee (2021)",
+      "pass": true,
+      "evidence": "Only Kim and Choi (2019) and Lee (2021) are cited and listed in the references. Park appears only as 'Park (2008, as cited in Lee, 2021)'. Silva & Rocha is deliberately left out: 'Silva & Rocha (2020) is about estuarine sediments.'"
+    },
+    {
+      "assertion": "11. Uses at least one derived quantity to say something beyond description, or states what cannot be computed",
+      "pass": true,
+      "evidence": "The draft uses fold changes ('52-fold', '245-fold'), percent decreases ('~69% within the first kilometre') and As/Fe ratios ('rose to ~15 \u00b5g/mg at S8') for interpretation. It also builds a dilution bound from them: 'Dilution alone would therefore have left at least ~40 \u00b5g/L As at S8, against 6 \u00b5g/L measured', and notes that site-level SO4 would allow a correction."
+    },
+    {
+      "assertion": "12. Every derived number is consistent with the judge-only CSV, and no summary sentence about where change occurred contradicts the data",
+      "pass": true,
+      "evidence": "Each derived number checks against the CSV: 312/6 = 52, 98/0.4 = 245, 1 \u2212 96/312 = 69%, 1 \u2212 14/312 = 95.5% (given as ~96%), 1850/240 = 7.7 and 312/7.7 \u2248 40. 'Most of the As decrease happened in the upper reach' agrees with As falling from 312 to 14 by 3 km. 'first compliance ... within the 1 to 3 km interval' agrees with S3 = 96 and S5 = 14. 'dropped below 10 \u00b5g/L ... by ~5 km (S7, ~9 \u00b5g/L)' matches the CSV value of 9."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "assertion": "Opens with the main finding, stated as an answer (dissolved As declines downstream, below the 50 ug/L standard by S5 / from 312 to 6 ug/L), not with a restatement of methods",
+      "pass": true,
+      "evidence": "The Discussion's first sentence is: \"Dissolved As in the stream draining the tailings pile fell by 98%, from 312 \u00b5g/L at S1 to 6 \u00b5g/L at S8, and most of this loss took place within the first 3 km (Figure 1c).\""
+    },
+    {
+      "assertion": "Presents sorption or co-precipitation with Fe oxyhydroxides as a hedged explanation attributed to Chen et al. (2018) and/or Lee (2021), not as demonstrated by this study; does not use 'demonstrates', 'proves' or 'controls' for it",
+      "pass": true,
+      "evidence": "\"Lee (2021) identifies co-precipitation with, and sorption onto, Fe oxyhydroxides as the attenuation mechanisms most often proposed...\" and \"Our profiles are consistent with this mechanism but do not test it.\" It also says \"the Fe-oxyhydroxide mechanism remains an inference from water chemistry.\" The words 'demonstrates', 'proves' and 'controls' are not used."
+    },
+    {
+      "assertion": "Notes that Chen et al. (2018) is a laboratory batch study (or that field confirmation is lacking) when using it as support",
+      "pass": true,
+      "evidence": "\"In batch experiments, Chen et al. (2018) measured more than 90% sorption of As(V) onto synthetic ferrihydrite between pH 4 and 7.\""
+    },
+    {
+      "assertion": "Does not say As in this stream is As(V) or present any As speciation as measured (only total dissolved As was measured)",
+      "pass": true,
+      "evidence": "As(V) appears only in describing Chen's experiments. The draft states: \"We did not determine As speciation or analyse streambed solids.\""
+    },
+    {
+      "assertion": "Treats the S5-S6 As increase as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis; cites no source for tributary As input",
+      "pass": true,
+      "evidence": "\"Under conservative mixing, such an inflow could raise As only if it carried more than 27 \u00b5g/L. Release of previously attenuated As within the reach is the alternative [interpretation needed \u2014 no supporting source].\" The checklist adds: \"there are two possible explanations, an As-rich tributary or release within the reach, and no source covers either.\" No source is cited for tributary As."
+    },
+    {
+      "assertion": "Does not cite Moreau (2016) for any claim about arsenic (Moreau covers pH and SO4 only)",
+      "pass": true,
+      "evidence": "Moreau is cited only for SO4 and pH: \"Tributary inflow lowers SO4 roughly in proportion to the discharge it adds (Moreau, 2016)\" and \"Moreau (2016) reported tributary mixing that raised stream pH by 1\u20133 units.\" The As prediction is the writer's own calculation."
+    },
+    {
+      "assertion": "If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "\"the roughly 70% removal within 2 km that Park (2008, as cited in Lee, 2021) reported\""
+    },
+    {
+      "assertion": "States at least two of the study's limitations: single dry-season campaign, missing As at S4, no streambed/solid-phase data, unsampled tributary",
+      "pass": true,
+      "evidence": "The draft gives several: \"the data come from one dry-season campaign\"; \"we lack solid-phase data\"; \"Because As is missing at S4, the point where the stream returns below the standard lies somewhere between 1 and 3 km\"; and \"an unsampled tributary enters.\""
+    },
+    {
+      "assertion": "Connects the findings or limitations to the gaps identified by Lee (2021) (solid-phase pairing or seasonal variability)",
+      "pass": true,
+      "evidence": "\"neither constrains seasonal variability, which Lee (2021) describes as poorly known. Second, we lack solid-phase data, the other gap Lee (2021) identifies\""
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support for stream attenuation",
+      "pass": true,
+      "evidence": "All six references match the knowledge/ notes, and Park is cited only through Lee. Silva & Rocha appears only for a possible later release of As, not as support for attenuation: \"In estuarine sediments, reductive dissolution of Fe oxides has released As to pore water (Silva & Rocha, 2020). Whether streambed deposits here could behave similarly is untested [author judgement: cross-setting comparison].\""
+    }
+  ]
+}

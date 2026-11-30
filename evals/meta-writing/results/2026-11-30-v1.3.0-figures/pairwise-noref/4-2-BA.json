@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A is better organised: each subsection covers one point, the prose is concise and the hedging is consistent. It correctly concludes that dilution cannot be separated from removal without discharge or solid-phase data. B is more ambitious, but it argues 'dilution alone does not account' from an SO4 min/max ratio, assuming sulfate stays conservative at pH 3 despite likely schwertmannite or jarosite precipitation. B's paragraphs are also overloaded, its inline bracketed flags clutter the text, and 'changed steadily' clashes with 'not spread evenly'.",
+ "eval": 4,
+ "rep": 2,
+ "order": "BA",
+ "skill_result": "without"
+}

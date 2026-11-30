@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B adds the As/SO₄ and Fe/SO₄ ratios, which I checked against the CSV values. They separate dilution from removal and are hedged on whether SO₄ behaves conservatively. B also notes that the S1–S3 As drop sits partly below the pH range of Chen's experiments, and gives hedged alternative explanations for the S6 rise. A is accurate and careful but only describes. It compares pH at an uncharacterised tributary and uses Ahn in Results. B's early 'all decreased' slightly conflicts with its later non-monotonic As.",
+ "eval": 1,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

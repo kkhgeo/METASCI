@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "Draft A gets the SO4 caveat backwards. If sulfate is partly removed by precipitation, true dilution is smaller, so As removal is underestimated, not overstated; Draft B states this correctly. B's analysis is also deeper: dilution-only predictions, the As/Fe decoupling, pH 3.9 falling below Chen's tested range, and a hedged argument against desorption at the tributary. A is more concise and better structured, but B is more rigorous. Its inline flags, longer paragraphs and the tangential Silva citation are minor costs.",
+ "eval": 2,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "with"
+}

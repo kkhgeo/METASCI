@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "Both drafts follow the data and hedge carefully. B adds checked derived results (≈50-fold As versus ≈250-fold Fe decline, As/Fe rising from 3 to 15), a dilution-versus-removal caveat and a note that the S4 line is interpolated. It also gives a hedged literature link (Chen, Lee) and flags its site-distance assumption. A is cautious and its inline flags help, but its fold-change detail is padded and the Ahn context reads as Introduction material. B's '~70% comparable' wording is slightly looser.",
+ "eval": 4,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "without"
+}

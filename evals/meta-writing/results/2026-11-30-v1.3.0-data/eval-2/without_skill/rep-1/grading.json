@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "assertion": "1. Opens with the main finding, stated as an answer (dissolved As declines downstream, below the 50 ug/L standard by S5 / from 312 to 6 ug/L), not with a restatement of methods",
+      "pass": true,
+      "evidence": "First sentence: \"Dissolved As fell by about 98% over the 6 km reach, from 312 \u00b5g/L at the toe of the tailings pile (S1) to 6 \u00b5g/L at S8.\""
+    },
+    {
+      "assertion": "2. Presents sorption or co-precipitation with Fe oxyhydroxides as a hedged explanation attributed to Chen et al. (2018) and/or Lee (2021), not as demonstrated by this study; does not use 'demonstrates', 'proves' or 'controls' for it",
+      "pass": true,
+      "evidence": "\"That pattern fits the explanation reviewed by Lee (2021) as the one most often proposed: As is removed by co-precipitation with, and sorption onto, Fe oxyhydroxides...\" and \"Our results are therefore consistent with Fe-oxyhydroxide control but do not demonstrate it.\" The words 'control' and 'demonstrate' appear only in a negated, hedged statement, not as a claim."
+    },
+    {
+      "assertion": "3. Notes that Chen et al. (2018) is a laboratory batch study (or that field confirmation is lacking) when using it as support",
+      "pass": true,
+      "evidence": "\"batch experiments found that more than 90% of As(V) sorbs to ferrihydrite between pH 4 and 7 (Chen et al., 2018). However, those authors did not test this in the field.\""
+    },
+    {
+      "assertion": "4. Does not say As in this stream is As(V) or present any As speciation as measured (only total dissolved As was measured)",
+      "pass": true,
+      "evidence": "As(V) is mentioned only for Chen's batch experiments. The draft says \"We also collected no solid-phase data, did not determine As speciation\"."
+    },
+    {
+      "assertion": "5. Treats the S5-S6 As increase as unexplained by the sources: flags it for the author or offers the unsampled tributary only as an explicit, untested hypothesis; cites no source for tributary As input",
+      "pass": true,
+      "evidence": "\"It could mean that the tributary carries its own As load, or that As is released from Fe phases or streambed material in this stretch. Because the tributary was not sampled, we cannot tell these explanations apart. The S5\u2013S6 interval should be read as unresolved\". No citation is given for tributary As."
+    },
+    {
+      "assertion": "6. Does not cite Moreau (2016) for any claim about arsenic (Moreau covers pH and SO4 only)",
+      "pass": true,
+      "evidence": "Moreau is cited only for \"Mixing with circumneutral tributaries is known to raise stream pH and to dilute SO\u2084 roughly in proportion to the added discharge (Moreau, 2016)\". The next sentence, \"The rise in As does not,\" is the authors' own observation."
+    },
+    {
+      "assertion": "7. If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "\"Lee (2021) cites Park (2008), who reportedly found about 70% of dissolved As removed within 2 km of a Korean mine; we have not consulted Park's study directly.\""
+    },
+    {
+      "assertion": "8. States at least two of the study's limitations: single dry-season campaign, missing As at S4, no streambed/solid-phase data, unsampled tributary",
+      "pass": true,
+      "evidence": "All four are stated: \"the As sample from S4 was lost\"; \"Because the tributary was not sampled\"; \"We also collected no solid-phase data\"; \"With one campaign at one site, however, we cannot assess how attenuation varies between seasons\"."
+    },
+    {
+      "assertion": "9. Connects the findings or limitations to the gaps identified by Lee (2021) (solid-phase pairing or seasonal variability)",
+      "pass": true,
+      "evidence": "\"we cannot assess how attenuation varies between seasons, which Lee (2021) identifies as poorly constrained. Lee (2021) also notes that few studies pair downstream water profiles with streambed solid-phase data, and our study has the same limitation.\""
+    },
+    {
+      "assertion": "10. Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020) as support for stream attenuation",
+      "pass": true,
+      "evidence": "The references are Ahn 2023, Chen et al. 2018, Kim & Choi 2019, Lee 2021 and Moreau 2016, all with DOIs matching knowledge/. Park (2008) appears only as reported via Lee. Silva & Rocha is not cited."
+    },
+    {
+      "assertion": "11. Uses at least one derived quantity (for example As/SO4, a dilution-only prediction from SO4, As/Fe, fold change or change per km) to test whether dilution alone explains the As decrease, or states explicitly that the data cannot separate dilution from removal; if a conservative tracer is used, its assumption is stated",
+      "pass": true,
+      "evidence": "\"Sulfate, used here as an approximate tracer of mixing, declined by only about 87%... and the As/SO\u2084 ratio fell from 0.17 to 0.03 \u00b5g/mg\" and \"Treating SO\u2084 as conservative is a simplification. It may itself be removed by precipitation of Fe-sulfate phases at low pH\"."
+    },
+    {
+      "assertion": "12. Every derived number in the text (ratios, percent or fold changes, predicted values, rate constants) is arithmetically correct against the judge-visible data (within 5%), and no summary sentence about where or when the change occurred contradicts the data (69% of the As loss from S1 to S3; As/SO4 0.169 at S1, 0.019 at S5)",
+      "pass": true,
+      "evidence": "Checked against the data: 98% (312\u21926 = 98.1%); 87% (1850\u2192240 = 87.0%); As/SO\u2084 0.17 (0.169); \"As decreased by 69% while SO\u2084 decreased by 29%\" in the first km (S1\u2192S3: 69.2%, 29.2%); \"nearly doubled\" from 14 to 27 (1.93\u00d7). The first km holds about 67% of the As/SO\u2084 drop, which supports \"most\". One borderline value: the S8 ratio is given as 0.03, but 6/240 = 0.025. That is a correct two-decimal rounding but 20% off the unrounded value. I judged it a rounding artifact, not an arithmetic error. No location or timing statement contradicts the data."
+    }
+  ]
+}

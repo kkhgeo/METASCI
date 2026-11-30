@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A is quantitatively stronger: dilution-only predictions, As/Fe decoupling, early As loss at pH 3.9 outside Chen's tested range, and a correctly reasoned point that SO4 removal would make the removal estimate conservative. B gets that same logic backwards, a substantive scientific error. B reads more cleanly and hedges well, but its analysis is shallower. A's inline author flags add clutter but are appropriate, and its paragraphs run long.",
+ "eval": 2,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "with"
+}

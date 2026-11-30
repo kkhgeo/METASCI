@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "B separates dilution from removal more rigorously: dilution-only As predictions, the As/SO4 and Fe/SO4 ratios, and alternative sinks and errors. It hedges well (circumstantial evidence, seven values, no statistics). However, B says most removal occurred at pH 3.9–5.5, which contradicts its own 69% loss over S1–S3 at pH below 3.9. A catches that mismatch with Chen's range and uses useful inline author flags. A is otherwise thinner and more list-like, and its fixed three-paragraph structure is slightly less coherent.",
+ "eval": 2,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

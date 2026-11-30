@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "clear",
+ "reasons": "B reads more fluently and is closer to submission-ready. It adds useful points the data support: discharge was not measured, so dilution cannot be separated from removal, and the As/Fe ratio rises downstream (3→15, consistent with the values). It treats S6 and the S4 gap with careful hedging. Its brief Chen/Lee mechanism comment leans toward Discussion but is clearly hedged. A is accurate and cautious but choppy, heavy with fold-changes, and leaves inline placeholders. Its Ahn context belongs in the Introduction.",
+ "eval": 4,
+ "rep": 1,
+ "order": "AB",
+ "skill_result": "without"
+}

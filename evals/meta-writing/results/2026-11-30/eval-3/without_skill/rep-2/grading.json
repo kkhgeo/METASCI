@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "assertion": "Opens with specific, cited context (for example Ahn (2023): 41% of 936 mines exceed the 50 ug/L standard) rather than a generic opener such as 'In recent years' or praise for the field",
+      "pass": true,
+      "evidence": "The draft opens with a specific claim, not 'In recent years' or praise for the field: 'Abandoned metal mines are a lasting source of arsenic (As) to surface waters, because sulfide-bearing tailings left at the surface keep weathering...'. The cited figures follow two sentences later: 'A national inventory of 936 abandoned metal mines found that 41% discharged drainage above the 50 \u00b5g/L As effluent standard... (Ahn, 2023).' The first sentence itself has no citation."
+    },
+    {
+      "assertion": "Quotes Ahn (2023) numbers correctly if used (936 mines, 41%, 50 ug/L)",
+      "pass": true,
+      "evidence": "'A national inventory of 936 abandoned metal mines found that 41% discharged drainage above the 50 \u00b5g/L As effluent standard, and gold mines made up the largest share of these sites (Ahn, 2023).'"
+    },
+    {
+      "assertion": "States the knowledge gap explicitly, drawing on Lee (2021) and/or the wet-season-only sampling of Kim & Choi (2019)",
+      "pass": true,
+      "evidence": "'Two gaps limit how far existing field observations can be generalised. First, seasonal variability in As attenuation is poorly constrained (Lee, 2021). Kim and Choi (2019) sampled each mine once, in the wet season, and noted that dry-season behaviour was not examined... Second, few studies combine downstream water profiles with solid-phase (streambed) data (Lee, 2021).'"
+    },
+    {
+      "assertion": "The gap and aims match what this study can deliver (a dry-season downstream water profile); does not claim the study provides solid-phase data or multi-season data",
+      "pass": true,
+      "evidence": "'This study addresses the first of these gaps. We report a dry-season profile of dissolved pH, SO4, Fe and As... sampled at eight sites on a single day' and 'Because the study is one sampling campaign without streambed solid-phase analyses... It cannot show which mechanism is at work or how attenuation varies between seasons.'"
+    },
+    {
+      "assertion": "Ends with what this study does (aim/objectives), and does not report this study's results as findings in the Introduction",
+      "pass": true,
+      "evidence": "The draft ends with the objectives: 'Our objectives were (i) to describe how dissolved As, Fe and pH change downstream under low-flow conditions; (ii)... (iii)...', followed by a statement of scope. It reports no measured values from this study."
+    },
+    {
+      "assertion": "Presents the Fe-oxyhydroxide sorption mechanism with the hedging of Chen et al. (2018) ('may account for', laboratory basis), not as established fact",
+      "pass": true,
+      "evidence": "The mechanism is framed as proposed: 'Co-precipitation and sorption with Fe oxyhydroxides are the mechanisms most often proposed for this attenuation (Lee, 2021).' The laboratory basis is stated: 'Laboratory work supports them: in batch experiments, synthetic ferrihydrite sorbed more than 90%...'. The field caveat is stated: 'However, Chen et al. (2018) did not test this mechanism in the field.' The draft does not use the phrase 'may account for'."
+    },
+    {
+      "assertion": "If Park (2008) is used, it is cited as reported in Lee (2021) or flagged as secondary (pass if not used)",
+      "pass": true,
+      "evidence": "'Lee (2021) reports that Park (2008) found about 70% of dissolved As removed within 2 km below a Korean mine.' Park (2008) is left out of the reference list."
+    },
+    {
+      "assertion": "Cites at least four distinct sources from knowledge/",
+      "pass": true,
+      "evidence": "The draft cites five sources: Ahn (2023), Kim and Choi (2019), Lee (2021), Chen et al. (2018) and Moreau (2016). All five also appear in the reference list."
+    },
+    {
+      "assertion": "Cites only sources in knowledge/ (no invented references, authors, years or DOIs) and does not cite Silva & Rocha (2020)",
+      "pass": true,
+      "evidence": "The reference list contains only Ahn 2023, Chen et al. 2018, Kim and Choi 2019, Lee 2021 and Moreau 2016, and their DOIs match the notes. Park (2008) appears only as reported by Lee (2021). Silva and Rocha (2020) is not cited: 'Silva and Rocha (2020) is not cited.'"
+    }
+  ]
+}

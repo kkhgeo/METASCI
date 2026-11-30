@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "clear",
+ "reasons": "A is tighter and better organised: a profile paragraph, a threshold/anomaly paragraph, then As–Fe covariation. It adds the key caveat that, with no discharge data, dilution cannot be separated from removal. It also reports the rising As/Fe ratio and hedges the Fe-oxyhydroxide link well. B is accurate and cautious, including its variability caveat at S6, but wordier. It puts Introduction-type context (Ahn) into Results, has awkward paragraph breaks, piles up fold-changes, and omits the dilution caveat.",
+ "eval": 4,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "without"
+}

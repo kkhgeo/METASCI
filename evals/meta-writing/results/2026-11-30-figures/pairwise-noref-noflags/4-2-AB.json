@@ -1,0 +1,9 @@
+{
+ "winner": "B",
+ "margin": "slight",
+ "reasons": "Both drafts follow the data closely and handle the S4 gap, the missing statistics and the secondhand Park citation correctly. B's subsections separate observations from the literature comparison more cleanly. Its mechanism paragraph is well hedged: it cannot separate sorption from dilution, and dilution would not raise As at S6. B also states n = 7. However, its sorption interpretation drifts toward Discussion, and it labels the exact As/Fe ratios approximate. A is tighter and more disciplined, and its pH-step comparison with Moreau is sharp. But A mixes literature into its results paragraphs, and some of its sentences are choppy.",
+ "eval": 4,
+ "rep": 2,
+ "order": "AB",
+ "skill_result": "without"
+}

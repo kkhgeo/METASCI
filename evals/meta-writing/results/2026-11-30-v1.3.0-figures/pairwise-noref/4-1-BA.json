@@ -1,0 +1,9 @@
+{
+ "winner": "A",
+ "margin": "slight",
+ "reasons": "A is ready to submit after author checks, with subsections, careful hedging and no inline flags. Its Moreau and Chen comparisons are interpretive but clearly qualified. B's SO4 dilution bound is clever but rests on an untested assumption that SO4 behaves conservatively, which is doubtful in acid mine drainage. It also belongs in the Discussion. B's two bracketed author flags and its 'DRAFT' heading make it less ready. A's prose is choppier, but its structure and faithfulness are cleaner.",
+ "eval": 4,
+ "rep": 1,
+ "order": "BA",
+ "skill_result": "without"
+}

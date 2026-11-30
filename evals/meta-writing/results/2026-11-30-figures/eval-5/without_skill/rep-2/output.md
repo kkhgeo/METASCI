@@ -1,0 +1,29 @@
+I've written two paragraphs on Figure 2 for your Results and Discussion. I couldn't save them as a file because permission to write in the project folder was refused, so the full text and reference list are below.
+
+---
+
+**Results and Discussion (Figure 2)**
+
+Dissolved As and Fe decreased together downstream of the tailings pile (Fig. 2). On logarithmic axes, the seven sites with both measurements form a broadly monotonic array, from S1 at the toe of the pile (about 98 mg/L Fe and 312 µg/L As) to S8 at 6 km (0.4 mg/L Fe and 6 µg/L As); S4 is absent because its As aliquot was lost. The three upstream sites (S1–S3, pH 3.1–3.9; Fig. 1a) form a separate high-concentration group, and S5–S8 form a low-concentration group roughly an order of magnitude lower in both elements. The covariation is not proportional, however. Fe concentrations span about 2.4 orders of magnitude, whereas As spans about 1.7, so the As/Fe ratio increases downstream, from about 3 µg As per mg Fe at S1 to about 15 at S8. S6 departs most clearly from the array: As at S6 was about twice that at S5 (27 versus 14 µg/L), although Fe was slightly lower (2.4 versus 3.1 mg/L). Downstream decreases in both elements are consistent with the wet-season survey of six Korean gold-mine drainages by Kim and Choi (2019), in which As fell below 10 µg/L within 3–8 km. Our dry-season data reach 9 µg/L at S7 (5 km), extending that pattern to the season those authors did not sample, although one campaign at one mine cannot establish seasonal behaviour. The decline of about 70% in As between S1 and S3, within the first kilometre, is also of the same order as the roughly 70% removal within 2 km reported by Park (2008, as cited in Lee, 2021). Park's figure may refer to removal of load rather than concentration, so this comparison is only approximate.
+
+The joint decrease of As and Fe, together with the rise in pH from 3.1 to 6.8 (Fig. 1a), is consistent with the mechanism most often proposed for mine-impacted streams: As is removed by sorption onto, or co-precipitation with, Fe oxyhydroxides that precipitate as the water is neutralised (Lee, 2021). In batch experiments, more than 90% of As(V) was sorbed onto ferrihydrite between pH 4 and 7 (Chen et al., 2018), which covers the pH range from S3 to S8 here. Chen et al. (2018) did not test this mechanism in the field, however, and our data cannot confirm it either, for three reasons. First, no streambed or suspended-solid samples were analysed, which is the same gap Lee (2021) identified in the literature. Second, without site-by-site values of a conservative tracer, dilution cannot be separated from removal. The roughly 8-fold range in SO4 (240–1850 mg/L; Table 1) is far smaller than the ranges in Fe and As, which suggests that dilution alone does not explain their decline. That inference is only tentative, because SO4 values for individual sites are not reported here and SO4 may itself not be fully conservative. Third, no statistical tests were applied, and the relationship rests on seven points. Because the As/Fe ratio rises downstream, Fe was lost proportionally faster than As. This would not be expected if As were removed at a fixed ratio to precipitating Fe, and it may instead reflect sorption that depends on pH and on As speciation, which was not determined. The anomaly at S6 coincides with the unsampled tributary that enters between S5 and S6. Moreau (2016) found that tributaries in mine catchments raised pH and diluted solutes, which would be expected to lower both As and Fe. The increase in As at S6 therefore points to an additional As input between S5 and S6, possibly from the tributary or its catchment, rather than to simple mixing. Desorption caused by the pH increase is less likely, because S6 (pH about 5.9) lies within the range of strong As(V) sorption reported by Chen et al. (2018). Sampling the tributary and the streambed sediments, and repeating the survey in the wet season, would be needed to test these interpretations.
+
+**References**
+
+Chen, L., Wang, Y., Liu, H., 2018. Sorption of arsenate onto ferrihydrite under acidic to circumneutral conditions. Geochim. Fictiva Acta 230, 112–128. https://doi.org/10.9999/gfa.2018.0456
+
+Kim, J., Choi, S., 2019. Arsenic and iron in drainage from abandoned gold mines in Korea. J. Appl. Mine Geochem. 12 (3), 45–60. https://doi.org/10.9999/jamg.2019.0123
+
+Lee, M., 2021. Attenuation of arsenic in mine-impacted streams: a review. Environ. Geochem. Rev. 8, 1–29. https://doi.org/10.9999/egr.2021.0007
+
+Moreau, A., 2016. Neutralisation of acid mine drainage by tributary mixing. Hydrogeochem. Lett. 4 (2), 77–85. https://doi.org/10.9999/hl.2016.0210
+
+---
+
+**Choices I made:**
+- **Values read off the plots:** without the spreadsheet, I took site values by eye from Figures 1 and 2, so they are given as "about". I placed the sites at these distances from Figure 1: S1 0, S2 0.5, S3 1, S4 2, S5 3, S6 4, S7 5 and S8 6 km. Please check the numbers against your raw data, especially the As/Fe ratios (about 3 and about 15).
+- **No statistics claimed:** since no tests were run, the text has no correlation coefficients and avoids the word "significant".
+- **Park (2008):** this is cited only through Lee (2021), because you haven't read it. Applied Geochemistry may want Park (2008) in the reference list too; if so, you'll need to look up the full citation.
+- **SO4 argument:** this rests on the minimum and maximum in Table 1, assuming they belong to S8 and S1. It is worded cautiously; adjust it if your per-site SO4 values show something different.
+- **Sources left out:** I didn't use Silva & Rocha (2020), which is about estuarine sediments, or Ahn (2023), which is more relevant to the 50 µg/L standard in Figure 1 than to Figure 2.
+- **Reference style:** I used the Elsevier author–year style with abbreviated journal names. Your notes say these sources are fictitious, so the journal abbreviations are my own guesses.

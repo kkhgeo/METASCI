@@ -11,6 +11,9 @@ description: >
   meta-rewriting, and sentence correction to meta-proofreading.
 ---
 
+> **RETIRED (2026-12-05)** — never used after it was added; reasoning review stays with
+> `skills/metasci_writing/meta-review` and `meta-rewriting`. Kept for reference; not loaded.
+
 # Meta-Review-Council
 
 세 모델이 글의 논리와 주장을 독립적으로 검토하고 서로를 익명으로 평가한 뒤, 현재
@@ -25,8 +28,6 @@ description: >
 - Codex: `npm install -g @openai/codex` 후 `codex login`
 - Gemini: Antigravity CLI(`agy`)를 설치하고 `agy install` 후 `agy`를 실행해 Google 로그인
 - 구독 사용량을 쓴다. 기본 구성은 모델당 2회 호출이다.
-- Codex 샌드박스 안에서는 모델 호출이 멈추거나 실패한다. `council.py`는 샌드박스 밖에서
-  실행한다. 승인을 요청하거나 `codex --sandbox danger-full-access`로 세션을 시작한다.
 
 ## 절차
 

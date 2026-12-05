@@ -12,6 +12,10 @@ description: |
 allowed-tools: [Read, Write, Edit, Glob, Agent, WebSearch, WebFetch]
 ---
 
+> **RETIRED (2026-12-05)** — superseded by `skills/metasci_writing/meta-rewriting` (one paragraph),
+> `meta-review` (against reference extractions) and `skills/metasci_extraction/meta-styling`
+> (style corpus). Kept for reference; not loaded.
+
 > **REQUIRED**: Before starting each Stage, you MUST read the corresponding reference file.
 > - PHASE 0: `references/blueprint-template.md`
 > - STAGE 1-A: `references/self-diagnosis.md`

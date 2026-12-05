@@ -7,14 +7,14 @@ A personal Claude Code skill collection in two domains: **academic research** (p
 Skills in use are organized into five packs under `skills/`:
 
 ```
-skills/                                                              33 skills
+skills/                                                              30 skills
 ├── persona/             virgil · beatrice · socrates · picasso · feynman-digest
 ├── metasci_writing/     meta-writing · meta-writing-insight · meta-writing-mapping · meta-writing-blog ·
-│                        Meta_Introduction · meta-writing-korean · meta-rewriting-korean · meta-proofreading-korean ·
-│                        meta-rewriting · meta-rewriting-antiai · meta-rewriting-loop · meta-review · meta-review-council ·
-│                        meta-proofreading · meta-proofreading-evidence · meta-proofreading-phrasebank
+│                        meta-writing-korean · meta-rewriting-korean · meta-proofreading-korean ·
+│                        meta-rewriting · meta-rewriting-antiai · meta-review ·
+│                        meta-proofreading · meta-proofreading-evidence · meta-figure-audit
 ├── metasci_extraction/  extraction-knowledge · extraction-logic ·
-│                        extraction-style · meta-styling
+│                        extraction-style · meta-styling · meta-styling-hardcore
 ├── metasci_slide/       meta-slide-content · meta-slide-design
 └── metasci_workspace/   init-research-principles · init-writing-workspace · init-communication-rules ·
                          init-figure-rules · init-review-lessons
@@ -168,7 +168,6 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 | meta-writing | Draft a section from own figures/tables/data + literature | English + Korean draft |
 | meta-writing-insight | Interview the author, author picks the argument frame, then draft (or rebuild an existing draft) with meta-writing | English + Korean draft, `insight/` |
 | meta-writing-blog | Paper or manuscript → KEI Korean HTML brief | portable folder |
-| Meta_Introduction | Environmental-science Introduction blueprint → draft → CARS evaluation | Introduction package |
 | meta-slide-content | Source material → approved slide content specification | content spec |
 | meta-slide-design | Approved spec → Korean HTML deck in the Onto house style | HTML + PDF |
 
@@ -178,11 +177,8 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 |-------|-------------|-------|
 | meta-rewriting | One paragraph: diagnose + 3 complete alternatives | nothing |
 | meta-review | Draft vs reference extractions, per-paper reviewer agents | a style corpus, or `_logic.md` |
-| meta-review-council | Claude, Codex, and Gemini review the reasoning independently and rank each other anonymously; the session chairs | logged-in `claude`, `codex`, `agy` CLIs |
-| meta-rewriting-loop | Monte Carlo optimisation over N references | N references |
 | meta-proofreading | Reviewer panel + judge; whole draft, section, or paragraph | invoked by name |
 | meta-proofreading-evidence | Are these phrases actually used in published papers? | nothing |
-| meta-proofreading-phrasebank | One English paragraph vs the built-in Academic Phrasebank, by rhetorical function | nothing |
 | meta-proofreading-korean | Korean academic/policy draft → rubric-tiered panel proofreading | Korean draft |
 | meta-styling | Apply a style corpus to a draft, style only: blind draft map, comparison incl. lexical bundles, one revision behind two preservation gates | a style corpus (N≥1) |
 | meta-styling-hardcore | EXPERIMENTAL — force the corpus onto a draft: isolated workers pick frame, bundle, word and draft-span bricks by ID; a script assembles and traces every word; terms protected, claim strength kept in class | a style corpus (N≥1) |
@@ -487,6 +483,10 @@ Research_{topic}/           # Agentic research output
 ## Version History
 
 ### Unreleased
+- Retired Meta_Introduction, meta-rewriting-loop, meta-review-council and
+  meta-proofreading-phrasebank to `legacy-skills/` (2026-12-05): none had been used, and
+  the writing pack had grown past what the skill listing can show; routes to
+  meta-rewriting-loop removed from meta-review and meta-rewriting-antiai
 - meta-styling-hardcore 0.2.0 (experimental): brick assembly — ID-only plan, script-built
   text (`brickyard.py` 1.1.0), word layer with claim-strength classes and term protection,
   four isolated workers, word-level trace, copy-run check, meta-styling gates reused

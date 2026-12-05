@@ -39,7 +39,8 @@ skills/
 │   ├── extraction-logic/
 │   ├── extraction-style/
 │   ├── meta-styling/
-│   └── meta-styling-hardcore/   # EXPERIMENTAL brick assembly: IDs in, script builds the text
+│   ├── meta-styling-hardcore/   # EXPERIMENTAL brick assembly: IDs in, script builds the text
+│   └── meta-styling-phrase/     # phrase-bank styling: sweep the built-in bank, script proves each replacement
 └── metasci_slide/       # talk narrative → house-style deck
     ├── meta-slide-content/
     └── meta-slide-design/

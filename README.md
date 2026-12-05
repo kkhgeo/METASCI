@@ -7,14 +7,15 @@ A personal Claude Code skill collection in two domains: **academic research** (p
 Skills in use are organized into five packs under `skills/`:
 
 ```
-skills/                                                              30 skills
+skills/                                                              31 skills
 ├── persona/             virgil · beatrice · socrates · picasso · feynman-digest
 ├── metasci_writing/     meta-writing · meta-writing-insight · meta-writing-mapping · meta-writing-blog ·
 │                        meta-writing-korean · meta-rewriting-korean · meta-proofreading-korean ·
 │                        meta-rewriting · meta-rewriting-antiai · meta-review ·
 │                        meta-proofreading · meta-proofreading-evidence · meta-figure-audit
 ├── metasci_extraction/  extraction-knowledge · extraction-logic ·
-│                        extraction-style · meta-styling · meta-styling-hardcore
+│                        extraction-style · meta-styling · meta-styling-hardcore ·
+│                        meta-styling-phrase
 ├── metasci_slide/       meta-slide-content · meta-slide-design
 └── metasci_workspace/   init-research-principles · init-writing-workspace · init-communication-rules ·
                          init-figure-rules · init-review-lessons
@@ -182,6 +183,7 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 | meta-proofreading-korean | Korean academic/policy draft → rubric-tiered panel proofreading | Korean draft |
 | meta-styling | Apply a style corpus to a draft, style only: blind draft map, comparison incl. lexical bundles, one revision behind two preservation gates | a style corpus (N≥1) |
 | meta-styling-hardcore | EXPERIMENTAL — force the corpus onto a draft: isolated workers pick frame, bundle, word and draft-span bricks by ID; a script assembles and traces every word; terms protected, claim strength kept in class | a style corpus (N≥1) |
+| meta-styling-phrase | Replace a draft's skeleton wording with phrases from the built-in academic phrase bank (151 functions, ~1,600 phrases), as many as fit: four workers sweep the whole bank, a script proves every replacement and reports the adoption rate | nothing |
 | meta-rewriting-antiai | Strip AI writing tells across 4 layers | nothing |
 | meta-mywriting-korean | Korean draft → the author's own style Blueprint | Blueprint |
 
@@ -483,6 +485,10 @@ Research_{topic}/           # Agentic research output
 ## Version History
 
 ### Unreleased
+- meta-styling-phrase 0.1.0: phrase-bank styling aimed at adoption — numbered bank rebuilt
+  from `data/source/` (`build_bank.py`, substitution tables restored), four-group sweep of
+  the whole bank in both directions, `verify.py` proves each borrowed chunk against the bank
+  and the revised text, guards content and claim strength, and measures adoption
 - Retired Meta_Introduction, meta-rewriting-loop, meta-review-council and
   meta-proofreading-phrasebank to `legacy-skills/` (2026-12-05): none had been used, and
   the writing pack had grown past what the skill listing can show; routes to

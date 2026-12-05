@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta Styling Phrase"
+  short_description: "Rewrite the wording of an English academic draft with phrases from the built-in academic phrase bank (151 functions, about 1,600 phrases), adopting as many as f"
+  default_prompt: "Use $meta-styling-phrase for this task."

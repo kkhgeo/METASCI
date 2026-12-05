@@ -2,7 +2,7 @@
 
 Four workers, each a fresh context (one `spawn_agent` call each). The orchestrator (the
 main conversation) never writes a revision sentence and never picks a brick. It runs the
-scripts, hands files over, routes HARD rows, and writes the report. The design follows
+scripts, hands files over, routes HARD rows and Gate 1 FAIL rows, and writes the report. The design follows
 one principle: **a worker sees only what its decision needs. Anything more becomes a
 temptation or an anchor.**
 
@@ -19,25 +19,25 @@ temptation or an anchor.**
                ② FRAME WRITER (draft + frames; no word pile)
                  stage1.json: per sentence, from D#, frame F###, rewritten text
                         │
-           orchestrator: stage1 → stage1.md, pile/stage1.tsv, plan.json
-             (FAIL → back to ②: fit, new words, values/citations, coverage)
+           orchestrator: stage1 [--impose] → stage1.md, pile/stage1.tsv, plan.json
+             (FAIL → back to ②: fit, new words, values/citations, coverage, guards)
                         │
-               ③ WORD MASON (stage-1 sentences + word pile + bundles; no frames)
+               ③ WORD MASON (stage-1 sentences + locked words + word pile + bundles; no frames)
                  pile/swaps.json keyed on T#
                         │
-           orchestrator: assemble → verify → Gate 1 (revision.gate1.txt)
+           orchestrator: assemble → verify [--impose] → Gate 1 (revision.gate1.txt, terms.txt)
                         │
                ④ GATE READER (draft + revision only)
                  gate.md: HARD / EFFECT per sentence, the brick to blame
                         │
-           orchestrator: route HARD rows (≤ 3 rounds, a fresh ④ each round) → report
+           orchestrator: route HARD rows and Gate 1 FAIL rows (≤ 3 rounds, a fresh ④ each round) → report
 ```
 
 | Worker | Sees | Never sees | Writes |
 |---|---|---|---|
 | ① Cutter | `0-draft.prose.txt`, `pile/draft.tsv`, the user's rules | anything in the corpus | `terms.txt`, `draft-map.md` |
 | ② Frame writer | draft, `draft.tsv`, `draft-map.md`, `terms.txt`, `form.tsv` | `word.tsv`, swaps | `stage1.json` |
-| ③ Word mason | `pile/stage1.tsv`, `draft-map.md`, `terms.txt`, `word.tsv`, bundle rows of `form.tsv`, `references/plan-format.md` | frame rows, the frame writer's reasons | `pile/swaps.json` |
+| ③ Word mason | `pile/stage1.tsv` (sentences and their `locked` words), `draft-map.md`, `terms.txt`, `word.tsv`, bundle rows of `form.tsv`, `references/plan-format.md` | frame rows, the frame writer's reasons | `pile/swaps.json` |
 | ④ Gate reader | `0-draft.prose.txt`, `revision.txt`, `trace.tsv`, `word-swaps.tsv`, `stage1.md`, strength profile | the piles, the plan, the workers' reasons | `gate.md` |
 
 ## Why these four, and not others
@@ -46,11 +46,14 @@ temptation or an anchor.**
   from the word layer) or how the draft's claims are read in the strength ledger.
 - **The frame writer writes, the script measures.** Rewriting a sentence on another
   skeleton needs judgment, so the writer is free; but it must declare the frame, and
-  `stage1` measures fit, new words, lost words, values and citations. The writer never
+  `stage1` measures fit, new words, lost words, values and citations, and holds the
+  manuscript guards (hedges, boosters, negation, order). The writer never
   sees the word pile, so it cannot pre-empt the word layer, and the two layers stay
   separately measurable.
 - **The word mason works after stage 1**, on the sentences the reader will see. It sees
   bundles but not frames: a bundle is a phrase to swap in, not a skeleton to rebuild on.
+  Of each frame it sees only the words it may not touch (`locked`): a swap on a frame
+  word would undo stage 1 without anyone measuring it.
   One mason, not one per part of speech, because verb and adverb choices in one clause
   jointly set its certainty.
 - **The gate reader is unanchored**: two texts and the mechanical evidence, not the
@@ -67,6 +70,10 @@ paragraph; the orchestrator concatenates the `paragraphs` lists before `stage1`.
 ## Briefs
 
 Copy these, filling the angle brackets. Each brief is the worker's only context.
+
+**Two modes.** Guards are the default: copy the briefs as they stand. For a run the user
+asked to make with `--impose` (experiment mode: impose first, report the damage), make
+the replacements given under ② and ④, and add `--impose` to the `stage1` command.
 
 ### ① Cutter
 
@@ -108,8 +115,19 @@ Copy these, filling the angle brackets. Each brief is the worker's only context.
 >   needs them (an article, a preposition, a category noun the frame demands); every word
 >   that is neither a frame word nor a draft word is counted as new, and the run fails
 >   above 10 % new words. Never add a value, entity, citation or claim.
-> - A change of stance, certainty, causal link or register brought by the frame's fixed
->   words is **not** a reason to avoid the frame: it is the effect being measured.
+> - **Manuscript guards.** The rewrite says what its draft sentence says, and no more.
+>   - Do not use a frame whose fixed words assert something the draft sentence does not
+>     say (`Given these complex interactions` where the draft names no interactions).
+>     `stage1.md` lists each sentence's **frame-borne words** (frame words its draft
+>     sentence does not have): read them, and change the frame when one carries a claim.
+>     A change of register, connective or stance wording that asserts nothing new is
+>     **not** a reason to avoid a frame: it is the effect being measured.
+>   - Keep the hedging: as many hedges as the source sentences have (`it is possible
+>     that` may become `may`; it may not become `in principle … raises the possibility
+>     … could`), no added booster, the same negations. `stage1` counts them and FAILs.
+>   - Keep the draft's order. Merge only neighbouring draft sentences, and never carry
+>     content (a table pointer, a citation) past another sentence. One draft sentence
+>     over two consecutive frames is fine.
 > - Keep every value, citation (with page numbers) and protected term, each on its own
 >   claim. Never negate or un-negate a claim.
 > - Open each paragraph on a frame with `pos = initial` (or `solo`); close on
@@ -135,9 +153,14 @@ Copy these, filling the angle brackets. Each brief is the worker's only context.
 >
 > Run `python <skill>/scripts/brickyard.py stage1 --pile <run>/pile --stage1 <run>/stage1.json --plan-out <run>/plan.json --report <run>/stage1.md`
 > and revise `stage1.json` until it passes (fit ≥ 0.75 for every sentence, new words
-> ≤ 10 %, no value or citation missing, every D# covered). Read the lost-words column: a
-> lost word that carried a claim must come back. Return the stage-1 report path, and per
-> draft sentence the frame(s) used (ID + paper).
+> ≤ 10 %, no value or citation missing, every D# covered, no guard broken). Read the
+> lost-words column (each word under its source D#): a lost word that carried a claim
+> must come back. Return the stage-1 report path, and per draft sentence the frame(s)
+> used (ID + paper).
+
+With `--impose`, replace the **Manuscript guards** bullet by: "A change of stance,
+certainty, causal link or register brought by the frame's fixed words is **not** a reason
+to avoid the frame: it is the effect being measured." and drop "no guard broken".
 
 ### ③ Word mason
 
@@ -147,12 +170,15 @@ Copy these, filling the angle brackets. Each brief is the worker's only context.
 > the `bundle` rows of `<run>/pile/form.tsv` (B###; ignore the `frame` rows),
 > `<run>/terms.txt`, `<run>/draft-map.md`. Write `<run>/pile/swaps.json`, keyed on T#.
 >
-> - For every verb, adverb, adjective and connective in a T# sentence that is not inside
->   a protected term: if `word.tsv` has a corpus word of the same part of speech and form,
->   the same claim-strength class, and a meaning that keeps the proposition recognisable,
->   swap it. Prefer higher `count`. A shift of nuance or scope is an effect the gate
->   reader reports, not a reason to skip. Skip a word only when no such brick exists or
->   the swap would reverse or falsify the proposition.
+> - The `locked` column of `stage1.tsv` lists the words of each sentence that hold its
+>   sentence frame (`word`, or `word#2` for the second occurrence). Never swap a locked
+>   word or a phrase that contains one: `assemble` refuses it.
+> - For every verb, adverb, adjective and connective in a T# sentence that is neither
+>   locked nor inside a protected term: if `word.tsv` has a corpus word of the same part
+>   of speech and form, the same claim-strength class, and a meaning that keeps the
+>   proposition recognisable, swap it. Prefer higher `count`. A shift of nuance or scope
+>   is an effect the gate reader reports, not a reason to skip. Skip a word only when no
+>   such brick exists or the swap would reverse or falsify the proposition.
 > - Read each replacement **with its neighbours**. A swap must leave a pairing an English
 >   academic writer would use (`sustained criticism` → `maintained criticism` fails;
 >   `widespread adoption` → `global adoption` passes). When the first-choice brick does
@@ -177,10 +203,13 @@ Copy these, filling the angle brackets. Each brief is the worker's only context.
 > every word replacement with the pairs it makes with its neighbours (`left_pair`,
 > `right_pair`), how often each pair occurs in the corpus (`left_n`, `right_n`; `glue`
 > for a function-word neighbour) and a `collocation` flag; `<run>/stage1.md` lists, per stage-1 sentence, its frame, the
-> new words and the draft words it lost; the strength profile is: <paste from verify.md>.
+> new words, the draft words it lost (each under its source D#) and its frame-borne
+> words (frame words its draft sentence does not have), then the guard results and
+> warnings; the strength profile is: <paste from verify.md>.
 >
-> This revision is an experiment, not a manuscript text: it imposes another corpus's
-> sentences on the draft on purpose. Sort every finding into one of two kinds:
+> This revision is an experiment, not a manuscript text: it puts the draft on another
+> corpus's sentences on purpose, under manuscript guards. Sort every finding into one of
+> two kinds:
 > - **HARD**: draft substance lost, duplicated or altered (a value, entity, list item or
 >   proposition — including a word swap or a rewrite that reverses or falsifies a
 >   clause, or a new word that adds a claim); a citation or display reference moved off
@@ -188,8 +217,14 @@ Copy these, filling the angle brackets. Each brief is the worker's only context.
 >   not exist in English**: a swapped-in word that pairs with its neighbour in a way a
 >   copy-editor would mark as an error (`maintained criticism`, `greater critiques`,
 >   `developed particularly little`). Blame the `W###`/`B###`.
-> - **EFFECT**: what the frame, rewrite or swap did to the claim's framing — stance,
->   certainty, causal link, scope, register, cohesion, an added gap.
+>   **Under the guards, also HARD**: a proposition the draft does not make, including
+>   one carried by a frame's fixed words (read every frame-borne word: `Given these
+>   complex interactions` where the draft names no interactions); a hedge or booster
+>   added or removed (`it is possible that` → `in principle … raises the possibility …
+>   could`); content moved from one sentence to another. Blame the `T#` with its frame.
+> - **EFFECT**: what the frame, rewrite or swap did to the claim's framing without
+>   changing what is claimed or how firmly — stance wording, causal link, scope,
+>   register, cohesion, an added report verb (`We find that`), an added gap.
 >
 > 1. Gate 2, sentence by sentence, mapping merged or split sentences to their originals.
 >    Read every new word and every lost word listed in `stage1.md`, and every swap.
@@ -204,6 +239,12 @@ Copy these, filling the angle brackets. Each brief is the worker's only context.
 > sentence (`T#` with its frame), a word or bundle (`W###`, `B###`). Then the Gate 2
 > verdict: FAIL if any HARD row stands, otherwise PASS. EFFECT rows never make it FAIL.
 > Do not propose rewritten sentences.
+
+With `--impose`, replace "under manuscript guards" by "and reports the damage", drop the
+**Under the guards, also HARD** paragraph, and use the earlier EFFECT line: "what the
+frame, rewrite or swap did to the claim's framing — stance, certainty, causal link,
+scope, register, cohesion, an added gap." A new word that adds a claim stays HARD in
+both modes.
 
 ## Brick mode
 
@@ -244,13 +285,16 @@ inside C# and D#; nothing is ever retyped.
 
 | Blamed | Goes back to | With |
 |---|---|---|
-| T# / F### (guided: the rewrite or its frame) | ② frame writer (continue the same worker), then `stage1` again | the `gate.md` rows |
-| W### / B### (meaning or collocation) | ③ word mason (continue the same worker): another brick that collocates, or drop that swap | the `gate.md` rows |
+| T# / F### (guided: the rewrite or its frame; under the guards also an added proposition, a changed hedge or booster, moved content) | ② frame writer (continue the same worker), then `stage1` again | the `gate.md` rows |
+| W### / B### (meaning or collocation; a swap refused as locked; fit or markers changed after swaps) | ③ word mason (continue the same worker): another brick that collocates, or drop that swap | the `gate.md` rows, or the `assemble` / `verify` lines |
+| a Gate 1 FAIL row (a term, value or citation whose count changed) | ② when the item sits in a stage-1 sentence; ③ when a swap touched it | the `inventory.tsv` FAIL rows |
 | a term or ledger error | ① cutter, then ② and ③ re-check | the rows |
 | brick mode: F### / pick / glue / gap / C# | ② frame mason / ① cutter | the rows |
 
-Only HARD rows are routed. EFFECT rows go into the report as the experiment's result and
+Only HARD rows and Gate 1 FAIL rows are routed. EFFECT rows go into the report as the experiment's result and
 are never sent back: a worker that withdraws a frame because of an effect undoes the
-experiment. After stage 1 changes, re-run `stage1`; the T# numbering may shift, so ③
+experiment. Under the guards the HARD class is wider (brief ④), so more goes back to ②;
+a guard FAIL of `stage1` is routed the same way and is never answered with `--impose`.
+After stage 1 changes, re-run `stage1`; the T# numbering may shift, so ③
 re-checks its keys. Then assemble, verify, Gate 1, and a **fresh** ④. Three rounds at
 most; what still fails is a finding of the experiment, reported as such.

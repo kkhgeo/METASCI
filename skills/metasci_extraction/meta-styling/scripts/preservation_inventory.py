@@ -295,7 +295,17 @@ def run(args):
     return {"PASS": 0, "FAIL": 1, "BLOCKED": 2}[status]
 
 
+def utf8_streams():
+    """UTF-8 on stdout and stderr before anything is printed (--help on a cp949 console)."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError, OSError):
+            pass        # a replaced or detached stream without reconfigure()
+
+
 def main(argv=None):
+    utf8_streams()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--before", required=True, help="original prose-only file")
     p.add_argument("--after", required=True, help="revised prose-only file")
@@ -304,7 +314,6 @@ def main(argv=None):
     p.add_argument("--terms", help="optional file of technical terms, one per line (# comments)")
     p.add_argument("--glossary", nargs="+", help="optional extraction-style glossary.md file(s)")
     args = p.parse_args(argv)
-    sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(run(args))
 
 

@@ -485,6 +485,11 @@ Research_{topic}/           # Agentic research output
 ## Version History
 
 ### Unreleased
+- meta-styling-hardcore 0.6.0 (experimental): manuscript guards on by default — `stage1`
+  FAILs a rewrite that changes the hedge or negation count, adds a booster, merges
+  non-adjacent draft sentences or breaks the draft's order (`--impose` restores "impose
+  first, report the damage"); frame words locked against swaps, fit re-measured after
+  them; lost words by source sentence; Gate 1 on the cutter's `terms.txt` (`brickyard.py` 1.6.0)
 - meta-styling-phrase 0.1.0: phrase-bank styling aimed at adoption — numbered bank rebuilt
   from `data/source/` (`build_bank.py`, substitution tables restored), four-group sweep of
   the whole bank in both directions, `verify.py` proves each borrowed chunk against the bank

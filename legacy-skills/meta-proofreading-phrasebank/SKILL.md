@@ -12,6 +12,10 @@ description: >
   and logic to meta-rewriting, AI traces to meta-rewriting-antiai.
 ---
 
+> **RETIRED (2026-12-05)** — wording checks stay with `skills/metasci_writing/meta-proofreading-evidence`
+> (published usage) and `skills/metasci_extraction/meta-styling` (style corpus). Kept for
+> reference; not loaded.
+
 # Meta-Proofreading-Phrasebank
 
 영어 단락의 문장이 그 기능에 맞는 표현을 쓰는지 내장 Phrasebank와 대조한다.

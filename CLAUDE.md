@@ -25,12 +25,15 @@ skills/
 │   ├── meta-writing-insight/
 │   ├── meta-writing-mapping/
 │   ├── meta-writing-blog/
-│   ├── meta-mywriting-korean/
+│   ├── meta-writing-korean/
 │   ├── meta-rewriting/
+│   ├── meta-rewriting-korean/
+│   ├── meta-rewriting-antiai/
+│   ├── meta-review/
 │   ├── meta-proofreading/
+│   ├── meta-proofreading-korean/
 │   ├── meta-proofreading-evidence/
-│   ├── meta-proofreading-phrasebank/
-│   └── meta-review-council/
+│   └── meta-figure-audit/
 ├── metasci_extraction/  # PDF → structured analysis layers, style transfer
 │   ├── extraction-knowledge/
 │   ├── extraction-logic/

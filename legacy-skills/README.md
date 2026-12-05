@@ -35,6 +35,24 @@ lexical bundles), and its one unique function, the technical-term glossary, is L
 (`extraction-style/references/lens-terminology.md`). `meta-review` and `meta-proofreading`
 still read old `_vocab.md` files.
 
+From `metasci_writing/` (retired 2026-12-05):
+
+| skill | status |
+|---|---|
+| `Meta_Introduction` | superseded by `meta-writing-mapping` (structure), `meta-writing` and `meta-writing-insight` (drafting) |
+| `meta-rewriting-loop` | superseded by `meta-rewriting`, `meta-review` and `meta-styling` |
+| `meta-review-council` | retired — three-model council (Claude, Codex, Gemini CLIs) |
+| `meta-proofreading-phrasebank` | retired — wording checks stay with `meta-proofreading-evidence` and `meta-styling` |
+
+The writing pack had grown to 17 skills. These four had no recorded use on the author's
+machine (Claude Code and Codex sessions, 2026-08-21 to 2026-12-05), and apart from
+`meta-rewriting-loop` no shipped skill routed to them. `meta-rewriting-loop` generates and
+ranks competing candidates, the approach `meta-rewriting` 3.0 and `meta-styling` 5.0 left
+for a single recommended revision; the two routes to it (in `meta-review` and
+`meta-rewriting-antiai`) were removed. The Codex overrides of `meta-review-council` and
+`meta-proofreading-phrasebank` moved with them to `legacy-skills/agent-overrides/codex/`;
+bringing either skill back means moving its override back to `agent-overrides/codex/` too.
+
 From `research/`:
 
 | skill | status |

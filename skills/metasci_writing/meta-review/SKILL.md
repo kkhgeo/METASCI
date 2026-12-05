@@ -8,8 +8,7 @@ description: |
   Triggers: "초고 점검", "단락 개선", "리뷰해줘", "draft review".
   Requires reference extraction files to review against: an extraction-style corpus
   (papers/<slug>/logic.md + style-vocab.md + glossary.md) or extraction-logic _logic.md.
-  Without them use meta-rewriting; for Monte Carlo optimization over many
-  references meta-rewriting-loop; for a multi-reviewer panel meta-proofreading.
+  Without them use meta-rewriting; for a multi-reviewer panel meta-proofreading.
   For a style-only revision against the same corpus with content locked ("문체 교정",
   "스타일 맞춰줘", "톤 맞춰줘") use meta-styling.
 allowed-tools: [Read, Write, Edit, Bash, Agent, Glob, Grep]

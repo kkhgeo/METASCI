@@ -424,8 +424,9 @@ def stage1_guided_rewrite_passes_and_feeds_stage2(t):
                     "--draft", t / "draft.txt", "--out", pile)
     assert code == 0, out
     (t / "s1.json").write_text(json.dumps(STAGE1_OK), encoding="utf-8")
+    # T3 puts an unhedged claim on a hedging frame: the experiment mode since 1.6.0
     code, out = run("stage1", "--pile", pile, "--stage1", t / "s1.json",
-                    "--plan-out", t / "s1-plan.json", "--report", t / "s1.md")
+                    "--plan-out", t / "s1-plan.json", "--report", t / "s1.md", "--impose")
     assert code == 0, out
     assert "sentences on a declared frame: 3 of 3" in out, out
     assert "contrasts" in out and "lower" in out, "new words are listed"
@@ -441,7 +442,7 @@ def stage1_guided_rewrite_passes_and_feeds_stage2(t):
     rev = (t / "s1-rev.txt").read_text(encoding="utf-8")
     assert "These contrasts suggest that pyrite oxidation governs sulfate (Kim et al., 2015)." in rev, rev
     code, out = run("verify", "--pile", pile, "--plan", t / "s1-plan.json",
-                    "--revision", t / "s1-rev.txt", "--report", t / "s1-verify.md")
+                    "--revision", t / "s1-rev.txt", "--report", t / "s1-verify.md", "--impose")
     assert code == 0, out
     assert "## Stage 1" in out and "mean fit" in out, out
     assert (t / "revision.gate1.txt").exists()
@@ -537,6 +538,194 @@ def corpus_sentence_base_and_verbatim_reuse(t):
     code, out = run("verify", "--pile", pv, "--plan", t / "v-plan.json", "--revision", t / "v-rev.txt",
                     "--allow-copy")
     assert code == 0, out
+
+
+# ---- 1.6.0: manuscript guards, locked frame words, lost words by source
+
+DRAFT_G = ("Sulfate values ranged from 12 to 40 mg/L, and deep wells had higher sulfate than "
+           "shallow wells (Fig. 3). These contrasts suggest that pyrite oxidation controls "
+           "sulfate (Kim et al., 2015). It is possible that mixing happened in the aquifer.\n")
+
+STAGE1_G = {"sentences": [
+    {"from": ["D1"], "frame": "F004",
+     "text": "As shown in Fig. 3, sulfate values ranged from 12 to 40 mg/L."},
+    {"from": ["D1"], "frame": "F002",
+     "text": "Deep wells exhibited higher sulfate, whereas shallow wells showed lower sulfate."},
+    {"from": ["D2"], "frame": "F003",
+     "text": "These contrasts suggest that pyrite oxidation controls sulfate (Kim et al., 2015)."},
+    {"from": ["D3"], "keep": True, "why": "no frame carries a bare possibility"},
+]}
+
+
+def stage1_g(t, spec, name, *flags):
+    (t / f"{name}.json").write_text(json.dumps(spec), encoding="utf-8")
+    return run("stage1", "--pile", t / "pile-g", "--stage1", t / f"{name}.json",
+               "--plan-out", t / f"{name}-plan.json", "--report", t / f"{name}.md", *flags)
+
+
+def tsv_rows(path):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    head = lines[0].split("\t")
+    return {r["id"]: r for r in (dict(zip(head, ln.split("\t"))) for ln in lines[1:])}
+
+
+@case
+def guards_pass_a_split_sentence_and_list_frame_borne_words(t):
+    (t / "draft-g.txt").write_text(DRAFT_G, encoding="utf-8")
+    code, out = run("pile", "--corpus", t / "corpus", "--section", "R",
+                    "--draft", t / "draft-g.txt", "--out", t / "pile-g")
+    assert code == 0, out
+    code, out = stage1_g(t, STAGE1_G, "g")          # guards are the default
+    assert code == 0, out
+    assert "manuscript guards: on" in out, out
+    assert "| T1 | D1 | F004 |" in out and "| T2 | D1 | F002 |" in out, "D1 split over T1 and T2"
+    assert "- T1 F004 (from D1): shown" in out, out
+    assert "- T2 F002 (from D1): exhibited, whereas, showed" in out, out
+    assert "report verb added: shown, showed" in out, "a report verb on a plain statement is a warning"
+    rows = tsv_rows(t / "pile-g/stage1.tsv")
+    assert rows["T1"]["locked"] == "As shown in", rows["T1"]
+    assert rows["T2"]["locked"] == "exhibited whereas showed", rows["T2"]
+    assert rows["T2"]["borne"] == "exhibited whereas showed", rows["T2"]
+    assert rows["T1"]["lost"] == rows["T2"]["lost"] == "D1 (T1+T2): had", rows
+    assert "D1 -> T1, T2: draft words not in the rewrite: had" in out, out
+
+
+@case
+def swap_on_a_locked_frame_word_is_refused(t):
+    pile, plan = t / "pile-g", t / "g-plan.json"
+    words_tsv = (pile / "word.tsv").read_text(encoding="utf-8")
+    g = next(ln.split("\t")[0] for ln in words_tsv.splitlines() if "\tgoverns\t" in ln)
+    (pile / "swaps.json").write_text(json.dumps({"T2": {"exhibited": g}}), encoding="utf-8")
+    code, out = run("assemble", "--pile", pile, "--plan", plan, "--out", t / "g-rev.txt")
+    assert code == 1, out
+    assert f"T2 'exhibited' -> {g}: 'exhibited' is a fixed word of the sentence's frame" in out, out
+    # a word of the same sentence that the frame does not fix still moves
+    (pile / "swaps.json").write_text(json.dumps({"T3": {"controls": g}}), encoding="utf-8")
+    code, out = run("assemble", "--pile", pile, "--plan", plan, "--out", t / "g-rev.txt",
+                    "--trace", t / "g-trace.tsv")
+    assert code == 0, out
+    assert "pyrite oxidation governs sulfate" in (t / "g-rev.txt").read_text(encoding="utf-8")
+
+
+@case
+def fit_is_measured_again_after_swaps(t):
+    import brickyard
+    pile_dir, plan = t / "pile-g", t / "g-plan.json"
+    code, out = run("verify", "--pile", pile_dir, "--plan", plan, "--revision", t / "g-rev.txt",
+                    "--report", t / "g-verify.md")
+    assert code == 0, out                           # guards on, one swap applied
+    assert "fit after swaps (re-measured on the assembled text): lowest 100%" in out, out
+    # the lock refuses such a swap first; a text that lost its frame words anyway must fail
+    pile = brickyard.Pile(pile_dir)
+    pile.load_swaps([pile_dir / "swaps.json"])
+    asm = brickyard.assemble(json.loads(plan.read_text(encoding="utf-8")), pile)
+    assert not asm.errors, asm.errors
+    recs = [r for p in asm.paragraphs for r in p]
+    fits, fails, finds = brickyard.stage1_after_swaps(recs, pile, 0.75)
+    assert fits["T2"] == 1.0 and not fails and not finds, (fits, fails, finds)
+    recs[1]["text"] = recs[1]["text"].replace("exhibited", "had").replace("showed", "had")
+    fits, fails, finds = brickyard.stage1_after_swaps(recs, pile, 0.75)
+    assert round(fits["T2"], 2) == 0.33, fits
+    assert len(fails) == 1 and "T2: F002 fit after swaps 33% < 75%" in fails[0], fails
+    assert "exhibited, showed" in fails[0], fails
+    # the word layer may not move a hedge either: counted on the swapped text
+    recs[2]["text"] = recs[2]["text"].replace("These contrasts", "In principle, these contrasts")
+    _, _, finds = brickyard.stage1_after_swaps(recs, pile, 0.75)
+    assert len(finds) == 1 and "hedge markers, 1 -> 2" in finds[0], finds
+
+
+@case
+def merged_sentence_lost_words_keep_their_source(t):
+    spec = json.loads(json.dumps(STAGE1_G))
+    spec["sentences"][2:] = [{"from": ["D2", "D3"], "frame": "F003",
+                              "text": "These patterns indicate that pyrite oxidation controls sulfate "
+                                      "(Kim et al., 2015) and that mixing possibly happened in the aquifer."}]
+    code, out = stage1_g(t, spec, "g-merge")
+    assert code == 0, out                           # adjacent merge, two hedges before and after
+    rows = tsv_rows(t / "pile-g/stage1.tsv")
+    assert rows["T3"]["lost"] == "D2: contrasts suggest; D3: possible", rows["T3"]
+    assert "| D2: contrasts suggest; D3: possible |" in out, out
+    assert "D2 -> T3: draft words not in the rewrite: contrasts, suggest" in out, out
+    assert "D3 -> T3: draft words not in the rewrite: possible" in out, out
+    stage1_g(t, STAGE1_G, "g")                      # leave the pile as the other cases expect it
+
+
+@case
+def hedge_count_change_fails_with_guards_and_passes_with_impose(t):
+    import brickyard
+    # STAGE1_OK: "This means ..." rewritten as "These contrasts suggest that ..."
+    args = ("stage1", "--pile", t / "pile-s1", "--stage1", t / "s1.json", "--plan-out", t / "s1-g-plan.json")
+    code, out = run(*args)
+    assert code == 1, out
+    assert "guard: T3 (from D3): hedge markers 0 -> 1 — draft [none]; rewrite [suggest]" in out, out
+    code, out = run(*args, "--impose")
+    assert code == 0, out
+    assert "manuscript guards: off (--impose)" in out, out
+    assert "imposed (--impose, not undone): T3 (from D3): hedge markers 0 -> 1" in out, out
+    # the same count kept on another marker passes; one more marker fails
+    spec = json.loads(json.dumps(STAGE1_G))
+    spec["sentences"][3] = {"from": ["D3"], "frame": "F003",
+                            "text": "These values indicate that mixing happened in the aquifer."}
+    code, out = stage1_g(t, spec, "g-hedge")
+    assert code == 0, out
+    spec["sentences"][3]["text"] = "These values indicate that it is possible that mixing happened in the aquifer."
+    code, out = stage1_g(t, spec, "g-hedge")
+    assert code == 1, out
+    assert ("guard: T4 (from D3): hedge markers 1 -> 2 — draft [It is possible that]; "
+            "rewrite [indicate, it is possible that]") in out, out
+    stage1_g(t, STAGE1_G, "g")
+    # multiword hedges count once each; a deontic modal listed as a term is not a hedge
+    cm = brickyard.claim_markers
+    assert cm("But it is possible that denitrification happened in the aquifer.")["hedge"] == \
+        ["it is possible that"]
+    assert cm("In principle, this raises the possibility that denitrification could have "
+              "happened in the aquifer.")["hedge"] == ["In principle", "raises the possibility", "could"]
+    assert cm("This can to some extent and in part be seen in part of the basin.")["hedge"] == \
+        ["can", "to some extent", "in part"]
+    assert cm("Development may proceed and may fail.", {"may proceed"})["hedge"] == ["may"]
+    assert cm("It isn't clear, and no well was dry.")["negation"] == ["isn't", "no"]
+
+
+@case
+def added_booster_fails(t):
+    spec = json.loads(json.dumps(STAGE1_G))
+    spec["sentences"][1]["text"] = ("Deep wells clearly exhibited higher sulfate, whereas shallow "
+                                    "wells showed lower sulfate.")
+    code, out = stage1_g(t, spec, "g-boost")
+    assert code == 1, out
+    assert "guard: T1+T2 (from D1): booster added, 0 -> 1 — draft [none]; rewrite [clearly]" in out, out
+    code, out = stage1_g(t, spec, "g-boost", "--impose")
+    assert code == 0 and "booster added, 0 -> 1" in out, out
+    stage1_g(t, STAGE1_G, "g")
+
+
+@case
+def non_adjacent_merge_and_broken_order_fail(t):
+    def s1(spec, *flags):
+        (t / "s1-order.json").write_text(json.dumps(spec), encoding="utf-8")
+        return run("stage1", "--pile", t / "pile-s1", "--stage1", t / "s1-order.json",
+                   "--plan-out", t / "s1-order-plan.json", *flags)
+    d2 = {"from": ["D2"], "frame": "F002",
+          "text": "Deep wells exhibited higher sulfate, whereas shallow wells showed lower sulfate."}
+    merged = {"sentences": [
+        {"from": ["D1", "D3"], "frame": "F001",
+         "text": "Sulfate values ranged from 12 to 40 mg/L, with a mean of 22 mg/L (Fig. 3), and "
+                 "pyrite oxidation controls sulfate (Kim et al., 2015)."}, d2]}
+    code, out = s1(merged)
+    assert code == 1, out
+    assert "guard: T1: merges D1 and D3, which are not adjacent (D2 between them)" in out, out
+    assert "guard: T2: D2 is out of the draft's order (D3 is already in T1)" in out, out
+    code, out = s1(merged, "--impose")
+    assert code == 0 and "imposed (--impose, not undone): T1: merges D1 and D3" in out, out
+    swapped = {"sentences": [d2, STAGE1_OK["sentences"][0],
+                             {"from": ["D3"], "keep": True, "why": "test"}]}
+    code, out = s1(swapped)
+    assert code == 1, out
+    assert "guard: T2: D1 is out of the draft's order (D2 is already in T1)" in out, out
+    assert "not adjacent" not in out, out
+    (t / "s1.json").write_text(json.dumps(STAGE1_OK), encoding="utf-8")
+    run("stage1", "--pile", t / "pile-s1", "--stage1", t / "s1.json",
+        "--plan-out", t / "s1-plan.json", "--impose")
 
 
 def main():

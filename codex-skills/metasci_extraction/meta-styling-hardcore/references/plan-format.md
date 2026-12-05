@@ -21,7 +21,9 @@ brick mode the frame mason writes `plan.json` from content bricks.
 ```
 
 - `from`: the draft sentences (D#) this sentence carries; split and merged sentences
-  are allowed. Every D# must appear somewhere.
+  are allowed. Every D# must appear somewhere. Under the manuscript guards (default)
+  `from`, read in output order, never goes back, and a merge joins adjacent draft
+  sentences only; one D# over consecutive sentences is a split and is allowed.
 - `frame`: one F### of the target section. The sentence is **rewritten on it**: its fixed
   words in order (agreement inflection is tolerated), its slots filled with the draft's
   substance, slots the draft has nothing for dropped.
@@ -41,12 +43,33 @@ writes `pile/msent.tsv` (`id paper section pos source text`), `pile/match.json` 
 indexed sections) and `pile/match.tsv` (`draft rank id match extra same paper section pos
 text`).
 
-`brickyard.py stage1 --pile pile --stage1 stage1.json --plan-out plan.json --report stage1.md`
-copies it into the pile, writes `pile/stage1.tsv` (T1, T2 … with `from frame fit missing
-new lost text`) and the stage-2 `plan.json`, and FAILs when a sentence's fit is below
-`--min-fit` (0.75), new words exceed `--max-new` (10 % of the stage-1 text), a digit or
-citation token of a source sentence is missing, a D# is uncovered, a frame is unknown,
-from another section, or has no fixed words, or a keep has no `why`.
+`brickyard.py stage1 --pile pile --stage1 stage1.json --plan-out plan.json --report stage1.md [--impose]`
+copies it into the pile, writes `pile/stage1.tsv` (T1, T2 … with `from frame kind paper
+fixed fit missing new lost locked borne text`) and the stage-2 `plan.json`, and FAILs
+when a sentence's fit is below `--min-fit` (0.75), new words exceed `--max-new` (10 % of
+the stage-1 text), a digit or citation token of a source sentence is missing, a D# is
+uncovered, a frame is unknown, from another section, or has no fixed words, or a keep
+has no `why`.
+
+**Manuscript guards** (default; `--impose` on `stage1` and `verify` turns these FAILs
+into warnings, the behaviour before 1.6.0). Each rewrite is counted against its own
+source sentences, and rewrites sharing a split D# are counted together (`T4+T5`):
+
+- hedge markers: the counts must be equal. A marker is a word of `STRENGTH` class
+  `hedge` or `report:tentative`, `can`, `possibility`, or one of the phrases `in
+  principle`, `raise(s) the possibility`, `it is/was possible that`, `to some extent`,
+  `in part` (not `in part of`), each counted once. A modal (`may might could can must`)
+  inside a protected term is not a marker.
+- boosters (`STRENGTH` class): none added. Negation: the counts must be equal.
+- order and adjacency of `from`, as above.
+
+In both modes `stage1.md` lists the **frame-borne words** per sentence (matched fixed
+frame words of three letters or more, not function words, whose lemma is in none of the
+sentence's source draft sentences; `borne` in `stage1.tsv`) and warns of a report verb
+the rewrite adds. `lost` attributes each lost draft word to its source: `D1: looked; D3:
+has`, and `D6 (T4+T5): possible` when D6 is split over T4 and T5. `locked` lists the
+words standing for the frame's fixed words, as a swap key would name them (`word`, or
+`word#k` for the k-th occurrence in the sentence).
 
 A word is **frame** when it aligns, in order, with a fixed word of the declared frame;
 **draft** when its lemma occurs in the draft; **glue** when it is in the frozen glue list;
@@ -174,7 +197,9 @@ a word or phrase *as it appears in that brick* to a word brick `W###` or a bundl
   (`because of`) is allowed; a bundle (`B###`, from `form.tsv` rows with kind `bundle`)
   replaces it whole, under the same strength-class rule.
 - The swap is applied wherever the brick is used.
-- The script refuses a swap when: the target overlaps a protected term (`pile/terms.txt` =
+- The script refuses a swap when: the target overlaps a locked word of a stage-1
+  sentence (a matched fixed frame word, `locked` in `pile/stage1.tsv`); the target
+  overlaps a protected term (`pile/terms.txt` =
   the cutter's `terms.txt` + every paper's `glossary.md`); the target has a digit; the
   claim-strength class differs (`-`, `hedge`, `booster`, `report:strong`,
   `report:moderate`, `report:tentative`, `report:attribution`); either side is negation;
@@ -188,6 +213,9 @@ a word or phrase *as it appears in that brick* to a word brick `W###` or a bundl
   often the pair occurs in the corpus sections, or `glue` for a function-word neighbour)
   and `collocation` (`attested`, `unattested`, `no content neighbour`). Nothing is
   refused on this evidence; Gate 2 reads the pairs.
+- `verify` measures each stage-1 sentence's fit again on the swapped text (FAIL below
+  `--min-fit`) and compares its hedge, booster and negation markers with the stage-1
+  text (a change is a FAIL, a warning with `--impose`).
 
 `word.tsv` columns: `id form category strength pos papers count source`. `category` is
 the style-vocab heading (`reporting`, `hedge`, `booster`, `connective`, `self-mention`,
@@ -202,12 +230,13 @@ pile/form.tsv        form bricks: id kind paper section code name pos status sou
 pile/draft.tsv       D# sentences of the draft
 pile/pile.json       scope, source hashes, counts
 pile/word.tsv        word bricks (W###)
-pile/terms.txt       protected terms (cutter's terms.txt + glossaries)
+terms.txt            the cutter's terms: the draft's own; `pile --terms` and Gate 1 `--terms`
+pile/terms.txt       protected terms of the word layer (cutter's terms.txt + glossaries); not for Gate 1
 pile/lexicon.tsv     every attested corpus form, with POS when tagged
 pile/content.tsv     the cutter's content bricks (brick mode)
 draft-map.md         the cutter's blind draft map and strength ledger
 stage1.json          the frame writer's rewrite (guided mode); copied to pile/stage1.json
-pile/stage1.tsv      stage-1 sentences T# with fit, missing, new and lost words
+pile/stage1.tsv      stage-1 sentences T# with fit, missing, new, lost, locked and frame-borne words
 stage1.md            the stage-1 report
 plan.json            stage-2 plan written by `stage1` (guided) or the frame mason (brick)
 pile/swaps.json      the word mason's swaps
@@ -217,7 +246,7 @@ trace.tsv            where every piece of revision.txt came from
 verify.md            brickyard verify report
 word-swaps.tsv       every applied swap, for the gate reader
 gate.md              the gate reader's verdicts
-inventory.tsv        Gate 1 (meta-styling's preservation_inventory.py)
+inventory.tsv        Gate 1 (meta-styling's preservation_inventory.py, --terms terms.txt)
 ```
 
 `pos` in `form.tsv` is the frame's place in its source paragraph — `initial` (S1),

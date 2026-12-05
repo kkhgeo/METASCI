@@ -6,7 +6,8 @@ names bricks by ID; this script assembles the text from those IDs and verifies t
 every word of the result traces to a brick.
 
   pile      corpus + draft      -> pile/ (form.tsv, draft.tsv, pile.json)
-  stage1    pile + stage1.json  -> pile/stage1.*, stage-2 plan.json   (guided mode, 1.3.0)
+  stage1    pile + stage1.json  -> pile/stage1.*, stage-2 plan.json   (guided mode, 1.3.0;
+                                   manuscript guards on by default, --impose turns them off)
   match     pile                -> pile/msent.tsv, pile/match.tsv     (corpus-sentence bases, 1.5.0)
   content   pile + content.tsv  -> validates the content bricks against the draft
   assemble  pile + plan.json    -> revision.txt, trace.tsv
@@ -42,7 +43,17 @@ Mortar (the only things that are not bricks, all counted in verify.md):
               form must be attested in the corpus or the draft. Nothing else changes.
 
 No dependencies beyond the standard library.
-Version: 1.5.1 (2026-11-26) — glossary.md: only its numbered table rows are read as
+Version: 1.6.0 (2026-12-05) — manuscript guards in stage 1, on by default: a rewrite
+FAILs when its hedge markers differ in number from its source draft sentences' (multiword
+hedges counted: in principle, raises the possibility, it is possible that ...), when it
+adds a booster, when its negation count changes, when a merge joins draft sentences that
+are not adjacent or the stage-1 sentences leave the draft's order; `--impose` on stage1
+and verify restores the 1.5 behaviour (reported, not failed). Frame-borne words and added
+report verbs are listed in both modes. A swap that hits a matched fixed frame word
+(`locked` in pile/stage1.tsv) is refused, and verify re-measures fit and the claim
+markers on the swapped text. Lost draft words are attributed to their own source
+sentence (`D1: looked; D3: has`).
+Previous: 1.5.1 (2026-11-26) — glossary.md: only its numbered table rows are read as
 terms (prose lines no longer leak general words into the protected list).
 Previous: 1.5.0 (2026-11-26) — corpus-sentence bases: `match` indexes the corpus
 sentences (M###) and ranks them per draft sentence by content overlap; a stage-1 record
@@ -76,7 +87,7 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "1.5.1"
+__version__ = "1.6.0"
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -433,6 +444,57 @@ def strength_of(phrase: str) -> str:
     return "+".join(sorted(set(found))) or "-"
 
 
+# Manuscript guards (1.6.0). What `stage1` counts per rewrite and per source draft
+# sentence. STRENGTH above is untouched (it still rules the swaps); the guard adds what a
+# single-word class cannot see. A hedge marker is a word of class `hedge` or
+# `report:tentative`, a word of HEDGE_EXTRA, or one of HEDGE_PHRASES (a phrase counts
+# once; the words inside it are not counted again). A modal inside a protected term
+# (`may proceed`, listed by the cutter as deontic) is not a marker. Frozen: changing
+# these lists changes what the guards permit; bump GUARD_VERSION.
+GUARD_VERSION = "1.0.0"
+HEDGE_EXTRA = r"can|possibilit(?:y|ies)"
+HEDGE_PHRASES = [r"in\s+principle", r"rais(?:e|es|ed|ing)\s+the\s+possibility",
+                 r"it\s+(?:is|was)\s+possible\s+that", r"to\s+some\s+extent",
+                 r"in\s+part(?!\s+of\b)"]
+_HEDGE_EXTRA_RE = re.compile(rf"(?:{HEDGE_EXTRA})")
+_HEDGE_PHRASE_RE = [re.compile(rf"(?<![\w-]){p}(?![\w-])", re.I) for p in HEDGE_PHRASES]
+MODALS = frozenset("may might could can must".split())
+MARKER_CLASSES = ("hedge", "booster", "negation")
+
+
+def claim_markers(text: str, terms: set[str] = frozenset()) -> dict[str, list[str]]:
+    """Hedge, booster, negation and report-verb markers of a text, each list in text order."""
+    text = GAP_RE.sub(" ", text)
+    found: list[tuple[int, str, str]] = []
+    phrase_spans = []
+    for rx in _HEDGE_PHRASE_RE:
+        for m in rx.finditer(text):
+            if not any(a < m.end() and m.start() < b for a, b in phrase_spans):
+                phrase_spans.append(m.span())
+                found.append((m.start(), "hedge", norm_ws(m.group(0))))
+    modal_terms = {t for t in terms if MODALS & set(words(t))}
+    deontic = term_spans(text, modal_terms) if modal_terms else []
+    for m in WORD_RE.finditer(text):
+        w = m.group(0).lower()
+        if any(a <= m.start() < b for a, b in phrase_spans):
+            continue
+        if w in MODALS and any(a <= m.start() < b for a, b in deontic):
+            continue
+        c = strength_of(w)
+        if c in ("hedge", "report:tentative") or _HEDGE_EXTRA_RE.fullmatch(w):
+            found.append((m.start(), "hedge", m.group(0)))
+        elif c == "booster":
+            found.append((m.start(), "booster", m.group(0)))
+        elif c == "negation" or w.endswith("n't"):
+            found.append((m.start(), "negation", m.group(0)))
+        elif c.startswith("report:"):
+            found.append((m.start(), "report", m.group(0)))
+    out: dict[str, list[str]] = {"hedge": [], "booster": [], "negation": [], "report": []}
+    for _pos, c, t in sorted(found):
+        out[c].append(t)
+    return out
+
+
 VOCAB_CATEGORIES = [("reporting", "reporting"), ("hedg", "hedge"), ("booster", "booster"),
                     ("stance", "booster"), ("attitude", "attitude"), ("connective", "connective"),
                     ("transition", "connective"), ("self-mention", "self-mention"),
@@ -605,8 +667,12 @@ def neighbours(text: str, a: int, b: int) -> tuple[str, str]:
     return (lm.group(1) if lm else ""), (rm.group(1) if rm else "")
 
 
-def apply_swaps(text: str, bid: str, pile, asm, where: str) -> str:
+def apply_swaps(text: str, bid: str, pile, asm, where: str,
+                locked: list[list[int]] | None = None) -> str:
+    """`locked`: spans of the brick's matched fixed frame words (stage-1 sentences); a swap
+    that overlaps one is refused. The spans are kept on the live text as swaps apply."""
     done: list[tuple[dict, list[int]]] = []     # this call's swaps with their live span
+    locked = [list(sp) for sp in (locked or [])]
     for key, wid in (pile.swaps.get(bid) or {}).items():
         m = re.fullmatch(r"(.+?)#(\d+)", key)
         target, k = (m.group(1), int(m.group(2))) if m else (key, 1)
@@ -627,6 +693,11 @@ def apply_swaps(text: str, bid: str, pile, asm, where: str) -> str:
             continue
         a, b = hits[k - 1].span()
         old = text[a:b]
+        hit = [text[s:e] for s, e in locked if a < e and s < b]
+        if hit:
+            asm.errors.append(f"{tag}: '{' '.join(hit)}' is a fixed word of the sentence's frame "
+                              f"(locked in pile/stage1.tsv) — a swap never replaces a frame word")
+            continue
         if re.search(r"\d", old):
             asm.errors.append(f"{tag}: a token with a digit is never swapped")
             continue
@@ -650,7 +721,7 @@ def apply_swaps(text: str, bid: str, pile, asm, where: str) -> str:
         new = match_case(old, w["form"])
         text = text[:a] + new + text[b:]
         shift = len(new) - (b - a)
-        for _, span in done:                    # keep earlier swaps' spans on the live text
+        for span in [sp for _, sp in done] + locked:    # keep earlier spans on the live text
             if span[0] >= b:
                 span[0] += shift; span[1] += shift
         rec = {"where": where, "brick": bid, "from": old, "to": new, "id": wid,
@@ -1097,9 +1168,11 @@ def assemble(plan: dict, pile: Pile) -> Assembly:
                     continue
                 base = norm_ws(str(t.get("text", ""))) if not t.get("keep") else \
                     " ".join(pile.draft[d]["text"] for d in (t.get("from") or []) if d in pile.draft)
-                rec.update(kind="stage1", text=fix_articles(apply_swaps(base or "", tid, pile, asm, where), asm, where),
-                           brick=stage1_brick(pile, t),
-                           keep=bool(t.get("keep")))
+                brick = stage1_brick(pile, t)
+                locked = locked_spans(base or "", brick["text"]) if brick else []
+                rec.update(kind="stage1", tid=tid, brick=brick, keep=bool(t.get("keep")),
+                           text=fix_articles(apply_swaps(base or "", tid, pile, asm, where, locked),
+                                             asm, where))
                 gaps += GAP_RE.findall(rec["text"])
                 asm.trace.append({"where": where, "kind": "stage1", "id": tid, "text": rec["text"]})
             elif "keep" in spec:
@@ -1167,11 +1240,17 @@ def cmd_assemble(a) -> int:
 #   fit    share of the frame's fixed words present, in order (inflection tolerated)
 #   new    words that are neither frame words, draft words (same lemma) nor glue
 #   lost   draft content words the rewrite no longer has; digits and citations FAIL
-# Stage 2 (the word layer) then works on the stage-1 sentences (T#) by ID only.
+# Manuscript guards (1.6.0, the default; `--impose` turns the FAILs into warnings):
+#   hedge markers per rewrite = per its source sentences; no booster added; negation
+#   count kept; `from` in draft order, merges of adjacent draft sentences only.
+#   Frame-borne words (fixed frame words the source sentences do not have) are listed.
+# Stage 2 (the word layer) then works on the stage-1 sentences (T#) by ID only; the
+# matched fixed frame words of a sentence are locked against swaps.
 
 GAP_RE = re.compile(r"\[YOU WRITE:[^\]]*\]")
 _EQUIV = [frozenset("is are was were be been being am".split()),
-          frozenset("has have had having".split()), frozenset("does do did done doing".split())]
+          frozenset("has have had having".split()), frozenset("does do did done doing".split()),
+          frozenset(("a", "an"))]      # assemble re-picks a/an after a swap; still the frame's article
 
 
 def lemmas(w: str) -> set[str]:
@@ -1194,12 +1273,149 @@ def frame_items(tpl: str) -> list[list[str]]:
             core = re.sub(r"^[(\"“'‘]+|[.,;:)\"”'’?!]+$", "", tok)
             if not core:
                 continue
+            core += ")" * max(0, core.count("(") - core.count(")"))   # "indicate(s)" keeps its ")"
             alts = expand_choice(core)
             if alts:
                 items.append([x.lower() for x in alts])
             else:
                 items += [[w] for w in words(core)]
     return items
+
+
+def align_frame(text: str, tpl: str) -> tuple[list, list[str], list[list[str]], list[str]]:
+    """Align a template's fixed words, in order, on a sentence.
+    -> (tokens [(word, span)], role per token: 'frame' | 'gap' | '', fixed items, missing)."""
+    gap_spans = [m.span() for m in GAP_RE.finditer(text)]
+    toks = [(m.group(0), m.span()) for m in WORD_RE.finditer(text)]
+    role = ["gap" if any(a <= s < b for a, b in gap_spans) else "" for _, (s, _e) in toks]
+    items = frame_items(tpl)
+    ptr, missing = 0, []
+    for alts in items:
+        hit = None
+        for j in range(ptr, len(toks)):
+            if role[j] == "" and any(same_word(toks[j][0], a) for a in alts):
+                hit = j
+                break
+        if hit is None:
+            missing.append("/".join(alts))
+        else:
+            role[hit] = "frame"
+            ptr = hit + 1
+    return toks, role, items, missing
+
+
+def locked_spans(text: str, tpl: str) -> list[list[int]]:
+    """Spans of the words of `text` that stand for the template's fixed words."""
+    toks, role, _items, _missing = align_frame(text, tpl)
+    return [list(sp) for (_w, sp), r in zip(toks, role) if r == "frame"]
+
+
+def locked_keys(text: str, spans: list[list[int]]) -> list[str]:
+    """Locked words as a swap key would name them: `word`, or `word#k` when it recurs."""
+    out = []
+    for a, b in spans:
+        w = text[a:b]
+        hits = [m.start() for m in re.finditer(rf"(?<![\w-]){re.escape(w)}(?![\w-])", text, flags=re.I)]
+        out.append(w if len(hits) < 2 or a not in hits else f"{w}#{hits.index(a) + 1}")
+    return out
+
+
+def stage1_guards(pile: "Pile", src_of: dict[str, list[str]]) -> tuple[list[str], list[str]]:
+    """Manuscript guards over the stage-1 sentences with a valid `from`.
+    -> (findings: FAIL with guards, warnings with --impose; notes: warnings in both modes)."""
+    finds, notes = [], []
+    num = lambda d: int(d[1:])
+    show = lambda xs: ", ".join(xs) or "none"
+    # d. order and adjacency
+    high, high_tid = 0, ""
+    for tid, src in src_of.items():
+        ns = sorted({num(d) for d in src})
+        between = [f"D{k}" for k in range(ns[0], ns[-1] + 1) if k not in ns]
+        if between:
+            finds.append(f"{tid}: merges {' and '.join(sorted(set(src), key=num))}, which are not "
+                         f"adjacent ({', '.join(between)} between them) — content moved across sentences")
+        late = next((d for d in src if num(d) < high), None)
+        if late:
+            where = f"D{high} is already in {high_tid}" if high_tid != tid else f"D{high} is listed before it"
+            finds.append(f"{tid}: {late} is out of the draft's order ({where}) — content moved "
+                         "across sentences")
+        for d in src:
+            if num(d) > high:
+                high, high_tid = num(d), tid
+    # a-c. markers: each rewrite against its own sources; rewrites that share a draft
+    # sentence (a split) are counted together with all their sources
+    root = {t: t for t in src_of}
+
+    def find(t):
+        while root[t] != t:
+            t = root[t]
+        return t
+    owner: dict[str, str] = {}
+    for t, src in src_of.items():
+        for d in src:
+            if d in owner:
+                root[find(t)] = find(owner[d])
+            else:
+                owner[d] = t
+    groups: dict[str, list[str]] = {}
+    for t in src_of:
+        groups.setdefault(find(t), []).append(t)
+    for tids in groups.values():
+        ds = sorted({d for t in tids for d in src_of[t]}, key=num)
+        before = claim_markers(" ".join(pile.draft[d]["text"] for d in ds), pile.terms)
+        after = claim_markers(" ".join(str(pile.stage1[t].get("text", "")) for t in tids), pile.terms)
+        tag = f"{'+'.join(tids)} (from {', '.join(ds)})"
+        lists = lambda c: f"draft [{show(before[c])}]; rewrite [{show(after[c])}]"
+        nb, na = len(before["hedge"]), len(after["hedge"])
+        if nb != na:
+            finds.append(f"{tag}: hedge markers {nb} -> {na} — {lists('hedge')}")
+        nb, na = len(before["booster"]), len(after["booster"])
+        if na > nb:
+            finds.append(f"{tag}: booster added, {nb} -> {na} — {lists('booster')}")
+        elif na < nb:
+            notes.append(f"{tag}: booster dropped, {nb} -> {na} — {lists('booster')}")
+        nb, na = len(before["negation"]), len(after["negation"])
+        if nb != na:
+            finds.append(f"{tag}: negation count {nb} -> {na} — {lists('negation')}")
+        pool = list(before["report"])
+        added = []
+        for w in after["report"]:
+            k = next((i for i, x in enumerate(pool) if same_word(w, x)), None)
+            if k is None:
+                added.append(w)
+            else:
+                pool.pop(k)
+        if added:
+            notes.append(f"{tag}: report verb added: {', '.join(added)} — draft [{show(before['report'])}]; "
+                         "Gate 2 reads what it does to the claim")
+    return finds, notes
+
+
+def stage1_after_swaps(recs: list[dict], pile: "Pile", min_fit: float) -> tuple[dict, list[str], list[str]]:
+    """Re-measure each stage-1 sentence as assembled (after swaps).
+    -> ({T#: fit}, fit failures, marker findings: FAIL with guards, warnings with --impose)."""
+    fits, fails, finds = {}, [], []
+    for r in recs:
+        if r["kind"] != "stage1":
+            continue
+        tid = r.get("tid") or r["spec"]["stage1"]
+        base = norm_ws(str(pile.stage1[tid].get("text", ""))) if tid in pile.stage1 else ""
+        if r.get("brick") and not r.get("keep"):
+            _toks, _role, items, missing = align_frame(r["text"], r["brick"]["text"])
+            if items:
+                fits[tid] = (len(items) - len(missing)) / len(items)
+                if fits[tid] < min_fit:
+                    fails.append(f"{r['where']} {tid}: {r['brick']['id']} fit after swaps {fits[tid]:.0%} < "
+                                 f"{min_fit:.0%} — fixed words no longer in the sentence: "
+                                 f"{', '.join(missing)}")
+        if base and base != r["text"]:
+            m0, m1 = claim_markers(base, pile.terms), claim_markers(r["text"], pile.terms)
+            for c in MARKER_CLASSES:
+                if len(m0[c]) != len(m1[c]):
+                    finds.append(f"{r['where']} {tid}: the word layer changed the {c} markers, "
+                                 f"{len(m0[c])} -> {len(m1[c])} — stage 1 [{', '.join(m0[c]) or 'none'}]; "
+                                 f"after swaps [{', '.join(m1[c]) or 'none'}]")
+    return fits, fails, finds
 
 
 def stage1_records(spec: dict) -> list[dict]:
@@ -1212,9 +1428,9 @@ def stage1_records(spec: dict) -> list[dict]:
     return out
 
 
-def check_stage1(pile: "Pile", min_fit: float, max_new: float) -> dict:
-    spec = pile.stage1_spec or {}
+def check_stage1(pile: "Pile", min_fit: float, max_new: float, guards: bool = True) -> dict:
     fails, warns, rows = [], [], []
+    src_of: dict[str, list[str]] = {}
     draft = pile.draft
     draft_all = words(pile.draft_text)
     covered: dict[str, list[str]] = {}
@@ -1231,6 +1447,7 @@ def check_stage1(pile: "Pile", min_fit: float, max_new: float) -> dict:
             continue
         for d in src:
             covered.setdefault(d, []).append(tid)
+        src_of[tid] = list(src)
         if rec.get("keep"):
             text = " ".join(draft[d]["text"] for d in src)
             rec["text"] = text
@@ -1238,7 +1455,7 @@ def check_stage1(pile: "Pile", min_fit: float, max_new: float) -> dict:
                 fails.append(f"{tid}: a keep needs 'why' (the frame slot that could not take the content)")
             rows.append({"id": tid, "from": ",".join(src), "frame": "keep", "kind": "keep",
                          "paper": "", "fixed": "", "fit": "",
-                         "new": "", "lost": "", "text": text})
+                         "new": "", "lost": "", "lost_by": [], "text": text})
             n = len(words(text))
             tot["draft"] += n
             continue
@@ -1270,10 +1487,7 @@ def check_stage1(pile: "Pile", min_fit: float, max_new: float) -> dict:
             fails.append(f"{tid}: empty text")
             continue
         gaps += len(GAP_RE.findall(text))
-        gap_spans = [m.span() for m in GAP_RE.finditer(text)]
-        toks = [(m.group(0), m.span()) for m in WORD_RE.finditer(text)]
-        in_gap = [any(a <= s < b for a, b in gap_spans) for _, (s, _e) in toks]
-        items = frame_items(f["text"])
+        toks, role, items, missing = align_frame(text, f["text"])
         if not items:
             fails.append(f"{tid}: {fid} has no fixed words — it imposes nothing; choose another frame")
             continue
@@ -1281,21 +1495,14 @@ def check_stage1(pile: "Pile", min_fit: float, max_new: float) -> dict:
             fails.append(f"{tid}: base {fid} keeps only {len(items)} fixed words for this draft "
                          "sentence — too little of it survives; choose another base or a frame")
             continue
-        role = ["gap" if g else "" for g in in_gap]
-        ptr, missing = 0, []
-        for alts in items:
-            hit = None
-            for j in range(ptr, len(toks)):
-                if role[j] == "" and any(same_word(toks[j][0], a) for a in alts):
-                    hit = j
-                    break
-            if hit is None:
-                missing.append("/".join(alts))
-            else:
-                role[hit] = "frame"
-                ptr = hit + 1
         fit = (len(items) - len(missing)) / len(items)
         src_words = [w for d in src for w in words(draft[d]["text"])]
+        locked = locked_keys(text, [list(sp) for (_w, sp), r in zip(toks, role) if r == "frame"])
+        borne = []       # frame-borne: fixed frame words the source sentences do not have
+        for (w, _sp), r in zip(toks, role):
+            if (r == "frame" and is_content(w) and w.lower() not in borne
+                    and not any(same_word(w, x) for x in src_words)):
+                borne.append(w.lower())
         new_words = []
         for j, (w, _sp) in enumerate(toks):
             if role[j]:
@@ -1316,6 +1523,7 @@ def check_stage1(pile: "Pile", min_fit: float, max_new: float) -> dict:
         rows.append({"id": tid, "from": ",".join(src), "frame": fid, "kind": kind,
                      "paper": f["paper"], "fixed": len(items), "fit": f"{fit:.2f}",
                      "new": " ".join(new_words), "missing": " ".join(missing), "lost": "",
+                     "lost_by": [], "locked": " ".join(locked), "borne": " ".join(borne),
                      "text": text})
         for g in GAP_RE.findall(text):
             if any(t.lower() in g.lower() for t in pile.terms):
@@ -1337,9 +1545,13 @@ def check_stage1(pile: "Pile", min_fit: float, max_new: float) -> dict:
                        and not re.search(r"\d", w) and not any(same_word(w, x) for x in out_words)})
         if lost:
             warns.append(f"{d} -> {', '.join(tids)}: draft words not in the rewrite: {', '.join(lost)}")
+            # one entry per source sentence; a split sentence names the rewrites that share it
+            tag = d if len(tids) == 1 else f"{d} ({'+'.join(tids)})"
             for r in rows:
                 if r["id"] in tids:
-                    r["lost"] = " ".join(lost)
+                    r["lost_by"].append(f"{tag}: {' '.join(lost)}")
+    for r in rows:
+        r["lost"] = "; ".join(r.pop("lost_by"))
     for d, tids in covered.items():
         if len(tids) > 1 and len({pile.stage1[t].get("paragraph") for t in tids}) > 1:
             warns.append(f"{d} is spread over paragraphs ({', '.join(tids)})")
@@ -1353,11 +1565,26 @@ def check_stage1(pile: "Pile", min_fit: float, max_new: float) -> dict:
     for fid, n in used_frames.items():
         if n > 1:
             warns.append(f"{fid} is used {n} times")
+    finds, notes = stage1_guards(pile, src_of)
+    if guards:
+        fails += [f"guard: {x}" for x in finds]
+    else:
+        warns += [f"imposed (--impose, not undone): {x}" for x in finds]
+    warns += notes
     return {"fails": fails, "warns": warns, "rows": rows, "tot": tot, "share": share,
-            "gaps": gaps, "frames": used_frames}
+            "gaps": gaps, "frames": used_frames, "guards": guards}
 
 
-STAGE1_HEAD = ["id", "from", "frame", "kind", "paper", "fixed", "fit", "missing", "new", "lost", "text"]
+STAGE1_HEAD = ["id", "from", "frame", "kind", "paper", "fixed", "fit", "missing", "new", "lost",
+               "locked", "borne", "text"]
+
+
+def guard_line(guards: bool) -> str:
+    return ("- manuscript guards: on — a rewrite keeps its source sentences' hedge-marker and "
+            "negation counts, adds no booster, merges only adjacent draft sentences and follows "
+            "the draft's order; a break is a FAIL" if guards else
+            "- manuscript guards: off (--impose) — impose first, report the damage: breaks of "
+            "those rules are warnings")
 
 
 def cmd_stage1(a) -> int:
@@ -1366,7 +1593,7 @@ def cmd_stage1(a) -> int:
     (pile_dir / "stage1.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n",
                                           encoding="utf-8")
     pile = Pile(pile_dir)
-    res = check_stage1(pile, a.min_fit, a.max_new)
+    res = check_stage1(pile, a.min_fit, a.max_new, guards=not a.impose)
     write_tsv(pile_dir / "stage1.tsv", STAGE1_HEAD, res["rows"])
     plan = {"paragraphs": []}
     for tid, rec in pile.stage1.items():
@@ -1382,17 +1609,25 @@ def cmd_stage1(a) -> int:
              f"- words by source: frame {t['frame']}, draft {t['draft']}, glue {t['glue']}, "
              f"new {t['new']} ({res['share']:.0%}; limit {a.max_new:.0%})",
              f"- on a corpus-sentence base: {sum(1 for r in res['rows'] if r['kind'] == 'base')}; "
-             f"verbatim corpus sentences: {sum(1 for r in res['rows'] if r['kind'] == 'verbatim')}", "",
+             f"verbatim corpus sentences: {sum(1 for r in res['rows'] if r['kind'] == 'verbatim')}",
+             guard_line(res["guards"]), "",
              "| T# | from | frame | kind | fixed | fit | missing fixed words | new words | draft words lost |",
              "|---|---|---|---|---|---|---|---|---|"]
     for r in res["rows"]:
         lines.append(f"| {r['id']} | {r['from']} | {r['frame']} | {r['kind']} | {r['fixed']} | {r['fit']} | "
                      f"{r.get('missing', '')} | {r['new']} | {r['lost']} |")
+    borne = [r for r in res["rows"] if r.get("borne")]
+    lines += ["", "## Frame-borne words",
+              "Fixed frame words in the rewrite that none of its source draft sentences has "
+              "(function words left out). Listed, not judged: Gate 2 reads what each asserts.",
+              *([f"- {r['id']} {r['frame']} (from {r['from']}): {r['borne'].replace(' ', ', ')}"
+                 for r in borne] or ["- none"])]
     if res["fails"]:
         lines += ["", "## FAIL", *[f"- {x}" for x in res["fails"]]]
     if res["warns"]:
         lines += ["", "## Warnings", *[f"- {x}" for x in res["warns"]]]
-    lines += ["", f"Stage-2 plan written to {a.plan_out}; word swaps key on T#."]
+    lines += ["", f"Stage-2 plan written to {a.plan_out}; word swaps key on T#. The `locked` "
+                  "column of pile/stage1.tsv lists each sentence's frame words: no swap may hit one."]
     rep = "\n".join(lines) + "\n"
     if a.report:
         Path(a.report).write_text(rep, encoding="utf-8")
@@ -1585,11 +1820,17 @@ def cmd_verify(a) -> int:
     frames_used = [r for r in recs if r["kind"] in ("frame", "stage1") and r.get("brick")]
     sent_used = [r for r in recs if r["kind"] == "sentence"]
     keeps = [r for r in recs if r["kind"] == "keep" or (r["kind"] == "stage1" and r.get("keep"))]
-    s1 = None
+    s1, fits2 = None, {}
     if any(r["kind"] == "stage1" for r in recs):
-        s1 = check_stage1(pile, a.min_fit, a.max_new)
+        s1 = check_stage1(pile, a.min_fit, a.max_new, guards=not a.impose)
         fails += [f"stage 1: {x}" for x in s1["fails"]]
         warns += [f"stage 1: {x}" for x in s1["warns"]]
+        fits2, fit_fails, finds = stage1_after_swaps(recs, pile, a.min_fit)
+        fails += fit_fails
+        if a.impose:
+            warns += [f"imposed (--impose, not undone): {x}" for x in finds]
+        else:
+            fails += [f"guard: {x}" for x in finds]
     if sent_used and not a.own_corpus:
         fails.append(f"{len(sent_used)} whole corpus sentences used without --own-corpus "
                      "(verbatim reuse of another author's sentence is plagiarism)")
@@ -1785,15 +2026,23 @@ def cmd_verify(a) -> int:
     if s1:
         t1 = s1["tot"]
         fits = [float(r["fit"]) for r in s1["rows"] if r["fit"]]
+        moved = [f"{t} {float(r['fit']):.2f} -> {fits2[t]:.2f}" for r in s1["rows"]
+                 for t in [r["id"]] if r["fit"] and t in fits2 and f"{fits2[t]:.2f}" != r["fit"]]
         lines += [
             "## Stage 1 (guided rewrite on declared frames)",
+            guard_line(s1["guards"]),
             f"- sentences on a frame: {len(fits)} of {len(s1['rows'])}; mean fit "
             f"{(sum(fits) / len(fits)) if fits else 0:.0%}, lowest {min(fits) if fits else 0:.0%}",
+            f"- fit after swaps (re-measured on the assembled text): lowest "
+            f"{min(fits2.values()) if fits2 else 0:.0%}; changed by the word layer: "
+            + ("; ".join(moved) or "none"),
             f"- stage-1 words by source: frame {t1['frame']}, draft {t1['draft']}, glue {t1['glue']}, "
             f"new {t1['new']} ({s1['share']:.0%}; limit {a.max_new:.0%})",
             *[f"  - {r['id']} {r['frame']}: new [{r['new']}]" + (f"; missing fixed [{r['missing']}]" if r.get('missing') else "")
               + (f"; draft words lost [{r['lost']}]" if r['lost'] else "")
-              for r in s1["rows"] if r["frame"] != "keep" and (r["new"] or r.get("missing") or r["lost"])],
+              + (f"; frame-borne [{r['borne']}]" if r.get('borne') else "")
+              for r in s1["rows"] if r["frame"] != "keep" and (r["new"] or r.get("missing") or r["lost"]
+                                                              or r.get("borne"))],
             "",
         ]
     lines += [
@@ -1882,6 +2131,9 @@ def main() -> int:
     p.add_argument("--max-glue", type=float, default=0.15)
     p.add_argument("--min-fit", type=float, default=0.75, help="stage 1: least share of a frame's fixed words")
     p.add_argument("--max-new", type=float, default=0.10, help="stage 1: most share of new words")
+    p.add_argument("--impose", action="store_true",
+                   help="experiment mode (impose first, report the damage): the manuscript guards "
+                        "become warnings; use it when stage1 ran with --impose")
     p = sub.add_parser("match", help="index corpus sentences (M###) and rank them per draft sentence")
     p.add_argument("--pile", required=True)
     p.add_argument("--top", type=int, default=5)
@@ -1895,6 +2147,10 @@ def main() -> int:
     p.add_argument("--report")
     p.add_argument("--min-fit", type=float, default=0.75)
     p.add_argument("--max-new", type=float, default=0.10)
+    p.add_argument("--impose", action="store_true",
+                   help="experiment mode (impose first, report the damage): turn the manuscript "
+                        "guards off; hedging, booster, negation, order and adjacency changes "
+                        "are then warnings, as before 1.6.0")
     a = ap.parse_args()
     try:
         return {"pile": cmd_pile, "content": cmd_content, "stage1": cmd_stage1, "match": cmd_match,

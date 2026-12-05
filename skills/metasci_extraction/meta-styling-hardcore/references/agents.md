@@ -2,7 +2,7 @@
 
 Four workers, each a fresh context (one Agent tool call each). The orchestrator (the
 main conversation) never writes a revision sentence and never picks a brick. It runs the
-scripts, hands files over, routes HARD rows, and writes the report. The design follows
+scripts, hands files over, routes HARD rows and Gate 1 FAIL rows, and writes the report. The design follows
 one principle: **a worker sees only what its decision needs. Anything more becomes a
 temptation or an anchor.**
 
@@ -30,7 +30,7 @@ temptation or an anchor.**
                ④ GATE READER (draft + revision only)
                  gate.md: HARD / EFFECT per sentence, the brick to blame
                         │
-           orchestrator: route HARD rows (≤ 3 rounds, a fresh ④ each round) → report
+           orchestrator: route HARD rows and Gate 1 FAIL rows (≤ 3 rounds, a fresh ④ each round) → report
 ```
 
 | Worker | Sees | Never sees | Writes |
@@ -287,10 +287,11 @@ inside C# and D#; nothing is ever retyped.
 |---|---|---|
 | T# / F### (guided: the rewrite or its frame; under the guards also an added proposition, a changed hedge or booster, moved content) | ② frame writer (continue the same worker), then `stage1` again | the `gate.md` rows |
 | W### / B### (meaning or collocation; a swap refused as locked; fit or markers changed after swaps) | ③ word mason (continue the same worker): another brick that collocates, or drop that swap | the `gate.md` rows, or the `assemble` / `verify` lines |
+| a Gate 1 FAIL row (a term, value or citation whose count changed) | ② when the item sits in a stage-1 sentence; ③ when a swap touched it | the `inventory.tsv` FAIL rows |
 | a term or ledger error | ① cutter, then ② and ③ re-check | the rows |
 | brick mode: F### / pick / glue / gap / C# | ② frame mason / ① cutter | the rows |
 
-Only HARD rows are routed. EFFECT rows go into the report as the experiment's result and
+Only HARD rows and Gate 1 FAIL rows are routed. EFFECT rows go into the report as the experiment's result and
 are never sent back: a worker that withdraws a frame because of an effect undoes the
 experiment. Under the guards the HARD class is wider (brief ④), so more goes back to ②;
 a guard FAIL of `stage1` is routed the same way and is never answered with `--impose`.

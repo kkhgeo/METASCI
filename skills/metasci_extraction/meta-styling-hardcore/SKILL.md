@@ -138,7 +138,7 @@ alone: a corpus glossary term is not the draft's term (`ha` matched the draft's 
 
 Four workers, each a fresh context (one Agent tool call each). The orchestrator (this
 conversation) never writes a sentence or picks a brick: it runs the scripts, hands files
-over, routes HARD rows, and writes the report. **Each worker sees only what its decision
+over, routes HARD rows and Gate 1 FAIL rows, and writes the report. **Each worker sees only what its decision
 needs.**
 
 | Worker | Sees | Never sees | Writes |
@@ -330,7 +330,13 @@ against swaps and `verify` measures fit again after them; lost draft words are l
 under their own source sentence; Gate 1 takes the cutter's `terms.txt`.
 `brickyard.py` 1.6.0. Replayed on the stage-1 files of the 0.5 hydrogeochemistry run
 (17-paper SCI_high corpus): stage 1 now FAILs on its D1+D3 merge and on 1 → 3 hedges,
-and three of its six swaps are refused as locked. No full guided run with guards on yet.
+and three of its six swaps are refused as locked. A full guided run with guards on then
+passed verify, Gate 1 and Gate 2 in two rounds on the same paragraph: no guard fired
+(the frame writer held them), 77 % of the draft's words stayed in order against 49 %
+unguarded, and a duplicated term failed Gate 1 in round 1 with no route, so Gate 1 FAIL
+rows are now routed like HARD rows. Open: the fit aligner is greedy and under-counts
+(`Our analysis of … focuses on` scores 20 % on `The analysis of … focuses on`); the
+hedge and booster lists are narrow (`would`, `much`, `very` are unseen).
 **Previous**: 0.5.0 (2026-11-26) — base option: `match` indexes corpus sentences and
 ranks them by content overlap per draft sentence; a stage-1 sentence may stand on a
 corpus sentence (`base`), either verbatim (flagged; copy check, `--allow-copy`) or as an

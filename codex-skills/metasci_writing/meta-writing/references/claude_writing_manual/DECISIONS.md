@@ -2,7 +2,7 @@
 
 **Three of the five listed here are open. Two are settled — D2 and D3 — and must not be
 put to the user as choices.** The 2026-08-10 contradiction audit (`DIAGNOSTIC-MAP.md`) found that
-`meta-proofreading/writing-manual/` already answers both, on better evidence than the corpus holds.
+`meta-proofreading/writing-manual/` (retired 2026-12-06; kept at `legacy-skills/meta-proofreading/writing-manual/`) already answers both, on better evidence than the corpus holds.
 
 | | Question | Status |
 |---|---|---|

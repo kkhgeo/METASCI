@@ -6,9 +6,9 @@ description: >
   for a section to be written ("글쓰기", "섹션 작성", "Results 써줘",
   "Discussion 작성", "선행연구 정리"), or for a figure or table to be turned into
   prose ("이 그림 기반으로 써줘", "Figure 해석해줘").
-  Not for text that already exists — sentence correction goes to meta-proofreading,
-  paragraph rewriting to meta-rewriting, section order and outline to
-  meta-writing-mapping, style to meta-styling. A section to be written in
+  Not for text that already exists — rewriting a paragraph goes to meta-rewriting,
+  argument review against reference papers and a sentence check to meta-review,
+  section order and outline to meta-writing-mapping, style to meta-styling. A section to be written in
   Korean goes to meta-writing-korean.
 allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, Agent, WebSearch, WebFetch, AskUserQuestion]
 ---

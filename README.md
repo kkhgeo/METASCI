@@ -7,12 +7,12 @@ A personal Claude Code skill collection in two domains: **academic research** (p
 Skills in use are organized into five packs under `skills/`:
 
 ```
-skills/                                                              31 skills
+skills/                                                              30 skills
 ├── persona/             virgil · beatrice · socrates · picasso · feynman-digest
 ├── metasci_writing/     meta-writing · meta-writing-insight · meta-writing-mapping · meta-writing-blog ·
 │                        meta-writing-korean · meta-rewriting-korean · meta-proofreading-korean ·
 │                        meta-rewriting · meta-rewriting-antiai · meta-review ·
-│                        meta-proofreading · meta-review-evidence · meta-figure-audit
+│                        meta-review-evidence · meta-figure-audit
 ├── metasci_extraction/  extraction-knowledge · extraction-logic ·
 │                        extraction-style · meta-styling · meta-styling-hardcore ·
 │                        meta-styling-phrase
@@ -80,7 +80,7 @@ The detailed sections below document the academic-research skills; the persona s
 │                 (academic section writing)                                │
 │                    ↓                                                      │
 │              meta-review                                                 │
-│                 (multi-reviewer draft improvement)                        │
+│                 (argument review against reference papers)                │
 │              meta-rewriting                                              │
 │                 (one-shot style transfer)                                 │
 │                                                                          │
@@ -142,7 +142,7 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 │   └── scripts/{brickyard,test_brickyard}.py
 ├── meta-review/
 │   ├── SKILL.md
-│   └── references/review_template.md
+│   └── references/{review_template,argument_checks,sentence_checks}.md
 └── agentic-research/
     ├── SKILL.md
     ├── README.md
@@ -177,8 +177,7 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 | Skill | Description | Needs |
 |-------|-------------|-------|
 | meta-rewriting | One paragraph: diagnose + 3 complete alternatives | nothing |
-| meta-review | Draft vs reference extractions, per-paper reviewer agents | a style corpus, or `_logic.md` |
-| meta-proofreading | Reviewer panel + judge; whole draft, section, or paragraph | invoked by name |
+| meta-review | Two separate passes. Argument review: claims, support, strength and line of argument, judged against reference papers' logic files by per-paper reviewers and an outside reader. Sentence check: clarity, concision, grammar, connectors, term consistency and register, on principle and without a corpus | `logic.md` from a style corpus, or `_logic.md` (argument pass only) |
 | meta-review-evidence | Are these phrases actually used in published papers? | nothing |
 | meta-proofreading-korean | Korean academic/policy draft → rubric-tiered panel proofreading | Korean draft |
 | meta-styling | Apply a style corpus to a draft, style only: blind draft map, comparison incl. lexical bundles, one revision behind two preservation gates | a style corpus (N≥1) |
@@ -355,7 +354,8 @@ the corpus; `meta-styling` applies it. They were split so that the rule
 
 Every report states N and the papers used; with N≤2 an applied structural habit is
 labelled a choice observed in those papers, not a norm. meta-review reads the same
-corpus but judges and may change substance; meta-styling changes style only.
+corpus's logic files to judge the argument and may propose changing a claim;
+meta-styling changes style only.
 
 ```
 > "kkh_nitrate_iso.pdf 스타일 추출해줘"
@@ -376,22 +376,27 @@ need `--own-corpus`. meta-styling's two gates are reused unchanged.
 
 ## 7. meta-review
 
-Multi-reviewer draft improvement using pre-extracted logic and vocabulary analysis files
-(an `extraction-style` corpus, or `extraction-logic` output; legacy `_vocab.md` files are
-still read).
+Review of an English draft in two passes that stay apart: an argument review against
+the logic files of reference papers (an `extraction-style` corpus, or `extraction-logic`
+output), then a sentence check on principle, with no corpus. Matching wording to the
+reference papers is left to meta-styling; the vocabulary files are not read.
 
-- **Per-paper Reviewers**: One subagent per reference paper, running in parallel
-- **Four Academic Principles**: Argument Architecture, Prose Rhythm, Cohesion & Coherence, Academic Register
-- **Three Intensity Levels**: Light (flag only) / Standard (flag + rewrites) / Deep (full rewrite)
-- **Three Severity Levels**: Critical / Major / Minor
+- **Reference reviewers**: one subagent per reference paper, each mapping the draft before opening the paper's logic file
+- **Outside reader**: one subagent with no reference files, reading as a scientist from an adjacent field
+- **What is tested**: claim and support, claim strength and scope, line of argument, and correspondences between sections when the counterpart is provided
+- **One action per finding**: Revise (the draft already holds what the fix needs), Supply (something is missing; it is named, never drafted), or Ask (the author's call)
+- **Three severity levels**: Critical / Major / Minor, ranked before reviewer agreement
+- **Sentence reviewer**: one subagent with no reference files, testing each sentence for clarity, concision, grammar, connectors, term consistency and register. An edit keeps every number, citation, term and hedge and adds no logical relation; sentences still under an argument question are marked pending
+- **Passes on request**: "논증만" skips the sentence check; "문장만" skips the argument review and needs no logic files
 
 ```
-> "Review this Introduction paragraph"
-> "Deep rewrite this Methods section using all reference papers"
-> "Check logic flow only. Light mode."
+> "이 Discussion 초고를 SCI_kkh 코퍼스로 논증 리뷰해줘"
+> "Review this Results paragraph against the extractions folder; the Methods section is attached"
+> "Introduction 점검해줘. 고친 글은 필요 없어"
+> "이 Results 단락들, 문장만 점검해줘"
 ```
 
-Output: `Review_{timestamp}/` folder with individual reviewer reports, cross-reviewer synthesis, and improved draft with change log.
+Output: `Review_{timestamp}/` folder with the reviewer reports, a ranked synthesis, and a revised draft in two layers (after the argument Revise actions, then after the sentence edits), each with its change log.
 
 ---
 
@@ -427,7 +432,7 @@ Output: `Research_{topic}/` folder with world model, analysis notebooks, and str
 ### Academic writing
 ```
 1. meta-writing          → draft sections using My Data + Knowledge + PDF + Web
-2. meta-review           → multi-reviewer improvement using logic + style-corpus extractions
+2. meta-review           → argument review against the reference papers' logic files, then a sentence check
 3. meta-styling          → revise draft against the style corpus
 4. meta-rewriting        → one-shot style transfer from reference paper
 ```
@@ -436,7 +441,7 @@ Output: `Research_{topic}/` folder with world model, analysis notebooks, and str
 ```
 1. agentic-research      → iterative data analysis + literature grounding
 2. meta-writing          → write up findings with proper citations
-3. meta-review           → review and improve the manuscript
+3. meta-review           → review the manuscript's argument, then its sentences
 ```
 
 ---
@@ -485,6 +490,18 @@ Research_{topic}/           # Agentic research output
 ## Version History
 
 ### Unreleased
+- meta-review 3.0.0 (2026-12-06): split into an argument review and a separate sentence
+  check. Argument: reference reviewers plus an outside reader; findings ranked by
+  severity before agreement; one action per finding (Revise / Supply / Ask). Sentences:
+  one reviewer, no corpus, meaning-preserving edits only (clarity, concision, grammar,
+  connectors, term consistency, register). Matching wording to a corpus left to
+  meta-styling
+- Retired meta-proofreading to `legacy-skills/` (2026-12-06). Its outside-reader persona,
+  its no-invention and severity-before-agreement rules, and the argument checks distilled
+  from its writing manual moved into meta-review, with the sentence checks distilled
+  from the manual's sentence-level chapters. Not carried over: sentence-level candidate
+  generation with a judge, reference existence checking (Agent B), the knowledge bank
+  with web search, and session save
 - meta-styling-hardcore 0.6.0 (experimental): manuscript guards on by default — `stage1`
   FAILs a rewrite that changes the hedge or negation count, adds a booster, merges
   non-adjacent draft sentences or breaks the draft's order (`--impose` restores "impose

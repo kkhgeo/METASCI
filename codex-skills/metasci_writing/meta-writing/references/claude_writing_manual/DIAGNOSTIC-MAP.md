@@ -1,5 +1,10 @@
 # Two diagnostic assets — how they relate
 
+> **2026-12-06:** `meta-proofreading` is retired. Its writing manual is kept at
+> `legacy-skills/meta-proofreading/writing-manual/` (repository only, not installed), and its
+> argument checks are distilled in `meta-review/references/argument_checks.md`. The comparison
+> below records how the two bases relate; the rulings in *Precedence* still stand.
+
 Two independent bases diagnose academic prose in this installation. They were built from different
 corpora, by different runs, and until 2026-08-10 neither referenced the other. This file states the
 relationship so they do not drift apart or contradict each other.

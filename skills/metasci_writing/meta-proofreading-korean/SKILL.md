@@ -11,7 +11,8 @@ description: >
   패널을 지명할 때만 발동한다: "한국어 메타교정", "국문 메타교정",
   "한국어 패널 교정", "국문 패널 교정", "meta-proofreading-korean".
   패널 지명이 없는 "국문 교정"·"이 문단 봐줘"와 단락 하나의 리뷰·리라이팅은
-  meta-rewriting-korean으로 간다. 영문 원고는 meta-proofreading을 쓴다.
+  meta-rewriting-korean으로 간다. 영문 원고의 논증 리뷰와 문장 점검은 meta-review, 단락 교정은
+  meta-rewriting을 쓴다.
   개인 문체 적용은 meta-rewriting-korean의 C안(내 문체안) 몫이다.
 allowed-tools: [Read, Write, Glob, Grep, Agent, WebSearch, WebFetch, AskUserQuestion]
 ---
@@ -241,7 +242,8 @@ L1은 결정적이라 패널이 필요 없고, L1에서 걸린 문장은 L3 후�
 | 근거 수집 + **문장 생성** | `meta-writing` |
 | 한국어 **단락 하나** 리뷰·리라이팅 (3안, 개인 문체 포함) | `meta-rewriting-korean` |
 | **한국어 원고 심의 교정** | **이 스킬** |
-| 영문 원고 심의 교정 | `meta-proofreading` |
+| 영문 원고의 논증 리뷰 (참조 논문 기준)와 문장 점검 | `meta-review` |
+| 영문 단락 하나 리뷰·리라이팅 | `meta-rewriting` |
 | 표현이 실제 논문에 쓰이는지 실증 | `meta-review-evidence` |
 
 `meta-rewriting-korean`의 C안과 겹치는 것처럼 보이지만 권위가 다르다. 그쪽의

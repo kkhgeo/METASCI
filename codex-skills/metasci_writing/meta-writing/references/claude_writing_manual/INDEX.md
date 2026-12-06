@@ -10,15 +10,18 @@ sentence.
 |---|---|
 | How do I write this section? (structure, transitions, phrasing) | `meta-writing/references/section_guides.md` |
 | What is wrong with this paragraph? (single-paragraph diagnosis) | `meta-rewriting/references/section-checklists.md` |
-| What is wrong with this manuscript? (panel review, move analysis) | `meta-proofreading/writing-manual/` |
+| Does this section's argument hold? (move analysis, claim strength) | `meta-review/references/argument_checks.md` |
 | Why is this sentence hard to read? (reader cognition) | `meta-rewriting/references/principles.md` |
 | **I need the actual quote, its source, and whether it was verified** | **here** |
 | **The sources disagree and there is no correct answer** | **`DECISIONS.md`** |
 
-`meta-proofreading/writing-manual/` is grounded in genre-analysis literature this corpus does not
-contain — Swales CARS, Yang & Allison move analysis, Hyland metadiscourse, Daneš thematic
+The `meta-proofreading` writing manual is grounded in genre-analysis literature this corpus does
+not contain — Swales CARS, Yang & Allison move analysis, Hyland metadiscourse, Daneš thematic
 progression. Where it and this folder overlap on a norm, **it is the better reference.** Come here
-for the evidence, not for the ruling.
+for the evidence, not for the ruling. `meta-proofreading` was retired on 2026-12-06: its argument
+checks live on in `meta-review/references/argument_checks.md`, and the full manual, style chapters
+included, is kept in the repository at `legacy-skills/meta-proofreading/writing-manual/`, which is
+not installed with the skills.
 
 ## When this folder actually opens
 

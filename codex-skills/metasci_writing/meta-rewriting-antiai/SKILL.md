@@ -34,7 +34,7 @@ AI 탐지 회피가 아니라 **학술 글쓰기 품질 향상**이 목적이다
 |-------|------|------------|
 | `meta-rewriting` | 1 Reference → Style transfer | meta-rewriting-antiai는 레퍼런스 불필요, AI 흔적 제거 특화 |
 | `meta-styling` | extraction-style 코퍼스 기반 문체 교정 | meta-rewriting-antiai는 스타일이 아닌 AI 패턴 제거 |
-| `meta-review` | 4-principle evaluation | meta-rewriting-antiai는 평가가 아닌 교정 실행 |
+| `meta-review` | 참조 논문 기준 논증 리뷰, 원칙 기준 문장 점검 | meta-rewriting-antiai는 논증이나 문장 결함이 아닌 AI 패턴만 교정 |
 | `paper-proofreader` | 문장/단락 수준 교정 | meta-rewriting-antiai는 AI 특유 패턴만 타겟 |
 
 ### Pipeline Position

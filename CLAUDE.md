@@ -31,7 +31,6 @@ skills/
 │   ├── meta-rewriting-antiai/
 │   ├── meta-review/
 │   ├── meta-review-evidence/
-│   ├── meta-proofreading/
 │   ├── meta-proofreading-korean/
 │   └── meta-figure-audit/
 ├── metasci_extraction/  # PDF → structured analysis layers, style transfer
@@ -109,7 +108,7 @@ extraction-knowledge  → WHAT knowledge is cited      (epistemic content)
 
 ### Academic writing
 1. `meta-writing` → draft sections using Knowledge + PDF + Web
-2. `meta-review` / `paper-proofreader*` → multi-reviewer improvement and proofreading
+2. `meta-review` → argument review against reference papers (claims, support, strength, line of argument), then a corpus-free sentence check (clarity, concision, grammar, connectors, terms, register)
 3. `meta-styling` → style-only revision against the style corpus (one recommended revision, two preservation gates)
    (`meta-styling-hardcore` is the experimental forced variant: brick IDs in, script-assembled text out)
 4. `meta-rewriting` → one-shot style transfer from reference paper

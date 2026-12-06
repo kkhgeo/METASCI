@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta Review Evidence"
+  short_description: "Phrase-attestation checker for academic writing"
+  default_prompt: "Use $meta-review-evidence to verify whether my academic English phrases occur in published literature."

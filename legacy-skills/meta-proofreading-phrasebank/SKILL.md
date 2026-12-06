@@ -8,11 +8,11 @@ description: >
   bank-sourced alternatives, and a minimally edited paragraph. Use when the user
   says "phrasebank 대조", "파레이즈뱅크", "phrasebank로 봐줘", "표현 대조",
   "기능별 표현 점검", or "check against the phrasebank". Plain "논문 교정" goes
-  elsewhere; published-usage checks go to meta-proofreading-evidence, argument
+  elsewhere; published-usage checks go to meta-review-evidence, argument
   and logic to meta-rewriting, AI traces to meta-rewriting-antiai.
 ---
 
-> **RETIRED (2026-12-05)** — wording checks stay with `skills/metasci_writing/meta-proofreading-evidence`
+> **RETIRED (2026-12-05)** — wording checks stay with `skills/metasci_writing/meta-review-evidence`
 > (published usage) and `skills/metasci_extraction/meta-styling` (style corpus). Kept for
 > reference; not loaded.
 

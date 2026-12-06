@@ -1,5 +1,5 @@
 ---
-name: meta-proofreading-evidence
+name: meta-review-evidence
 description: >
   Check whether distinctive English academic phrases and collocations are
   attested in published literature, with traceable examples and verified
@@ -8,7 +8,7 @@ description: >
   proofreading, argument or style review, reference verification, or rewriting.
 ---
 
-# Meta-Proofreading-Evidence
+# Meta-Review-Evidence
 
 학술 영어 표현의 실제 출판 용례만 점검한다. 문법·논리·문체 전체를 교정하지 않는다.
 사용자 대상 판정은 한국어로 쓰고 영어 표현과 용례는 원문으로 병기한다.

@@ -12,7 +12,7 @@ skills/                                                              31 skills
 ├── metasci_writing/     meta-writing · meta-writing-insight · meta-writing-mapping · meta-writing-blog ·
 │                        meta-writing-korean · meta-rewriting-korean · meta-proofreading-korean ·
 │                        meta-rewriting · meta-rewriting-antiai · meta-review ·
-│                        meta-proofreading · meta-proofreading-evidence · meta-figure-audit
+│                        meta-proofreading · meta-review-evidence · meta-figure-audit
 ├── metasci_extraction/  extraction-knowledge · extraction-logic ·
 │                        extraction-style · meta-styling · meta-styling-hardcore ·
 │                        meta-styling-phrase
@@ -179,7 +179,7 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 | meta-rewriting | One paragraph: diagnose + 3 complete alternatives | nothing |
 | meta-review | Draft vs reference extractions, per-paper reviewer agents | a style corpus, or `_logic.md` |
 | meta-proofreading | Reviewer panel + judge; whole draft, section, or paragraph | invoked by name |
-| meta-proofreading-evidence | Are these phrases actually used in published papers? | nothing |
+| meta-review-evidence | Are these phrases actually used in published papers? | nothing |
 | meta-proofreading-korean | Korean academic/policy draft → rubric-tiered panel proofreading | Korean draft |
 | meta-styling | Apply a style corpus to a draft, style only: blind draft map, comparison incl. lexical bundles, one revision behind two preservation gates | a style corpus (N≥1) |
 | meta-styling-hardcore | EXPERIMENTAL — force the corpus onto a draft: isolated workers pick frame, bundle, word and draft-span bricks by ID; a script assembles and traces every word; terms protected, claim strength kept in class | a style corpus (N≥1) |

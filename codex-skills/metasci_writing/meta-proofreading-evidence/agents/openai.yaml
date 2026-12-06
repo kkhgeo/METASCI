@@ -1,4 +1,0 @@
-interface:
-  display_name: "Meta Proofreading Evidence"
-  short_description: "Phrase-attestation checker for academic writing"
-  default_prompt: "Use $meta-proofreading-evidence to verify whether my academic English phrases occur in published literature."

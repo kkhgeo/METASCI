@@ -8,7 +8,7 @@ description: >-
   "phrase 스타일링", "프레이즈 반영", "phrase로 바꿔줘", "표현 은행 반영", "phrasebank
   입혀줘", "meta-styling-phrase". Not for matching a draft to reference papers
   (meta-styling), argument or logic (meta-rewriting), AI-trace removal
-  (meta-rewriting-antiai), checking published usage (meta-proofreading-evidence), or Korean
+  (meta-rewriting-antiai), checking published usage (meta-review-evidence), or Korean
   prose (meta-rewriting-korean).
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, Agent]
 metadata:

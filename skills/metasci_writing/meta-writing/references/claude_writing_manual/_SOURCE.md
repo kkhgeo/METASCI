@@ -14,11 +14,10 @@ Nothing else in the skills reads the `Z:` path. Reach this folder by relative pa
 | `meta-writing/SKILL.md` | `references/claude_writing_manual/` |
 | `meta-writing/references/*.md` | `claude_writing_manual/` |
 | `meta-writing-mapping/references/rule-routing.md` | `../../meta-writing/references/claude_writing_manual/` |
-| `meta-proofreading/writing-manual/INDEX.md` | `../../meta-writing/references/claude_writing_manual/` |
 
-**Co-installation requirement:** the two skills above resolve the manual only
-when `meta-writing` is installed beside them. Installing either alone breaks
-the reference — install `meta-writing` with them.
+**Co-installation requirement:** `meta-writing-mapping` resolves the manual only
+when `meta-writing` is installed beside it. (`meta-proofreading` also read this
+folder until it was retired on 2026-12-06.)
 
 `meta-rewriting` no longer reads this folder — since 2.3.0 (2026-08-18) it
 bundles its own subset copy (`meta-rewriting/references/manual/`, files 00–07 +

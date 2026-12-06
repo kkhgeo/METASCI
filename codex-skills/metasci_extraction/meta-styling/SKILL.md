@@ -6,7 +6,7 @@ description: >-
   fits, keep every value, citation and technical term. Triggers: "문체 교정", "스타일
   맞춰줘", "톤 맞춰줘", "이 코퍼스로 고쳐줘", "이 카드로 고쳐줘", "style revision",
   "apply style corpus", "apply style card". Not for building a corpus (extraction-style),
-  principle-based review and rewrite against the same corpus ("리뷰", "점검", "개선" →
+  argument review against the same corpus's logic files ("리뷰", "점검", "논증" →
   meta-review), rewriting without a corpus (meta-rewriting), AI-trace removal
   (meta-rewriting-antiai), or Korean prose (meta-rewriting-korean).
 metadata:
@@ -47,15 +47,18 @@ offered when the user asks for a comparison or when two supported choices genuin
 | **Match a draft to an existing corpus** | **meta-styling (this skill)** |
 | Force a corpus onto a draft by brick assembly, without fit judgment (experimental, on request only) | `meta-styling-hardcore` |
 | Rewrite a paragraph on academic judgment alone, no corpus | `meta-rewriting` |
-| Review a draft on four writing principles with the same corpus as evidence, and rewrite it, substance included | `meta-review` |
+| Review whether a draft's argument holds, with the same corpus's logic files as evidence; may propose changing a claim. Then check its sentences on principle, without a corpus | `meta-review` |
 | Section order and outline | `meta-writing-mapping` |
 | Remove AI-writing traces | `meta-rewriting-antiai` (never auto-chained) |
 | Korean manuscript prose | `meta-rewriting-korean` |
 
 This skill asks whether the draft's structure and wording match the selected references.
 It does not judge whether the argument is good, and it never changes substance. meta-review
-reads the same corpus but asks whether the draft is good, and may change substance to fix
-it. Route by the user's verb: 문체·스타일·톤 → here; 리뷰·점검·개선·논리 → meta-review. When
+reads the same corpus's logic files but asks whether the argument holds, and may propose
+changing a claim. meta-review also checks sentences on principle (an ambiguous pronoun, a
+wrong connector, one thing under two names, a grammar error) without reading a corpus.
+What the reference papers actually do with wording, rhythm, register and terminology is
+this skill's alone since meta-review 3.0.0. Route by the user's verb: 문체·스타일·톤 → here; 리뷰·점검·논증·논리 → meta-review. When
 both are wanted, run meta-review first and style the accepted text here.
 
 ## Inputs

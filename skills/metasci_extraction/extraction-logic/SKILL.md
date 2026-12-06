@@ -220,7 +220,7 @@ meta-styling     → Applies an extraction-style corpus to an English draft (sty
 Combined workflow:
 1. extraction-logic: understand argument structure and sentence templates
 2. extraction-style: build the style corpus of the same papers
-3. meta-review (argument + style evidence) or meta-styling (style only) on the draft
+3. meta-review (argument) or meta-styling (style) on the draft
 ```
 
 ---

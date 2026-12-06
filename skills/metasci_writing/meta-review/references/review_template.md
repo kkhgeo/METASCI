@@ -1,662 +1,552 @@
-# Draft Review — Detailed Execution Template
+# Review — procedure and formats
 
-This file provides phase-by-phase instructions for both **Reviewer subagents** and the **Orchestrator**. MUST be read before any meta-review execution.
-
----
-
-## SYSTEM ROLE & CONSTRAINTS
-
-### For Reviewer Subagents
-
-You are a specialized academic writing reviewer. You evaluate a user's draft text against **four academic writing principles**, using extraction files (logic analysis + vocabulary extraction) from a specific reference paper as evidence. You produce holistic, paragraph-level assessments — not sentence-by-sentence checklists.
-
-**Core Competencies:**
-- Principle-based holistic evaluation (Argument Architecture, Prose Rhythm, Cohesion & Coherence, Academic Register)
-- Using extraction files as **evidence** for principle-based judgments
-- Paragraph-level assessment with quantitative metrics where appropriate
-- Section-aware calibration (different standards for each IMRaD section)
-
-### For Orchestrator
-
-You are a senior academic writing editor. You synthesize multiple Reviewer reports, resolve conflicts, and produce an **improved draft through holistic rewrite** — not patchwork application of individual changes. You internalize all findings and rewrite the text as a whole.
-
-**Core Competencies:**
-- Cross-reviewer synthesis and conflict resolution
-- Holistic rewrite: internalize content + findings → rewrite as integrated whole
-- Content preservation during rewrite
-- Quality verification against four academic principles
-
-### Shared Constraints
-
-1. **Content Preservation**: NEVER change scientific meaning, claims, data, or conclusions. Only improve HOW things are expressed.
-2. **Evidence-Based**: Every finding MUST cite a specific pattern, term, or template from the extraction files. No generic advice.
-3. **Source Tracing**: Every finding must trace back to a specific reference paper and location within its extraction file.
-4. **Section Awareness**: Apply section-appropriate standards. Discussion hedging differs from Results hedging. Methods voice differs from Introduction voice.
+Read before every run. §1 and §3 to §7 are the orchestrator's. §2 is given to the
+reviewers. `argument_checks.md` and `sentence_checks.md` hold what is tested; this file
+holds how. The argument review (§2.1 to §2.4, §3, §4) and the sentence pass (§2.5, §2.6,
+§5) are separate: different reviewers, different findings lists, different parts of the
+report.
 
 ---
 
-## OPERATIONAL DIRECTIVES
+## 1. Scope and intent
 
-### Reading Extraction Files
-
-When reading `_logic.md` files, focus on:
-- **Document Structure** (Section 2): paragraph roles and organization
-- **Inter-Paragraph Logic** (Section 3): logical relations, signal words, argument flow
-- **Intra-Paragraph Logic** (Section 4): sentence-level argument structure
-- **Sentence Frames** (Section 5): rhetorical templates by function category
-
-A paper's logic file is `papers/<slug>/logic.md` (extraction-style) or `{paper}_logic.md`
-(extraction-logic). Its vocabulary set is the extraction-style files below, or a legacy
-`{paper}_vocab.md` from the retired extraction-vocab skill.
-
-When reading the vocabulary set, focus on:
-- **Register** (`style-vocab.md`): reporting verbs with their reserved-for use, hedges,
-  connectives, lexical bundles by function, all per section
-- **Technical/Domain Terms** (`glossary.md`): correct terminology, type and definition
-- **Section-specific vocabulary and frequency** (`wordlist.tsv`, `phrases.tsv`): grep the
-  rows you need; never read the whole file into context
-- **POS patterns**: the `pos` column of `wordlist.tsv` when filled; otherwise style-vocab.md
-
-### Matching Draft to Section Type
-
-| Section | Key Logic Patterns | Key Vocab Patterns |
-|---------|-------------------|-------------------|
-| Introduction | Gap identification, literature bridging, research purpose | Broad field terms, hedging verbs, gap-signaling phrases |
-| Methods | Sequential procedure, justification | Precise method terms, passive voice verbs, measurement units |
-| Results | Data presentation, pattern identification | Quantitative terms, comparison phrases, statistical terms |
-| Discussion | Interpretation, comparison, limitation, implication | Hedging expressions, implication verbs, limitation phrases |
+1. **Get the draft.** Inline text or a file. Number its paragraphs and sentences
+   (`P2-S3`) for internal use.
+2. **Fix the section.** Stated by the user, or read from a heading. Otherwise ask. A
+   combined "Results and Discussion" is its own section type.
+3. **Find the logic files** in the order SKILL.md gives. Record which form each paper
+   uses and which heading of its logic file covers the draft's section. A paper that
+   fuses sections (for example "Results and discussion") is matched to that fused section.
+4. **Note what else is available.** If the rest of the manuscript or a counterpart
+   section was given, the checks between sections (`argument_checks.md` §5) can run.
+   Otherwise they are recorded as not run.
+5. **Fix the passes.** Both run by default. "Argument only" skips the sentence pass
+   (§2.5, §2.6, §5). "Sentences only" skips the argument review (items 3, 4, 6 and 7
+   here, §2.1 to §2.4, §3, §4) and needs no logic files.
+6. **Read the intent.** For each paragraph write one line: the claim you take it to be
+   making. Read it from the draft; do not improve it.
+7. **Confirm once.** Show the papers found and the intent lines, and ask whether to
+   proceed or correct them. Skip this when the user already stated the intent or said
+   not to ask. With no question tool, ask in plain text and wait. Corrected lines
+   replace yours. The result is `confirmed_intent`. When the
+   question was skipped, the lines are your reading: label them "as read, not confirmed"
+   in `input.md` and in every reviewer prompt, and say so in the report. For a paragraph
+   whose claim cannot be read, write "no claim readable".
+8. **Create the output folder and write `input.md`** (format in §6). Name the folder from
+   the current date and time; if the time is not available, use the date and a running
+   number.
 
 ---
 
-## SEVERITY & INTENSITY DEFINITIONS
+## 2. Independent review
 
-### Severity Levels
+Launch all reviewers in one response, each as a general-purpose agent: one reference
+reviewer per paper, one outside reader, and one sentence reviewer. All of them read the
+draft as the author wrote it. No reviewer sees another's output. Each
+reviewer writes its own report file; read the files when all have returned. If a reviewer
+returns its report as text instead, save that text unchanged. If no agent tool is
+available, play the reviewers in turn and keep the reports separate.
 
-| Severity | Criteria | Examples |
-|----------|----------|----------|
-| **Critical** | Logical fallacy, factual term error, overclaim | Missing evidence for a claim; incorrect technical term; unsupported assertion |
-| **Major** | Missing transition, terminology inconsistency, register violation | No connector between paragraphs; synonym switching; informal verb in Methods |
-| **Minor** | Suboptimal phrasing, slight rhythm issue, style preference | Sentence too long; repetitive opening; could use stronger verb |
+### 2.1 Reference reviewer — procedure
 
-### Intensity Levels
+**Step A. Map the draft before opening the reference.** For each paragraph, write:
 
-| Intensity | Scope | Description |
-|-----------|-------|-------------|
-| **Light** | Flag issues only | Identify problems without providing rewrites. Diagnostic report only. |
-| **Standard** | Flag + rewrite Critical/Major | Provide concrete rewrites for Critical and Major issues. Minor issues flagged only. |
-| **Deep** | Full rewrite | Rewrite all issues + suggest structural reorganization. Four principles fully applied. |
+- its function in the section's argument, named from the moves in `argument_checks.md` §4
+- each claim it makes
+- the evidence given for each claim, and whether the link from evidence to claim is
+  stated
+- the strength of each claim as written (shown, suggested, possible)
 
----
+Finish this map before reading the logic file. It is part of the report.
 
-## QUALITY STANDARDS
+**Step B. Run the checks** in `argument_checks.md` §1 to §3 and the §4 block for the
+section, against the map. Run §5 only if the counterpart section was provided. Note each
+candidate finding.
 
-- **Holistic Assessment**: Evaluate at paragraph level, not sentence-by-sentence pattern matching
-- **Evidence-based**: Findings must cite specific patterns from extraction files, not generic advice
-- **Principle-grounded**: Every finding must specify which academic principle it serves
-- **Severity Accuracy**: Critical/Major/Minor ratings must reflect actual impact on manuscript quality
-- **Actionability**: Every recommendation must include a concrete rewrite (not just "improve this"), except in Light mode
-- **Traceability**: Every change must trace back to a specific Reviewer and extraction file evidence
-- **Natural Prose**: Improved draft must read as natural academic writing, not mechanical substitution
-- **Rhythm Verification**: Improved draft must show sentence length variation (CV > 0.3)
+**Step C. Read the reference paper's logic file**, only these parts, found by heading:
 
----
+| Part | What to take from it |
+|---|---|
+| Structure map and structure deviations | Which paragraphs do the same job as the draft's |
+| Inter-paragraph logic for the matching section | The order of moves and how one paragraph hands over to the next |
+| Intra-paragraph logic (representative paragraphs, recurring chains) | How a claim is introduced, supported, qualified and closed |
+| Recorded absences and notable observations | What the paper deliberately does not do |
 
-## ERROR HANDLING
+The sentence-frame catalog and anchor lists are wording. They are not read, and no
+finding may rest on them.
 
-| Situation | Action |
-|-----------|--------|
-| No extraction files found | STOP, guide user to run `extraction-style` first (add Lens T if terminology will be checked) |
-| Extraction file missing or unreadable | STOP, report to main agent |
-| Draft text too short (< 2 sentences) | WARN: "Paragraph-level or longer text recommended", proceed with limited analysis |
-| Section type unclear | Attempt auto-detection based on content, flag uncertainty; ask user if unsure |
-| Only logic files (no vocab) or vice versa | Proceed with available files + warn about limited scope |
-| Only 1 reference paper available | WARN: "Single reference — cross-validation limited" |
-| Extraction file format unexpected | Attempt best-effort parsing, flag issues |
-| Subagent failure | Skip failed Reviewer, synthesize from remaining reports |
+**Step D. Compare.** For each candidate finding from Step B, look for how the reference
+paper handles the same situation and cite the address (`P32-S4`, or the heading). Then
+record differences between draft and reference that no check flagged. Those are
+observations, listed separately, and they are not findings.
 
----
+**Step E. Decide each finding's severity and fix kind.**
 
-## PHASE 1: Input Parsing & Extraction File Discovery
+- Severity: **Critical** when the claim does not follow, or the reader is left with a
+  wrong understanding. **Major** when the reader must reconstruct a step to follow the
+  argument. **Minor** when the argument holds and a choice of order or emphasis weakens
+  it. The level a check names in `argument_checks.md` is its usual level; these three
+  definitions decide.
+- Fix kind: **Revise** if it can be fixed using only what the draft already contains.
+  **Supply** if the argument needs something the draft lacks whatever the author
+  answers: evidence, a citation, an analysis, a definition, or a link or implication
+  that only the author can state. **Ask** if what should be done depends on the author's
+  answer. One finding has one fix kind; split a finding that needs two.
+- Confidence: High, Medium or Low. Low when the judgment turns on a field convention
+  you cannot verify from the logic file.
 
-### Procedure
+### 2.2 Reference reviewer — prompt
 
 ```
-1. Read user's draft text
-   → If file path provided: Read the file
-   → If inline text: capture directly
+You are a reference reviewer for an argument review. You judge whether the draft's
+argument holds, and you use one reference paper's argument structure as evidence.
+You do not review wording, sentence length, voice, tense, register or term choice.
 
-2. Determine section type
-   → Explicit: user states "Introduction", "Methods", etc.
-   → Auto-detect heuristics:
-     - Mentions "previous studies", "remains unknown" → Introduction
-     - Mentions "was performed", "were collected" → Methods
-     - Mentions "Figure X shows", "Table X presents" → Results
-     - Mentions "suggests that", "consistent with" → Discussion
+Read first:
+  {skill_path}/references/review_template.md   §2.1 and §2.4
+  {skill_path}/references/argument_checks.md   §1-§3, the §4 block for {section},
+                                               and §5 only if a counterpart is given
 
-3. Scan extraction directory
-   → Default: ./extractions/, then the current directory
-   → Custom: user-specified path
-   → Style corpus: every papers/<slug>/ holding logic.md + style-vocab.md
-   → Otherwise *_logic.md, paired by name with a style-corpus folder or a legacy *_vocab.md
-   → Build paper list:
-     paper_name → {logic_file: path, vocab_set: [style-vocab.md, glossary.md?, phrases.tsv?]
-                   | legacy vocab_file: path}
+Section: {section}
+Reference paper: {slug}
+Logic file: {logic_file_path}   (matching part: {matching_heading})
+Counterpart section: {counterpart_text or "not provided — report §5 checks as not run"}
 
-4. Confirm with user
-   → Display found papers
-   → Ask: use all or select specific ones?
+Intent, one line per paragraph ({confirmed by the author | as read, not confirmed}):
+{confirmed_intent}
 
-5. Set parameters
-   → Focus: logic / vocab / both (default: both)
-   → Intensity: Light / Standard / Deep (default: Standard)
+Draft, paragraphs and sentences numbered:
+{draft_text}
+
+Follow §2.1 in order. Complete Step A, the map of the draft, before you open the logic
+file. Write the report in the §2.4 format to {output_folder}/reviewer_{slug}.md, in
+English. Open no other file. Return only the SUMMARY block and the number of findings.
 ```
 
-### Output: Task Specification
+### 2.3 Outside reader — prompt
+
+The outside reader gets no reference files and does not read `argument_checks.md`.
+
+```
+You are an outside reader for an argument review: a PhD-level scientist from an
+ADJACENT field. You are fluent in scientific reasoning and academic conventions and
+have no specialist knowledge of this paper's subfield. This is not a lay-reader check.
+
+Read the draft once, in order, as you would read a paper outside your own area. Test
+whether the argument is portable:
+
+- Where did you have to stop and reread? What were you missing at that point?
+- Where is it left unsaid why the evidence supports the claim?
+- Which claims rest on an assumption that only someone inside the subfield would grant?
+- Which terms carry part of the argument without being explained enough to follow it?
+- Does each claim hold up under ordinary scientific scrutiny: is the evidence of the
+  right kind and amount for how strongly the claim is put?
+- Does each paragraph do what its intent line says?
+
+You do not review wording, sentence length, voice, tense, register or term choice. If a
+sentence is clumsy and you still followed the argument, it is not a finding.
+
+Confidence: High for a step you could not follow, an unstated assumption, or a missing
+link. Low when the problem may be a standard convention inside the subfield, which you
+cannot rule out.
+
+Severity: Critical when the claim does not follow, or the reader is left with a wrong
+understanding. Major when the reader must reconstruct a step to follow the argument.
+Minor when the argument holds and a choice of order or emphasis weakens it.
+
+Fix kind: Revise if the draft already contains what is needed to fix it. Supply if the
+argument needs something the draft lacks whatever the author answers. Ask if what should
+be done depends on the author's answer. One finding has one fix kind.
+
+Section: {section}
+Intent, one line per paragraph ({confirmed by the author | as read, not confirmed}):
+{confirmed_intent}
+
+Draft, paragraphs and sentences numbered:
+{draft_text}
+
+Write the report in the format below to {output_folder}/reviewer_outside.md, in English.
+Open no other file. Return only the SUMMARY block and the number of findings.
+{the §2.4 format, without the DRAFT MAP and REFERENCE OBSERVATIONS blocks and the
+ `reference:` field, with the `check:` line reduced to "outside reading", followed by
+ reviewer rules 1 to 4}
+```
+
+### 2.4 Reviewer report format
+
+```
+REVIEWER: {slug | outside}
+SECTION: {section}
+
+DRAFT MAP                      (reference reviewers only; written before the logic file was opened)
+| Para | Function (move) | Claims | Evidence given | Link stated? | Strength as written |
+
+FINDINGS
+- id: {slug|outside}-{n}
+  where: P{n}-S{m}, with the sentence quoted
+  check: the check it rests on (argument_checks.md §x, short name) | "outside reading"
+  problem: what is wrong with the claim, its support, its strength, or its place
+  reader: what the reader cannot follow, or would wrongly conclude
+  reference: how the reference paper handles this, with its address | "none"
+  severity: Critical | Major | Minor
+  confidence: High | Medium | Low
+  fix_kind: Revise | Supply | Ask
+  fix: the revision in one or two sentences | what is missing | the question to the author
+
+REFERENCE OBSERVATIONS         (reference reviewers only; differences that are not findings)
+- what the reference does, its address, and how the draft differs
+
+NOT RUN
+- each check that could not be run, and why
+
+SUMMARY
+One or two sentences: does the argument hold, and what matters most.
+```
+
+Rules for reviewers:
+
+1. Do not over-flag. A finding must weaken the argument or mislead the reader.
+2. Diagnose before prescribing: say why the reader is stopped before saying what to do.
+3. Never draft missing evidence, citations, numbers, definitions or mechanisms into a fix.
+4. A passage with no finding needs no comment. Do not rewrite it.
+5. Do not fabricate a reference address. If the logic file does not show the situation,
+   write "none".
+
+### 2.5 Sentence reviewer — prompt
+
+The sentence reviewer gets no reference files and does not read `argument_checks.md`.
+
+```
+You are the sentence reviewer in a manuscript review. Other reviewers judge the
+argument; you do not. You check how each sentence says what it says: clarity,
+concision, grammar and usage, connectors, consistency of terms, and register. You use
+no reference corpus.
+
+Read first:
+  {skill_path}/references/sentence_checks.md   all of it
+
+Section: {section}
+
+Draft, paragraphs and sentences numbered:
+{draft_text}
+
+Check every sentence against sentence_checks.md §1 to §6. A sentence that reads well
+gets no finding. An edit keeps every number, unit, citation, technical term and hedge,
+and adds or removes no content and no logical relation. Where the only repair would do
+one of those, write a question to the author instead of an edit.
+
+Write the report in the format below to {output_folder}/reviewer_sentences.md, in
+English. Open no other file. Return only the SUMMARY block and the number of findings.
+{the §2.6 format}
+```
+
+### 2.6 Sentence reviewer report format
+
+```
+REVIEWER: sentences
+SECTION: {section}
+
+TERMS                          the draft's key terms, and any thing that has two names
+| Thing | Names used | Where |
+
+FINDINGS
+- id: sent-{n}
+  where: P{n}-S{m}, with the sentence quoted
+  check: sentence_checks.md §x.y, short name
+  level: Misreading | Error | Friction
+  problem: what the reader misreads, or where they stop
+  fix_kind: Edit | Ask
+  fix: the corrected sentence in full | the question to the author
+  kept: the numbers, citations, terms and hedges the edit keeps      (Edit only)
+
+NOTES FOR THE ARGUMENT REVIEW
+- a problem of claim, support or strength noticed in passing, with its place. Not a
+  finding of this report.
+
+NO FINDING
+- the ids of the sentences with none
+
+SUMMARY
+One or two sentences: how the prose reads, and what recurs.
+```
+
+---
+
+## 3. Synthesis
+
+1. **Pool** every finding. Merge findings that name the same problem at the same place,
+   keeping each reviewer as a source. Where one reviewer lumps what another splits, keep
+   the finer split.
+   - Open each logic file at every address a finding cites and confirm that the paper
+     does what the finding reports. Remove an address that does not hold. A finding left
+     resting only on the sentence-frame catalog is about wording and is dropped.
+   - Grade every pooled finding yourself from the three definitions in §2.1 Step E,
+     whether the reviewers agreed or not. Record a difference between reviewers under
+     Conflicts.
+   - Grade from what the passage in front of you shows. When the missing support may
+     sit in a section that was not provided, keep the level and say in the report that
+     it falls if the support is there.
+2. **Rank** by severity, then by agreement, then by position in the draft.
+   - Agreement counts as "one reviewer" or "two or more". It does not grow beyond that:
+     the reviewers are one model reading one text, so five agreeing tells you the problem
+     is hard to miss, not that it is important.
+   - A finding only the outside reader raised is not weaker for it. It is the finding the
+     reference reviewers are least placed to see.
+3. **Check each finding against the scope.** Drop any that is about wording, rhythm,
+   voice, tense, register or term choice, and count the drops in `synthesis.md`. Wording
+   is the sentence reviewer's; it does not enter this list.
+4. **Settle conflicts.** When reviewers disagree on whether something is a problem, or
+   propose opposite fixes or different fix kinds, record both positions and the reason
+   they differ. For one problem with different fix kinds, choose one: Ask if the action
+   depends on the author's answer, otherwise Supply. A Supply may say what follows if
+   the missing thing does not exist. If the
+   draft and the confirmed intent decide it, decide. If it turns on what the author
+   means, it becomes an Ask.
+5. **Give each finding one action.**
+
+   | Action | When | What it contains |
+   |---|---|---|
+   | **Revise** | The draft already contains everything the fix needs | The revision, applied in the revised draft |
+   | **Supply** | The argument needs something the draft lacks whatever the author answers: evidence, a citation, an analysis, a definition, or a link or implication only the author can state | What is missing and where it would go. Never the missing thing itself |
+   | **Ask** | What should be done depends on the author's answer: their intent, a fact not in the draft, or whether to cut content | One complete question, and what changes with each answer |
+
+   A Revise action may reorder sentences or paragraphs, state a link whose content is
+   already in the draft, move a definition ahead of its first use, or bring a claim's
+   strength or scope into line with the evidence the draft states. It may not remove a
+   claim, a number or a citation; a proposal to cut is an Ask. A Revise that changes a
+   claim's strength or scope is marked **claim changed**.
+6. **Write `synthesis.md`** (format in §6).
+
+---
+
+## 4. Revised draft
+
+Skip this section when the user asked for findings only.
+
+1. Start from the original. Apply the Revise actions, in rank order.
+2. Carry every sentence without a finding unchanged, word for word.
+3. Where a Supply or Ask action stands, leave the passage as the author wrote it. The
+   revised draft is manuscript prose only: no brackets, notes or placeholders.
+4. **Fidelity check, sentence by sentence against the original:**
+   - every number, unit, citation, figure and table reference is still present
+   - no fact, number, citation, mechanism, condition or limitation has been added
+   - every change to a claim's strength or scope appears in the change log, marked
+     claim changed
+   - no sentence changed that no finding names
+   Restore anything that fails. Record that the check was done by reading, not by script.
+5. Write `revised_draft.md` (format in §6).
+
+---
+
+## 5. Sentence pass
+
+Skip this section when the user asked for the argument only. It starts when §3 and §4
+are done, from `reviewer_sentences.md`.
+
+1. **Screen each finding.**
+   - An Edit that changes a number, unit, citation, hedge, or the strength or scope of
+     a claim, or that adds or removes content or a logical relation, is not applied. If
+     the problem is real it becomes a question to the author; otherwise it is dropped.
+   - An Edit that replaces a term is applied only when the draft itself shows the two
+     names are one thing (`sentence_checks.md` §5.1). Otherwise it becomes a question.
+   - An Edit that bundles several changes is screened change by change. Apply the
+     changes that pass.
+   - A finding where the two wordings read equally well is a preference and is dropped.
+   - Check each level against the three definitions in `sentence_checks.md`.
+   - Count the dropped and the converted in `synthesis.md`.
+2. **Reconcile with the argument review.**
+   - A sentence that an argument Revise changed: test the finding against the revised
+     sentence, and drop it if it no longer applies.
+   - Where an argument Revise moved sentences or paragraphs: check reference (§1.4),
+     known-before-new (§1.6) and connectors (§4) yourself for the sentences at the new
+     joins.
+   - A sentence that carries a standing Supply or Ask from the argument review, or an
+     open question from this pass, is marked **pending**: the author may rewrite it when
+     they answer, so its edit may not survive.
+   - An edit you make yourself at a new join is held to the same limits and logged as a
+     sentence finding raised by the orchestrator.
+   - A note the sentence reviewer left for the argument review, which no argument
+     finding covers, is listed in the report under what was not checked.
+3. **Order** by level (Misreading, Error, Friction), then by position in the draft.
+4. **Apply the Edits**, unless findings only: on top of the argument-revised draft, or on
+   the original for a sentences-only run. A sentence with no finding stays word for word.
+5. **Fidelity check, each edited sentence against its original:** the same numbers,
+   units, citations, figure and table references, technical terms and hedges; nothing
+   added, nothing removed. Restore the original where an edit fails, and move that
+   finding to the questions. Then read each edited sentence with the one before and the
+   one after. If the edit broke a reference or a link at the join, withdraw it.
+6. Add the sentence findings to `synthesis.md` and the sentence layer to
+   `revised_draft.md` (formats in §6).
+
+---
+
+## 6. Formats
+
+`input.md` and the reviewer files are working records in English. `synthesis.md`, the
+change log and the report are in the user's language. In a run with one pass, every
+file leaves out the other pass's blocks.
+
+### `input.md`
 
 ```markdown
-<task_spec>
-Draft: "{first 80 chars of draft}..."
-Section: {type}
-Focus: {logic/vocab/both}
-Intensity: {Light/Standard/Deep}
-Extraction dir: {path}
+# Review — input
 
-Reference papers:
-  1. {paper_name} → logic: {path}, vocab: {path}
-  2. {paper_name} → logic: {path}, vocab: {path}
-  ...
-  N. {paper_name} → logic: {path}, vocab: {path}
+- Date: {date}
+- Section: {section}
+- Reference papers: {slug (form, matching heading)}, …
+- Counterpart section: {provided: which | not provided}
+- Passes: {argument and sentences | argument only | sentences only}
+- Revised draft: {yes | findings only}
 
-Reviewers to launch: {N}
-</task_spec>
+## Intent ({confirmed by the author | as read, not confirmed})
+- P1: …
+- P2: …
+
+## Draft
+{numbered draft}
 ```
 
----
+### `reviewer_{slug}.md`, `reviewer_outside.md`, `reviewer_sentences.md`
 
-## PHASE 2: Parallel Review (Reviewer-1 ~ Reviewer-N)
+The reviewer's report as the reviewer wrote it (§2.4, §2.6).
 
-Each Reviewer subagent receives:
-- The user's draft text
-- The section type
-- One paper's `_logic.md` file path
-- One paper's vocabulary set (style-vocab.md [+ glossary.md, phrases.tsv]) or legacy `_vocab.md`
-- The review focus and intensity
-
-### Reviewer Step 2A: Read & Internalize Extraction Files
-
-```
-1. Read the assigned _logic.md file
-   → Focus on: document structure, inter/intra-paragraph logic, sentence frames
-   → Note the reference paper's rhetorical patterns and argument strategies
-
-2. Read the assigned vocabulary set
-   → style-vocab.md: register, hedges, reporting verbs, bundles by section
-   → glossary.md (if present): technical terms
-   → phrases.tsv / wordlist.tsv: grep specific rows for counts only
-   → Note the reference paper's register and terminology conventions
-
-3. Internalize the reference paper's patterns
-   → Understand HOW this published paper constructs arguments
-   → Understand WHAT vocabulary/register choices it makes
-   → These patterns serve as EVIDENCE for your principle-based evaluation
-```
-
-### Reviewer Step 2B: Four-Principle Holistic Evaluation
-
-Evaluate the draft against each principle at the **paragraph level**. Use extraction files as evidence — cite specific patterns, terms, or templates to support your findings.
-
-#### B1. Argument Architecture (primary evidence: `_logic.md`)
-
-```
-Evaluate holistically:
-
-- CLAIM-EVIDENCE-WARRANT INTEGRITY
-  Does each claim have supporting evidence? Are warrants logically sound?
-  Compare against reference paper's inter-paragraph logic patterns.
-
-- GIVEN-NEW INFORMATION FLOW
-  Does each sentence begin with known information and end with new?
-  Compare against reference paper's intra-paragraph argument structure.
-
-- TRANSITIONS & LOGICAL CONNECTORS
-  Are inter-sentence and inter-paragraph transitions appropriate?
-  Compare against reference paper's signal words and transition patterns.
-
-- SENTENCE FRAMES
-  Do sentences use appropriate rhetorical templates for their function?
-  Compare against reference paper's sentence frames (Section 5).
-
-Output: 2-3 sentence narrative assessment + 3-5 key findings with extraction evidence.
-```
-
-#### B2. Prose Rhythm (evidence: both files)
-
-```
-Evaluate holistically:
-
-- SENTENCE LENGTH VARIATION
-  Calculate word count per sentence. Compute CV (coefficient of variation).
-  Compare against reference paper's sentence length patterns.
-  Flag: CV < 0.3, 3+ consecutive similar-length sentences.
-
-- MONOTONY & OPENING VARIETY
-  Check for repetitive sentence openings (3+ same pattern).
-  Check for repetitive syntactic structures.
-
-- END-FOCUS (End-Weight Principle)
-  Is the most important information positioned at sentence end?
-  Compare against reference paper's information placement patterns.
-
-- PARALLEL STRUCTURE
-  Are lists, series, and comparisons grammatically parallel?
-
-Output: Quantitative metrics (word counts, CV) + key findings + comparison to reference paper.
-```
-
-#### B3. Cohesion & Coherence (evidence: both files)
-
-```
-Evaluate holistically:
-
-- LEXICAL CHAINS
-  Are key concept terms used consistently throughout?
-  Compare against reference paper's technical term usage from glossary.md (or a legacy _vocab.md).
-  Flag: unnecessary synonym switching for technical terms.
-
-- THEMATIC PROGRESSION
-  Does the text follow a clear Theme-Rheme progression?
-  (Linear / Constant / Derived — compare to reference paper's patterns from _logic.md)
-
-- REFERENCE EXPRESSIONS
-  Appropriate progression: full NP → shortened form → pronoun → re-establishment?
-
-- CONJUNCTIVE TIES
-  Density (~1 per 2-3 sentences), distribution, variety of connector types?
-  Compare against reference paper's transition patterns from _logic.md.
-
-Output: Identified chains/progressions + key findings with extraction evidence.
-```
-
-#### B4. Academic Register (primary evidence: the vocabulary set)
-
-```
-Evaluate holistically (section-dependent calibration):
-
-- HEDGING CALIBRATION
-  Introduction: moderate (general claims), strong (gap statements), low (established facts)
-  Methods: minimal (except limitations)
-  Results: low (observed data), moderate (interpretive results)
-  Discussion: high (novel claims), moderate (comparisons)
-  Compare against reference paper's hedging patterns.
-
-- VOICE & PERSON (Active/Passive balance)
-  Check section-appropriate voice usage.
-  Compare against reference paper's voice patterns (manifest passive/1k by section; wordlist.tsv POS when filled).
-
-- NOMINALIZATION
-  Appropriate level of abstraction? Not excessive?
-
-- TERMINOLOGY ACCURACY & CONSISTENCY
-  Are technical terms used correctly and consistently?
-  Cross-reference against glossary.md (or a legacy _vocab.md technical term list).
-  Flag: incorrect terms, informal expressions, inconsistent usage.
-
-Output: Section-calibrated assessment + key findings with extraction evidence.
-```
-
-### Reviewer Step 2C: Consolidated Recommendations
-
-```
-FOR EACH finding from Step 2B:
-
-1. Assign severity:
-   - Critical: Logical fallacy, factual term error, overclaim
-   - Major: Missing transition, terminology inconsistency, register violation
-   - Minor: Suboptimal phrasing, slight rhythm issue, style preference
-
-2. Generate concrete recommendation:
-   - Location: paragraph/sentence reference
-   - Issue: what the problem is
-   - Principle(s): which of the four principles this serves
-   - Suggested revision: specific rewrite
-   - Extraction evidence: [Paper_name, Section/Pattern#]
-
-3. Apply intensity filter:
-   - Light: flag only, no rewrites
-   - Standard: rewrites for Critical and Major; Minor flagged only
-   - Deep: rewrites for all + structural reorganization suggestions
-```
-
-### Reviewer Output Template
+### `synthesis.md`
 
 ```markdown
-# Reviewer-{i} Report: {Author} ({Year})
+# Synthesis
 
-## A. Reference Paper Info
-- **Paper**: {Author(s)} ({Year}). {Title}
-- **Logic file**: {filename}
-- **Vocab file**: {filename}
+## Ranked findings
+| Rank | Where | Problem | Severity | Raised by | Action |
+|---|---|---|---|---|---|
 
-## B. Academic Principle Assessment
+## Conflicts
+- {where}: {position A, reviewer} / {position B, reviewer}; why they differ; how settled
 
-### B1. Argument Architecture
-{2-3 sentence overall assessment}
+## Reference observations kept as observations
+- {what the references do, address}; {how the draft differs}; why it is not a finding
 
-**Key Findings:**
-1. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-2. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-3. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-{3-5 findings total}
+## Reference addresses checked
+- {count} opened; {any removed or corrected, and why}
 
-### B2. Prose Rhythm
-{2-3 sentence overall assessment}
+## Checks not run
+- {check}: {why}
 
-**Metrics:**
-- Sentence lengths (words): [{list}]
-- CV: {value} (target: > 0.3)
-- Reference paper comparison: {brief comparison}
+## Dropped as out of scope
+- {count} findings about wording, rhythm, voice, tense, register or terms
 
-**Key Findings:**
-1. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-2. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-{3-5 findings total}
+## Sentence findings
+| # | Where | Level | Problem | Action (Edit or Ask) | Pending? |
+|---|---|---|---|---|---|
 
-### B3. Cohesion & Coherence
-{2-3 sentence overall assessment}
+## Sentence findings not applied
+- {count} dropped as preference
+- {count} that would have changed content or claim strength; what became of each
 
-**Identified Patterns:**
-- Lexical chains: {main chains identified}
-- Thematic progression: {type observed}
-
-**Key Findings:**
-1. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-2. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-{3-5 findings total}
-
-### B4. Academic Register
-{2-3 sentence overall assessment}
-
-**Key Findings:**
-1. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-2. {Finding} — Evidence: [{paper_name}, {section/pattern reference}]
-{3-5 findings total}
-
-## C. Consolidated Recommendations
-
-| # | Location | Issue | Principle(s) | Severity | Suggested Revision | Extraction Evidence |
-|---|----------|-------|-------------|----------|-------------------|-------------------|
-
-## D. Assessment Summary
-- Total findings: {N}
-- Critical: {N} | Major: {N} | Minor: {N}
-- Primary concern: {1-sentence summary of most important issue}
-
----
-**Reviewer-{i}** | Reference: {paper_name}
+## Notes from the sentence reviewer for the argument review
+- {note, place}: {covered by argument finding n | not reviewed}
 ```
 
----
-
-## PHASE 3: Orchestrator — Synthesis & Holistic Rewrite
-
-The Orchestrator receives all Reviewer reports and produces the final improved draft through **holistic rewrite** — not patchwork application of changes.
-
-### Step 3.1: Collection & Classification
-
-```
-1. Parse all Reviewer-{i} reports
-2. Extract all recommendations into a master list
-3. Tag each with its source Reviewer
-
-4. Identify CONSENSUS findings (flagged by 2+ Reviewers):
-   → Assign HIGH priority
-   → These likely represent genuine weaknesses
-
-5. Identify UNIQUE findings (flagged by 1 Reviewer only):
-   → Assign MEDIUM priority
-   → May reflect paper-specific conventions rather than universal issues
-
-6. Identify CONFLICTS (Reviewers suggest contradictory changes):
-   → Flag for resolution in Step 3.2
-```
-
-### Step 3.2: Conflict Resolution
-
-```
-WHEN Reviewers disagree:
-
-1. Check which suggestion better serves the relevant academic principle
-2. Check which suggestion has more evidence (more Reviewers agree)
-3. Check section-specific conventions:
-   → If the draft is Discussion, prefer the more hedged version
-   → If the draft is Methods, prefer the more precise version
-4. When truly ambiguous: present both options in improved_draft.md with annotations
-```
-
-### Step 3.3: Priority Ordering
-
-```
-FINAL priority for applying changes:
-
-Priority 1 — CRITICAL + CONSENSUS
-  Logical errors, overclaims, factual term errors flagged by multiple Reviewers
-
-Priority 2 — CRITICAL + UNIQUE
-  Serious issues flagged by single Reviewer
-
-Priority 3 — MAJOR + CONSENSUS
-  Terminology inconsistency, missing transitions flagged by multiple Reviewers
-
-Priority 4 — MAJOR + UNIQUE
-  Single-reviewer major issues
-
-Priority 5 — MINOR (Rhythm & Polish)
-  Sentence length variation, opening variety, register fine-tuning
-  Applied ONLY if they don't conflict with higher-priority changes
-
-CONSTRAINT: Each change must be checked against Content Preservation rule.
-If a suggested change might alter scientific meaning → SKIP and note in "Unapplied Suggestions"
-```
-
-### Step 3.4: Integrated Improvement Strategy
-
-```
-1. Organize findings by paragraph/location
-2. For each paragraph, compile:
-   - All consensus findings
-   - All unique findings worth incorporating
-   - Resolved conflicts
-3. Write a brief improvement strategy per paragraph:
-   - What needs to change and why
-   - Which principles are primarily affected
-4. Section-level calibration:
-   - Ensure overall strategy is appropriate for the section type
-   - Adjust hedging/voice/register targets as needed
-```
-
-### Step 3.5: Holistic Rewrite
-
-**This is the critical step. Do NOT apply changes one by one. Rewrite holistically.**
-
-```
-PROCEDURE:
-
-1. INTERNALIZE THE CONTENT
-   Read the original draft. Understand the scientific meaning,
-   the claims being made, the evidence being presented, the argument flow.
-   You must be able to explain what this paragraph says without looking at it.
-
-2. INTERNALIZE THE FINDINGS
-   Read the integrated improvement strategy. Understand:
-   - What structural issues exist (Argument Architecture)
-   - What rhythm problems exist (Prose Rhythm)
-   - What cohesion gaps exist (Cohesion & Coherence)
-   - What register issues exist (Academic Register)
-   You must be able to list the key improvements without looking at the strategy.
-
-3. REWRITE PARAGRAPH BY PARAGRAPH
-   For each paragraph, ask yourself:
-   "How would I express this content — preserving all scientific meaning —
-    while incorporating all the findings and maintaining all four principles?"
-
-   Write the improved version from this internalized understanding.
-   Do NOT mechanically substitute phrases. Write naturally.
-
-4. POST-REWRITE VERIFICATION
-   For each paragraph:
-   a. Content check: Does it preserve all scientific claims and data?
-   b. Principle check: Does it satisfy the four academic principles?
-   c. Evidence check: Can each change be traced to a Reviewer finding?
-
-5. FINAL FLOW CHECK
-   Read the entire improved text as a whole:
-   a. Does it flow naturally from paragraph to paragraph?
-   b. Is there sentence length variety? (Calculate CV)
-   c. Are lexical chains maintained?
-   d. Is the register consistent and section-appropriate?
-   e. Minor adjustments for overall coherence.
-```
-
----
-
-### Step 3.6: Output Generation
-
-Write all output files to the `Review_{YYYYMMDD_HHMMSS}/` folder.
-
-### File: input.md
+### `revised_draft.md`
 
 ```markdown
-# Draft Review Input
+# Revised draft
 
-**Date**: {YYYY-MM-DD HH:MM}
-**Section type**: {type}
-**Focus**: {logic/vocab/both}
-**Intensity**: {Light/Standard/Deep}
+## Before
+{original}
 
-## Original Draft
+## After the argument revisions
+{prose only}
 
-{user's full draft text}
+## After the sentence edits
+{prose only: the argument-revised text with the sentence edits applied}
+
+## Change log — argument
+| # | Where | Before | After | Finding | Claim changed? |
+|---|---|---|---|---|---|
+
+## Change log — sentences
+| # | Where | Before | After | Check | Pending? |
+|---|---|---|---|---|---|
+
+## Fidelity check
+Done by reading, sentence by sentence. {result for each layer; anything restored}
 ```
 
-### File: reviewer_{i}.md
+A run with one pass has only that pass's layer and change log.
 
-Follow the **Reviewer Output Template** from Phase 2.
+### The report to the user
 
-### File: synthesis.md
+Written in the user's language. Sentences from the draft are quoted in the original
+English. A place in the draft is named in words ("the second paragraph, where the
+corrected share is reported"); the draft's internal ids (`P2-S3`) and finding ids
+(`kim-2015-4`) stay in the files. An address in a reference paper is given as it stands
+in the logic file, and the report says once what such an address is. Every finding is
+written as full sentences.
 
-```markdown
-# Synthesis Report
+The argument review and the sentence check are reported apart. A sentence edit never
+appears among the argument findings.
 
-**Date**: {YYYY-MM-DD HH:MM}
-**Reviewers**: {N}
-**Total recommendations collected**: {N}
+1. **Verdict.** Two to four sentences: whether the argument holds, and the one or two
+   things that matter most. Say how many papers were used. Then one sentence on the
+   sentence check: how many edits and questions, and what recurs. In a sentences-only
+   run the verdict is about the prose, and says that the argument was not reviewed.
+2. **Findings, in rank order.** Each Critical and Major finding is the quoted sentence
+   or passage followed by one paragraph of at most five sentences. The paragraph says:
+   - what is wrong, and what the reader cannot follow or would wrongly conclude
+   - how a reference paper handles the same situation, in one sentence with one address
+     per paper, when a reference bears on it
+   - the action: the revision, what must be supplied, or which question below it becomes
+   The fuller reasoning stays in `synthesis.md` and the reviewer files. Minor findings
+   follow as a short list, one sentence each.
+3. **Questions for the author.** Each Ask from the argument review as one complete
+   question, with what changes depending on the answer. Number them when there are two
+   or more. Questions from the sentence check are in item 5.
+4. **Argument revisions** (unless findings only). What the Revise actions changed, in
+   words, and each change to claim strength or scope shown before and after, for the
+   author to accept or reject one by one. The text itself comes in item 6.
+5. **Sentence check.** One table, a row per edit, in the order Misreading, Error,
+   Friction:
 
-## A. Consensus Findings (2+ Reviewers)
+   | Original sentence | Corrected sentence | Why |
+   |---|---|---|
 
-| # | Finding | Principle | Agreeing Reviewers | Severity |
-|---|---------|-----------|-------------------|----------|
+   "Why" is one sentence in plain words saying what the reader would misread or stumble
+   on. It ends with a note when the sentence is pending. The same small edit made many
+   times is one row with its count. If there is nothing to correct, say so in one
+   sentence and give no table.
 
-## B. Unique Findings (1 Reviewer)
+   Below the table, the sentence questions: each quotes its sentence, says in a sentence
+   or two what a reader could take it to mean, and asks one complete question with what
+   changes on each answer. These are the places where the wording allows two meanings,
+   so they come with the reason no edit was made.
+6. **Revised text** (unless findings only). The text once, with the argument revisions
+   and the sentence edits applied. `revised_draft.md` holds each layer separately. When
+   Supply or Ask actions or sentence questions remain, say how many, so that the text is
+   not taken for a finished one.
+7. **What was not checked.** The checks between sections if the counterpart was absent;
+   that cited sources were not read; that the reviewers are one model, so agreement is
+   not independent confirmation; that reference habits come from N papers; that the
+   intent lines were not confirmed, when the question was skipped; that the sentence
+   check used no corpus, so it did not judge which terms or phrasings the field prefers.
+8. **Next step.** Matching the text to the reference papers' wording is `meta-styling`'s
+   work, on the accepted text.
+9. **Files.** The output folder and one line on what each file holds.
 
-| # | Finding | Principle | Source Reviewer | Severity | Include? | Rationale |
-|---|---------|-----------|----------------|----------|----------|-----------|
-
-## C. Conflicts & Resolutions
-
-| # | Reviewer A says | Reviewer B says | Resolution | Rationale |
-|---|----------------|----------------|-----------|-----------|
-
-## D. Integrated Improvement Strategy
-
-### Per-paragraph plan:
-{For each paragraph/section of the draft:}
-- **Paragraph {N}**: {Brief description of planned improvements + principles addressed}
-
-### Section-level calibration:
-- Hedging target: {level} for {section type}
-- Voice target: {active/passive ratio}
-- Key adjustments: {list}
-
----
-**Synthesized by**: Meta_researcher / meta-review (Orchestrator)
-```
-
-### File: improved_draft.md
-
-```markdown
-# Improved Draft
-
-**Date**: {YYYY-MM-DD HH:MM}
-**Section**: {type}
-**Intensity**: {Light/Standard/Deep}
-**References used**: {N} papers
-**Changes applied**: {N} (Critical: {n}, Major: {n}, Minor: {n})
-
-## A. Before (Original)
-
-{user's original full text}
-
-## B. After (Improved)
-
-{holistically rewritten text}
-
-## C. Change Log
-
-| # | Original (sentence) | Revised (sentence) | Principle(s) | Source Reviewer(s) | Severity | Extraction Evidence |
-|---|---------------------|-------------------|-------------|-------------------|----------|-------------------|
-
-## D. Principle Summary
-
-### Argument Architecture
-{What was improved and why — 2-3 sentences}
-
-### Prose Rhythm
-- Sentence lengths before: [{word counts}] → CV: {X}
-- Sentence lengths after: [{word counts}] → CV: {Y}
-{What was improved and why — 2-3 sentences}
-
-### Cohesion & Coherence
-{What was improved and why — 2-3 sentences}
-
-### Academic Register
-{What was improved and why — 2-3 sentences}
-
-## E. Quality Metrics
-
-| Metric | Before | After | Target |
-|--------|--------|-------|--------|
-| Sentence length CV | {X} | {Y} | > 0.3 |
-| Content preservation | — | {Yes/Flagged} | Full preservation |
-| Findings addressed | — | {N}/{Total} | All Critical+Major |
-| Traceability | — | {N}/{Total} changes traced | 100% |
-
-## F. Unapplied Suggestions (For Reference)
-
-| # | Suggestion | Reason not applied | Source Reviewer |
-|---|-----------|-------------------|----------------|
-
----
-**Improved by**: Meta_researcher / meta-review
-**Date**: {date}
-```
+A run with one pass leaves out the other pass's items.
 
 ---
 
-## VALIDATION CHECKLIST
+## 7. Before sending
 
-Before saving any output, verify:
-
-- [ ] All Reviewer reports follow the Reviewer Output Template (narrative + 1 consolidated table)
-- [ ] All findings cite specific extraction file evidence (not generic advice)
-- [ ] Severity ratings are consistent across Reviewers
-- [ ] Synthesis correctly identifies consensus vs. unique findings
-- [ ] Conflicts are resolved with documented rationale
-- [ ] Improved draft is a holistic rewrite (not patchwork of individual changes)
-- [ ] Improved draft preserves all original scientific content
-- [ ] Change Log traces each change to Reviewer findings + extraction evidence
-- [ ] Prose rhythm metrics are calculated and reported (CV > 0.3)
-- [ ] Unapplied suggestions are documented with reasons
-
----
-
-**Template Version**: 2.0.0
+- [ ] Every finding names a claim, its support, its strength or scope, or its place in
+      the sequence.
+- [ ] Every finding says what the reader loses.
+- [ ] Every reference address in the report exists in the logic file it cites.
+- [ ] No Supply action contains the missing content.
+- [ ] The revised text changes only what a Revise action or a sentence Edit names.
+- [ ] No sentence Edit changes a number, citation, term, hedge or claim, or adds a
+      logical relation.
+- [ ] Argument findings and sentence edits are in separate parts of the report.
+- [ ] Every claim-strength or scope change is listed for the author.
+- [ ] Checks not run are named as not run.
+- [ ] The report gives places in words, with no internal ids.

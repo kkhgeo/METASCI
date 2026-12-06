@@ -11,7 +11,7 @@ From `writing/` — the `metasci_*` packs replaced it:
 |---|---|
 | `meta-writing` | superseded by `skills/metasci_writing/meta-writing` |
 | `meta-rewriting` | superseded by `skills/metasci_writing/meta-rewriting` |
-| `paper-proofreader` | superseded by `skills/metasci_writing/meta-proofreading` |
+| `paper-proofreader` | superseded by `meta-proofreading`, itself retired 2026-12-06 (below) |
 | `paper-proofreader_evidence` | superseded by `skills/metasci_writing/meta-review-evidence` |
 
 **Un-retired 2026-08-10** — `meta-review`, `meta-rewriting-antiai`, and
@@ -32,8 +32,8 @@ Its LLM-written inventory of every content word duplicated `extraction-style`'s
 ligatures (ﬁ ﬂ) count as zero. The word layer is now `wordlist.py` (v2: short words,
 range, inflection family, optional POS), the phrase layer `phrases.py` (2–4-word n-grams,
 lexical bundles), and its one unique function, the technical-term glossary, is Lens T
-(`extraction-style/references/lens-terminology.md`). `meta-review` and `meta-proofreading`
-still read old `_vocab.md` files.
+(`extraction-style/references/lens-terminology.md`). Since 2026-12-06 no shipped skill
+reads old `_vocab.md` files: `meta-review` 3.0.0 reads logic files only.
 
 From `metasci_writing/` (retired 2026-12-05):
 
@@ -52,6 +52,28 @@ for a single recommended revision; the two routes to it (in `meta-review` and
 `meta-rewriting-antiai`) were removed. The Codex overrides of `meta-review-council` and
 `meta-proofreading-phrasebank` moved with them to `legacy-skills/agent-overrides/codex/`;
 bringing either skill back means moving its override back to `agent-overrides/codex/` too.
+
+From `metasci_writing/` (retired 2026-12-06):
+
+| skill | status |
+|---|---|
+| `meta-proofreading` | retired — argument review and a principle-based sentence check moved into `skills/metasci_writing/meta-review` 3.0.0; matching wording to a corpus stays with `meta-styling` |
+
+`meta-review` took its outside-reader persona, the rule against drafting missing
+evidence, severity ranked before reviewer agreement, intent confirmed before review, and
+the argument checks distilled from its writing manual
+(`meta-review/references/argument_checks.md`). The manual's sentence-level chapters
+(`sentence_craft`, `clutter_redundancy`, `cohesion_flow`, `advanced_nns_issues`) were
+distilled into `meta-review/references/sentence_checks.md`, with the rules that
+`meta-rewriting/references/principles.md` had already dropped left out (a word-count
+limit on sentences, mechanical swaps of plain words for formal ones). Not carried over:
+sentence-level candidate generation with a judge (Agent J), reference existence checking
+(Agent B), the knowledge bank with web search (Agent E), session save, and
+`quantitative_integrity`.
+The full writing manual is here at `meta-proofreading/writing-manual/`; documents in
+`meta-writing/references/claude_writing_manual/` that cite it now give this path.
+`meta-proofreading-korean` is a separate skill and stays in `skills/`. It had no Codex
+override to move.
 
 From `research/`:
 

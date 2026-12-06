@@ -30,9 +30,9 @@ skills/
 │   ├── meta-rewriting-korean/
 │   ├── meta-rewriting-antiai/
 │   ├── meta-review/
+│   ├── meta-review-evidence/
 │   ├── meta-proofreading/
 │   ├── meta-proofreading-korean/
-│   ├── meta-proofreading-evidence/
 │   └── meta-figure-audit/
 ├── metasci_extraction/  # PDF → structured analysis layers, style transfer
 │   ├── extraction-knowledge/

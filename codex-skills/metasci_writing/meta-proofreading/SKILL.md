@@ -8,7 +8,7 @@ description: >
   Invoke only when the user names the panel: "메타 교정", "메타교정", "패널 교정",
   "리뷰어 교정", "다중 리뷰어 교정", "meta-proofreading", "panel proofreading".
   Plain "논문 교정" or "proofread" goes elsewhere — one paragraph to meta-rewriting,
-  wording attestation to meta-proofreading-evidence, style to meta-styling,
+  wording attestation to meta-review-evidence, style to meta-styling,
   AI traces to meta-rewriting-antiai, composition and order to meta-writing-mapping.
 ---
 

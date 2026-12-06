@@ -12,7 +12,7 @@ From `writing/` — the `metasci_*` packs replaced it:
 | `meta-writing` | superseded by `skills/metasci_writing/meta-writing` |
 | `meta-rewriting` | superseded by `skills/metasci_writing/meta-rewriting` |
 | `paper-proofreader` | superseded by `skills/metasci_writing/meta-proofreading` |
-| `paper-proofreader_evidence` | superseded by `skills/metasci_writing/meta-proofreading-evidence` |
+| `paper-proofreader_evidence` | superseded by `skills/metasci_writing/meta-review-evidence` |
 
 **Un-retired 2026-08-10** — `meta-review`, `meta-rewriting-antiai`, and
 `meta-rewriting-loop` moved back into `skills/metasci_writing/`. The shipped
@@ -42,7 +42,7 @@ From `metasci_writing/` (retired 2026-12-05):
 | `Meta_Introduction` | superseded by `meta-writing-mapping` (structure), `meta-writing` and `meta-writing-insight` (drafting) |
 | `meta-rewriting-loop` | superseded by `meta-rewriting`, `meta-review` and `meta-styling` |
 | `meta-review-council` | retired — three-model council (Claude, Codex, Gemini CLIs) |
-| `meta-proofreading-phrasebank` | retired — wording checks stay with `meta-proofreading-evidence` and `meta-styling` |
+| `meta-proofreading-phrasebank` | retired — wording checks stay with `meta-review-evidence` and `meta-styling` |
 
 The writing pack had grown to 17 skills. These four had no recorded use on the author's
 machine (Claude Code and Codex sessions, 2026-08-21 to 2026-12-05), and apart from
@@ -73,3 +73,7 @@ the manifest if it is not already listed.
 **Retired Hermes build** — `hermes-skills/` was the generated Hermes runtime set.
 Hermes is no longer used, so the build profile and installer step were removed.
 This copy is frozen and no longer tracks `skills/`.
+
+**Renamed 2026-12-06** — `meta-proofreading-evidence` is now
+`skills/metasci_writing/meta-review-evidence`. Only the name changed. The frozen
+Hermes copy keeps the old name, and so do the routes inside the other Hermes skills.

@@ -242,7 +242,7 @@ L1은 결정적이라 패널이 필요 없고, L1에서 걸린 문장은 L3 후�
 | 한국어 **단락 하나** 리뷰·리라이팅 (3안, 개인 문체 포함) | `meta-rewriting-korean` |
 | **한국어 원고 심의 교정** | **이 스킬** |
 | 영문 원고 심의 교정 | `meta-proofreading` |
-| 표현이 실제 논문에 쓰이는지 실증 | `meta-proofreading-evidence` |
+| 표현이 실제 논문에 쓰이는지 실증 | `meta-review-evidence` |
 
 `meta-rewriting-korean`의 C안과 겹치는 것처럼 보이지만 권위가 다르다. 그쪽의
 Blueprint는 **저자 본인의 발간물**에서 추출한 기술적 규범이고, 이 스킬은 **공표된

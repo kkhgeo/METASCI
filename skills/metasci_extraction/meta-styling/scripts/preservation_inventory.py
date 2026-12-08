@@ -171,9 +171,17 @@ def extract(text, style):
 
     if style == "author-year":
         for m in CITE.finditer(mask()):
+            prefix = ""
             if re.search(r"\b" + PARTICLE + r"\s+$", text[:m.start()]):
-                issues.append("possibly truncated multiword author near: " + snippet(m[0]))
-            author = re.sub(r"\s+", " ", m["author"].lower().replace("&", "and")).rstrip(".")
+                # "González Del Campo et al., 2021": a surname word before the particle
+                # makes the multiword author complete, so it joins the key. A particle
+                # with nothing before it ("Van Smith (2020)") stays ambiguous.
+                full = re.search(r"(" + NAME + r"\s+" + PARTICLE + r")\s+$", text[:m.start()])
+                if full:
+                    prefix = full[1] + " "
+                else:
+                    issues.append("possibly truncated multiword author near: " + snippet(m[0]))
+            author = re.sub(r"\s+", " ", (prefix + m["author"]).lower().replace("&", "and")).rstrip(".")
             for year in re.findall(YEAR, m["years"]):
                 counts[("citation", author + ":" + year)] += 1
             spans.append(m.span())

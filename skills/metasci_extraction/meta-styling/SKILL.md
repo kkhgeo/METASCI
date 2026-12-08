@@ -11,7 +11,7 @@ description: >-
   (meta-rewriting-antiai), or Korean prose (meta-rewriting-korean).
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion, Agent]
 metadata:
-  version: "5.1.0"
+  version: "5.2.1"
 ---
 
 # Meta-Styling
@@ -39,6 +39,7 @@ offered when the user asks for a comparison or when two supported choices genuin
 | Job | Skill |
 |---|---|
 | Build a style corpus from reference papers | `extraction-style` |
+| Count a corpus across its papers and write the section profiles | `extraction-style-synthesis` |
 | **Match a draft to an existing corpus** | **meta-styling (this skill)** |
 | Force a corpus onto a draft by brick assembly, without fit judgment (experimental, on request only) | `meta-styling-hardcore` |
 | Rewrite a paragraph on academic judgment alone, no corpus | `meta-rewriting` |
@@ -67,7 +68,12 @@ both are wanted, run meta-review first and style the accepted text here.
 ```text
 <corpus-root>/
 ├── index.md                    optional
-├── style_profile.md            optional cache; verify scope and provenance before reuse
+├── style_profile.md            optional; entry file of the synthesis layer when synthesis/ exists
+├── synthesis/                  optional; written by extraction-style-synthesis
+│   ├── synthesis.json          provenance; `synthesize.py --check` says fresh / stale
+│   ├── phrases.tsv words.tsv function-words.tsv frames.tsv frame-summary.tsv
+│   │   reporting-verbs.tsv measured.tsv papers.tsv notes.tsv
+│   └── profile/<S>.md          one per section: I M R RD D C
 └── papers/<slug>/
     ├── card.md                 selected findings and Red Flags
     ├── logic.md                paragraph functions, sentence roles, frames (§C–§F)
@@ -94,7 +100,17 @@ Use cached measurements only when the selected papers, target section, counting 
 and source versions match the current run. A recent modification date alone does not
 establish validity. Missing or incompatible caches do not block use of the corpus.
 
-3. **Optional**: a subset of paper slugs; a request for alternative versions.
+3. **Optional**: a subset of paper slugs; the target venue; a request for alternative
+   versions.
+
+**Which papers are used.** Counts and close reading are separate. With a fresh synthesis
+layer, wording evidence covers every paper of the corpus and is quoted as `k of n papers
+that have this section`. Structure is read closely in two or three papers, chosen by a
+stated rule: the user's choice, then the section profile's comparison papers for the
+target venue, then venue and section scheme (guide §1). A corpus of up to three papers is
+read whole. Without a synthesis layer the run uses the per-paper files of the papers it
+reads, and for a larger corpus says that its counts cover only those. A stale synthesis is
+not used and is never rebuilt here.
 
 Check the language of the extracted prose, not the raw file. English prose with Korean
 notes is in scope. Prose meant to stay Korean goes to `meta-rewriting-korean`.
@@ -107,10 +123,13 @@ decisions, gate results), `revision.txt` (manuscript prose only), and `inventory
 (Gate 1 output), plus `terms.txt` when the draft has technical terms. The guide has the
 details; the sequence is:
 
-1. Establish scope, corpus, N, and the user's rules; announce them (guide §1).
+1. Establish scope, corpus, target venue and the user's rules; check the synthesis layer;
+   choose the papers for close reading; announce all of it (guide §1).
 2. Tag the draft — paragraph functions, sentence roles, frame codes — and list its
    technical terms in `terms.txt`, **before** opening reference findings (§2).
-3. Read the pointed sections of each paper's `logic.md` and `style-vocab.md`, and query
+3. With a fresh synthesis, read `style_profile.md` and the section's
+   `synthesis/profile/<S>.md`, and query the corpus tables for counts. Then read the
+   pointed sections of each chosen paper's `logic.md` and `style-vocab.md`, and query
    `phrases.tsv` / `wordlist.tsv` / `glossary.md` for bundles, counts and the domain-term
    boundary; record observations with addresses (§3).
 4. Decide edit by edit: comparable function, applicable with existing content, within the
@@ -134,11 +153,24 @@ details; the sequence is:
   BLOCKED issue remains. Never relabel the script's output. Consolidating repeated
   references needs that authorization. Why: a measured run satisfied "Figure 2 → Fig. 2"
   by deleting the figure reference, and the wording check read clean.
+- **A wording edit has a kind, and each kind has its own test.** A *substitution*
+  replaces the draft's wording with another that does the same job: both variants are
+  looked up in the draft's section and compared with each other, not with the number of
+  papers. An *insertion* adds a word the draft does not have: frequency in the corpus is
+  never its reason, an inserted connective is proposed and not applied, an inserted hedge
+  or booster is never made. A *consistency* edit matches one of the draft's own wordings
+  to another: it is labelled as such and is not corpus evidence. Why: on the first real
+  run a `however` was inserted on the strength of "8 of 9 papers use however", and a
+  `compared with` was changed on a 2-of-5 venue count for the sake of matching another
+  paragraph.
+- **Venue-by-section counts come from the script.** `synthesize.py --lookup` prints the
+  papers per venue per section. A hand count over `sections/*.txt` is not used.
 - **Claim strength is substance.** Changing `proves` to `suggests`, or the reverse,
   changes the claim; it is not a style edit. The same holds for stance bundles: adding or
   removing `it is likely that` changes certainty.
 - **Domain words never travel.** A reference's topic-bound words, topic phrases and
-  glossary terms describe its subject, not its style. Never import them, and never swap
+  glossary terms describe its subject, not its style. A high paper count does not change
+  that: in a single-field corpus topic words occur in every paper. Never import them, and never swap
   the draft's own terms for near-synonyms.
 - **Nothing is invented.** Do not add a condition, mechanism, limitation, or decision to
   complete a reference's sentence chain. If it is needed and missing, say so outside the
@@ -146,8 +178,12 @@ details; the sequence is:
 - **Tag first, then compare.** Tagging a draft against a known target manufactures
   matches. Record whether isolation was by a separate worker context or by reading order.
   A follow-up on an already-compared draft is the one exception, and it is disclosed.
-- **Evidence has a scope.** Always report N and the papers used. With N≤2, applied
-  structural habits are labelled as choices observed in those papers, not as a norm. A
+- **Evidence has a scope.** Always report the papers read closely and the number of
+  papers the counts cover. Each applied edit states its support as `k of n`. Two thirds of
+  the section's papers or more is a habit of the corpus; between one third and two thirds
+  is a split and is settled by the target venue or the user, not by the reviser; below
+  that it is a choice of the papers that make it. With N≤2, applied structural habits are
+  labelled as choices observed in those papers, not as a norm. A
   measured zero is strong evidence of absence in the passage counted; a missing file or a
   failed search is not evidence. No metric bands and no hedge quotas.
 - **Frame codes are fixed; function labels are not.** One primary A–L code per sentence,
@@ -156,10 +192,11 @@ details; the sequence is:
 
 ## Output
 
-The report is written in the user's language and contains, in this order: N, papers,
-section mapping, and analysis method; the main edits with their evidence; the complete
-recommended revision (or the original, if nothing was warranted); unapplied choices and
-open questions; the two gate results and what was actually inspected. Preserved citations
+The report is written in the user's language and contains, in this order: the papers
+read closely and how they were chosen, the papers the counts cover, target venue, section
+mapping, and analysis method; the main edits with their kind and evidence; the complete
+recommended revision (or the original, if nothing was warranted); proposed insertions,
+which are not in the revision; unapplied choices and open questions; the two gate results and what was actually inspected. Preserved citations
 are not thereby verified against their sources.
 
 ## Gotchas
@@ -191,7 +228,10 @@ are not thereby verified against their sources.
 |---|---|
 | No corpus found | Ask for the path; explain that `extraction-style` builds one; never start it |
 | Several corpora found | List them and ask |
-| `style_profile.md` missing or stale | Normal; derive from cards and say so |
+| No synthesis layer | Normal; work from the per-paper files of the papers read. For a corpus of more than four papers, say that counts cover only those and that `extraction-style-synthesis` builds the layer |
+| Synthesis layer stale (`--check` exit 1) | Do not use its tables or profile; say so; work from the per-paper files. Never rebuild it here |
+| `synthesize.py` not found for the check | Compare `synthesis.json` → `papers` with the folders under `papers/`; if they differ, treat as stale |
+| Mixed-venue corpus, no target venue stated | Ask once; with "none", use corpus-wide counts and report venue splits as unapplied choices |
 | Draft's section absent from the corpus scheme | Use an explicitly documented fusion (`manifest.prep.detection_notes` or a source heading) and disclose it; otherwise omit section-dependent judgments |
 | `logic.md` missing for a paper | Use only lexical or absence observations actually supported by the remaining files; mark structural comparisons unassessed |
 | Draft very short | Still do the qualitative comparison; skip only measurements that need length |
@@ -211,18 +251,29 @@ are not thereby verified against their sources.
 
 ---
 
-**Version**: 5.1.0 (2026-11-25) — reads the extraction-style 3.1 count layers: lexical
+**Version**: 5.2.1 (2026-12-08) — from the first run on a real draft (SCI_high, a
+Results section for Science Advances): substitution, insertion and consistency edits are
+told apart and tested differently; venue-by-section counts come from `--lookup`; a
+*Proposed insertions* block joins the report.
+**5.2.0** (2026-12-08) — reads the corpus synthesis layer of
+`extraction-style-synthesis` first when it is fresh, so wording evidence covers every
+paper of a large corpus; close reading is limited to two or three papers chosen by a
+stated rule; target venue is an input; each edit reports its support as k of n.
+**Previous**: 5.1.0 (2026-11-25) — reads the extraction-style 3.1 count layers: lexical
 bundles from `phrases.tsv` become a comparison dimension weighed by Hyland function,
 `wordlist.tsv` supplies measured counts and the topic boundary, `glossary.md` and the
 draft's `terms.txt` feed a new term inventory in Gate 1; the boundary with meta-review is
 stated on both sides; dropped triggers restored.
-**Previous**: 5.0.0 (2026-09-14) — one diagnosis-led revision replaced the A/B/C
+**Earlier**: 5.0.0 (2026-09-14) — one diagnosis-led revision replaced the A/B/C
 candidates; confidence tiers, metric bands, and the stage-file contract retired; two
 preservation gates and evidence-scope reporting made mandatory.
-**Companions**: `references/revision_guide.md` 5.1.0, `references/frame-codes.md` 5.0.0,
+**Companions**: `references/revision_guide.md` 5.2.1, `references/frame-codes.md` 5.0.0,
 `scripts/preservation_inventory.py` 1.1.0, `scripts/quant_check.py` 1.2.0 (shared, unchanged).
-**Consumes**: `extraction-style` v3.x corpus; the count layers need 3.1.
-**Status**: not yet evaluated on a real user draft. The Gate 1 extractor was validated on
+**Consumes**: `extraction-style` v3.x corpus; the count layers need 3.1; optionally the
+synthesis layer of `extraction-style-synthesis` 1.x.
+**Status**: the synthesis path was run once end to end on a real draft under 5.2.0
+(three Results paragraphs, both gates PASS, every reported count reproduced with
+`--lookup`). The 5.2.1 rules that came out of that run have not themselves been run. The Gate 1 extractor was validated on
 the SCI_kkh corpus (both papers, nine section files: identical texts pass; a deleted panel
 range, citation, isotope identifier, and a changed value each fail); the 1.1.0 term
 inventory is covered by regression tests only. Inspect its keys for notation it has not

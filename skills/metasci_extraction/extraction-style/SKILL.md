@@ -223,7 +223,7 @@ with fewer, print the values and say so rather than calling them a band.
 ## Notes
 - Counting basis: `sections/*.txt` per paper (never body.txt — it includes the abstract).
 - Papers extracted under different skill versions are not comparable; record the version.
-- Nothing here is merged. Downstream applies 2-3 cards side by side.
+- Nothing here is merged. Downstream applies 2-3 cards side by side; `extraction-style-synthesis` adds a counted corpus layer in `synthesis/`.
 ```
 
 `scheme` is the section string from `manifest.prep.section_scheme` (`IMRC`, `IMRDC`…) and
@@ -236,8 +236,10 @@ none of it needs to reach the main conversation. Each subagent runs Stage 0 → 
 manifest for its own paper and returns only the manifest summary.
 
 Cards are per-paper and are never merged. Downstream applies two or three side by side and
-lays out candidates. For a deliberate corpus consensus — and only then — read
-`references/aggregate.md`.
+lays out candidates. A corpus of three or more papers can be counted across its papers
+and profiled by section with the separate `extraction-style-synthesis` skill, which reads
+these folders and changes nothing in them. This skill does not do that step and does not
+start it.
 
 ## Lens division of labor
 

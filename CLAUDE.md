@@ -32,11 +32,13 @@ skills/
 │   ├── meta-review/
 │   ├── meta-review-evidence/
 │   ├── meta-proofreading-korean/
-│   └── meta-figure-audit/
+│   ├── meta-figure-audit/
+│   └── meta-grilling/           # interview on research/writing logic → decision record + handoff; ui/ is vendored grill-with-ui (MIT)
 ├── metasci_extraction/  # PDF → structured analysis layers, style transfer
 │   ├── extraction-knowledge/
 │   ├── extraction-logic/
 │   ├── extraction-style/
+│   ├── extraction-style-synthesis/  # corpus of 3+ papers → counted cross-paper tables + section profiles (synthesis/, style_profile.md)
 │   ├── meta-styling/
 │   ├── meta-styling-hardcore/   # EXPERIMENTAL brick assembly: IDs in, script builds the text
 │   └── meta-styling-phrase/     # phrase-bank styling: sweep the built-in bank, script proves each replacement
@@ -105,6 +107,7 @@ extraction-knowledge  → WHAT knowledge is cited      (epistemic content)
 1. `extraction-knowledge` → extract cited knowledge
 2. `extraction-logic` → map argument structure + sentence frames
 3. `extraction-style` → build the style corpus (every word and phrase counted, lexical bundles, frames, style lexicon, Style Card; Lens T glossary on request)
+4. `extraction-style-synthesis` → once the corpus holds three or more papers: count it across papers by script and write one profile per section; `meta-styling` reads this layer first
 
 ### Academic writing
 1. `meta-writing` → draft sections using Knowledge + PDF + Web

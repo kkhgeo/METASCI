@@ -1,8 +1,8 @@
 # Style Revision Guide
 
-Guide version: 5.1.0 (2026-11-25).
+Guide version: 5.2.1 (2026-12-08).
 
-Paired entrypoint: `meta-styling` SKILL.md 5.1.0. Do not use this guide with the 4.1.1 entrypoint: its candidate, tier, band, and stage-file rules no longer apply.
+Paired entrypoint: `meta-styling` SKILL.md 5.2.1. Do not use this guide with the 4.1.1 entrypoint: its candidate, tier, band, and stage-file rules no longer apply.
 
 Apply useful features of the selected style corpus to an English draft while preserving its substance. Compare both wording and structure. A difference from a reference is an observation; decide whether it is relevant before turning it into an edit.
 
@@ -13,6 +13,29 @@ Use this guide for the revision workflow. Consult the frame taxonomy only when c
 Identify the requested draft, section, corpus, and scope from the user's files and conversation. Honor a selected paragraph, section, or subset of reference papers. Use neighboring prose to interpret the target without expanding the revision scope.
 
 The corpus is an existing input. Do not rebuild it as part of styling. Resolve a supplied corpus path first; otherwise look for a recognizable style corpus in the project. If several plausible corpora remain, ask which to use. If none is available, request its location. If the user has not built one, explain that `extraction-style` creates it from reference papers; do not silently substitute another collection or start extraction.
+
+### Which papers, and for what
+
+A corpus is used in two ways, and the papers used differ between them.
+
+- **Counts use every paper.** When the corpus has a fresh synthesis layer (below), wording evidence comes from all its papers at once: a phrase, a function word or a frame type is reported as `k of n papers that have this section`.
+- **Close reading uses two or three papers.** Structure, paragraph sequence and sentence-role chains are read in the papers themselves, and nobody reads seventeen. Choose them in this order and say which rule decided:
+  1. papers the user named;
+  2. the comparison papers the section profile lists for this section (`synthesis/profile/<S>.md` §7), taking the target venue's when a venue is known;
+  3. without a profile: papers from the target venue that have this section in the same form (a separate Discussion for a Discussion draft, a fused Results-and-discussion for a fused draft), most recent first;
+  4. with no venue and no profile: the papers whose section scheme matches the draft's, and say the choice was by scheme only.
+
+A corpus of three papers or fewer is read whole, as before.
+
+**Target venue.** Take it from the user's request or the manuscript's own notes. If the corpus mixes venues (`papers.tsv`, or the `index.md` paper table) and none is stated, ask once, offering "no particular venue". With no venue, corpus-wide counts are used and venue splits are reported as unapplied choices, never resolved silently.
+
+**Synthesis layer.** Look for `<corpus-root>/synthesis/synthesis.json`. If it exists, run
+
+```
+python "<extraction-style-synthesis skill-dir>/scripts/synthesize.py" "<corpus-root>" --check
+```
+
+`FRESH` (exit 0): use the layer as described in §3. `STALE` (exit 1): do not use the tables or the profile; say that the corpus has changed since the synthesis and that `extraction-style-synthesis` rebuilds it, then proceed on the per-paper files. `ABSENT`, or the script cannot be found: proceed on the per-paper files and, for a corpus of more than four papers, say that counts cover only the papers read. Never build or rebuild the synthesis as part of styling.
 
 ### Prepare the workspace before writing files
 
@@ -29,7 +52,8 @@ Check the extracted prose by reading it; use the helper's `profile` language res
 Use `review-notes.md` for a compact working record:
 
 - Draft source, target section, and included paragraphs; excluded material with source locations when available.
-- Corpus path, selected paper slugs, and the number of papers actually used.
+- Corpus path; the papers read closely (full slugs) and the rule that chose them; the number of papers the counts cover; the target venue, or "none stated".
+- Synthesis layer: fresh / stale / absent, with its build date and N.
 - Relevant author rules and any conflict with a corpus observation.
 - Material context limits, missing corpus files, and any section substitution.
 
@@ -43,7 +67,9 @@ Use this minimum skeleton; add rows as the review proceeds rather than creating 
 # Review notes
 run: <run-id>
 draft: <source path>; section: <section>; scope: <paragraphs>
-corpus: <path>; N: <papers used>; papers: <full slugs>
+corpus: <path>; venue: <target venue or none stated>
+counts: <n papers covered; synthesis fresh, built <date> / per-paper files only>
+close reading: <full slugs>; chosen by: <user / profile §7 / venue+scheme / scheme only>
 excluded: <material and source locations, or none>
 author rules: <applicable rules, or none>
 analysis: <independent context / isolation by ordering / informed follow-up>
@@ -105,6 +131,46 @@ The default is to tag the draft first. Record whether separation was by independ
 
 ## 3. Read relevant corpus evidence and compare
 
+### Start from the synthesis layer when it is fresh
+
+Read, in this order, and only the part for the draft's section `S` (`RD` when the draft is a fused Results-and-discussion; never mix `R` and `RD`):
+
+1. `style_profile.md`: corpus-wide habits, absences, venue splits, limits.
+2. `synthesis/profile/<S>.md`: architecture, frame families, wording, absences, splits, comparison papers. Treat every statement as a pointer to check, not as a rule to apply.
+3. The tables, filtered, when a decision needs a count the profile does not give:
+
+| Table | Question it answers |
+|---|---|
+| `phrases.tsv` | In how many papers does this wording occur in section `S` (`<S>_papers`), and in the target venue (`v:<venue>`)? Which non-topic bundles do a job the draft does with ad-hoc wording? |
+| `function-words.tsv` | Is this connective or modal used in section `S`, in how many papers, and where is it a measured zero (`zero_papers`)? |
+| `words.tsv` | Is this general academic word (`class = academic`) shared across papers in this section? |
+| `frames.tsv` | Every abstracted template of one frame code in section `S`, across papers, each with its `<paper> P#-S#`. |
+| `frame-summary.tsv` | How many papers use a frame family in section `S`, and the spread of its share. |
+| `reporting-verbs.tsv` | What each paper reserves a reporting verb for. |
+
+Then go to the two or three papers chosen for close reading, as described under the next heading, for structure and for the passage behind any template or count an edit depends on.
+
+Rules for evidence taken from the synthesis:
+
+- **Quote the count with its denominator**: `due to the: 9 of 17 in Results, 6 of 8 Science Advances`. The denominator is the papers that have the section.
+- **Dispersion is the argument.** Two thirds or more of the section's papers: a habit of the corpus, strong support for an edit that also passes §4. One third to two thirds: a split; an edit toward one side is an unapplied choice unless the target venue or the user settles it. Under one third: a choice of those papers, labelled as such.
+- **A venue split is settled by the target venue or not at all.**
+- **Counts for one venue in one section come from `--lookup`, not from a hand count.** The `v:<venue>` columns of the tables count papers over the whole body, not per section. For the papers on each side in section `S` and in the target venue, run
+
+  ```
+  python "<extraction-style-synthesis skill-dir>/scripts/synthesize.py" "<corpus-root>" --lookup "<word or phrase>" [--lookup "<the alternative>" ...]
+  ```
+
+  It prints each paper's count per section and, below, the papers per venue per section (`papers  Science Advances  ...  2/5`). Quote those rows. Do not open `sections/*.txt` to count by hand; a hand count has a different tokenizer and nobody can rerun it.
+- **A count never overrides §4.** A wording in 15 of 17 papers is still not applied where the draft's sentence does a different job.
+- **`topic = yes` and `class = other` rows are not style**, whatever their paper count. In a single-field corpus topic words reach every paper.
+- **A profile statement is used only after its row or address was opened.** Record the row (`phrases.tsv: <phrase>`) or the address in the notes.
+- **No rate is a target.** `measured.tsv` describes; it prescribes nothing.
+
+Without a fresh synthesis, everything below applies to the selected papers as before.
+
+### Read the selected papers
+
 For each selected paper, consult `manifest.json` (`prep.section_scheme`, `prep.detection_notes`, and extraction metadata) and `card.md` for an overview. Follow the section pointers below into `logic.md` and `style-vocab.md`. Inspect headings first if the extraction uses different numbering, then record the corresponding section; do not silently assume a missing heading means a missing feature.
 
 Use the corresponding `sections/*.txt` for lexical counts and their denominators. Use `body.txt` only to verify a quotation or recover its context: it includes abstract/front matter and is not a substitute for the section counting basis.
@@ -135,7 +201,27 @@ When manifest metadata documents a combined Results and Discussion section, use 
 
 If metadata is absent or unclear, inspect explicit source headings such as “Results and Discussion” and record that evidence. Do not infer fusion from prose content or the section code alone. If no explicit evidence establishes the mapping, omit judgments that require that section match. Missing data is not a measured zero.
 
-An `index.md` or `style_profile.md` may help locate relevant papers. Reuse summary measurements only when their source selection, section, counting basis, and version match the present task. No precomputed band is required.
+An `index.md` may help locate relevant papers. A `style_profile.md` with no `synthesis/synthesis.json` beside it is an older hand-built cache: reuse its statements only when its recorded paper selection, section, counting basis, and version match the present task. No precomputed band is required.
+
+### Three kinds of wording edit, and what each needs
+
+Before deciding (§4), say which kind of edit a wording change is. The evidence it needs differs.
+
+**Substitution: the draft's wording is replaced by another that does the same job** (`consequently` → `thus`, `compared with` → `compared to`). The question is which of the two the papers choose, so look both up and compare them with each other, in the draft's section:
+
+- Give both counts: `thus 5 of 9, consequently 1 of 9; Science Advances thus 4 of 5, consequently 0 of 5`.
+- The corpus variant is supported when at least three papers use it in the section and it is used by at least twice as many papers as the draft's variant. Papers that use neither are on neither side: `compared to` 5, `compared with` 0 is support, although 5 of 9 alone would read as a split.
+- With a target venue, the venue must not point the other way: if more of its papers use the draft's variant than the corpus variant, the edit is an unapplied choice.
+- When both variants are common (neither doubles the other), the draft's wording stands and the pair is reported as an unapplied choice.
+- The two must do the same job in the sentence. `most` and `the majority of` are not always the same strength; if they are not, it is not a substitution.
+
+**Insertion: a word the draft does not have is added** (a connective, a hedge, a booster, a stance adverb, a signpost). How often the papers use the word says the word belongs to the register. It does not say this sentence needs it, and it is never the reason for an insertion.
+
+- An inserted connective states a relation between two sentences; an inserted hedge or booster changes how sure the claim is. The second is a change of claim strength and is never made (the rule on claim strength).
+- An inserted connective is **not applied in the recommended revision**. It is listed under *Proposed insertions* with the exact sentence, the relation it would state, and what in the draft already expresses that relation, so that the author can accept it in one step.
+- The one exception is the user's own instruction to add connectives or signposts in this run. Then each insertion is applied, marked, and still listed.
+
+**Consistency inside the draft: one of the draft's own two wordings is made to match the other.** This is not corpus evidence and is not reported as such. Report it under its own label, with the draft location of the wording it was matched to. If the corpus also supports the chosen form as a substitution, say so; if it supports neither, the edit is the author's call and goes under unapplied choices.
 
 ### Compare structure and vocabulary
 
@@ -146,10 +232,10 @@ Use these dimensions when relevant; there is no requirement to fill an eight-row
 | Paragraph functions | Draft map; `logic.md` §C, inter-paragraph logic | Do comparable passages organize the same kind of material differently? |
 | Paragraph closers | `logic.md` §§C, F; retrieve the addressed last sentence from §E or section text | Would a reference's way of ending fit what this paragraph actually establishes? |
 | Sentence-role chains | Draft roles; `logic.md` §D, intra-paragraph logic | Can existing material be connected or ordered more effectively? |
-| Sentence frames | `logic.md` §E, catalog and source examples; §F, distributions and named `Z` shapes | Is a useful frame available for content already present in the draft? |
+| Sentence frames | `logic.md` §E, catalog and source examples; §F, distributions and named `Z` shapes; with a synthesis, `frames.tsv` filtered by section and code for the same frame type across all papers | Is a useful frame available for content already present in the draft? |
 | Gap presentation | `logic.md` §§E–F, C-family frames in Introduction/Discussion | Can the same actual gap be expressed in the reference's manner? |
 | Reporting verbs | Draft uses; the *Reporting verbs* subsection of `style-vocab.md` §C with its reserved-for table | Are prior findings, current observations, interpretations, and display references expressed appropriately? |
-| Lexical bundles | Draft multi-word sequences; the *Lexical bundles* subsection of `style-vocab.md` §C; `phrases.tsv` rows with `bundle = yes`, `topic = no`, by `function` | Does the reference use a recurrent bundle for a job the draft does with a different or ad-hoc wording (a transition, a framing, a resultative, a display reference)? |
+| Lexical bundles | Draft multi-word sequences; the *Lexical bundles* subsection of `style-vocab.md` §C; `phrases.tsv` rows with `bundle = yes`, `topic = no`, by `function`; with a synthesis, the corpus `phrases.tsv` by `<S>_papers` | Does the reference use a recurrent bundle for a job the draft does with a different or ad-hoc wording (a transition, a framing, a resultative, a display reference)? |
 | Other style vocabulary | The named subsections of `style-vocab.md` §C (hedges, boosters/stance, attitude markers, connectives, self-mention, general academic nouns, register habits, caption verbs); §D for cross-section observations | Does an alternative express the same relationship or stance in the selected style? |
 | Domain-term boundary | `glossary.md`; `wordlist.tsv` `class`; `phrases.tsv` `topic` | Is a proposed change touching subject vocabulary rather than style? If so, it is out of scope. |
 | Presence and absence | `card.md` Red Flags; `logic.md` §§C, F for structure; `style-vocab.md` §§C–D for lexical evidence; scoped draft observations in the notes | Is the difference relevant, and would changing it preserve the paragraph's function? |
@@ -178,7 +264,7 @@ For each relevant absence claim, record what was inspected and distinguish `not 
 
 Record a measured zero with the inspected section, text size, counting method, and matched forms. A verified zero across a substantial inspected passage is strong evidence of absence **in that passage**; an unread file, missing field, or failed search is not evidence of absence. Neither observation alone establishes an author-wide prohibition.
 
-Always report N and the selected papers. For N≤2, label applied structural habits as choices observed in those named papers, not as a general style norm. For larger corpora, identify the supporting papers and any material disagreement; do not label an item corpus-wide if some papers were not assessed for it. Paper count does not automatically turn a habit into a prohibition.
+Always report the papers read closely and the number of papers the counts cover. For N≤2, label applied structural habits as choices observed in those named papers, not as a general style norm. For larger corpora, give each applied edit its support as `k of n`, name any material disagreement, and do not label an item corpus-wide if some papers were not assessed for it: a structural habit seen in the two or three papers read closely is a habit of those papers unless the section profile gives its count across the corpus. Paper count does not automatically turn a habit into a prohibition.
 
 ## 4. Decide what to apply
 
@@ -191,6 +277,8 @@ For each useful difference, ask:
 Apply the feature only when all three answers are yes. Retain a difference when it follows from the draft's subject, purpose, evidence, or author preference. Mark it unresolved when the needed context is unavailable.
 
 Use the same decision process for vocabulary, frames, gap presentation, and paragraph structure. No comparison dimension is excluded from revision, and no measured absence bypasses the applicability check.
+
+Name the kind of each wording edit (substitution, insertion, or consistency inside the draft; §3) and apply that kind's test before the three questions above. An insertion does not reach the revision.
 
 Distinguish:
 
@@ -337,7 +425,7 @@ Then confirm that the selected style edits were actually realized and still fit 
 
 Write the explanation in the user's language. Give:
 
-1. A brief scope statement identifying N and the selected references, the section mapping, and the analysis method. For N≤2, explicitly label adopted structural habits as choices in those papers. State any context limitations or reference-informed follow-up.
+1. A brief scope statement: the papers read closely and how they were chosen, the number of papers the counts cover and whether a synthesis layer was used, the target venue, the section mapping, and the analysis method. For N≤2, explicitly label adopted structural habits as choices in those papers. State any context limitations or reference-informed follow-up.
 2. The important wording or structural differences and why the selected edits fit.
 3. The complete recommended revision, or the original if retained.
 4. Meaningful alternatives and deliberately unapplied differences. If none remain, say so briefly; do not invent an omitted feature to fill the record.
@@ -346,19 +434,23 @@ Write the explanation in the user's language. Give:
 Use this compact report skeleton. Headings may be translated or combined, but retain the scope, evidence qualification, complete prose, and gate results:
 
 ```markdown
-N: <n>; references: <full slugs>; section: <section>
+Counts: <n papers; synthesis built <date> / per-paper files only>; venue: <target or none stated>
+Close reading: <full slugs>; chosen by: <rule>; section: <section>
 Section mapping: <exact / explicitly documented fusion / unresolved>
 Analysis: <independent context / isolation by ordering / informed follow-up>
-Evidence scope: <for N≤2: structural habits are choices in these papers>
+Evidence scope: <for N≤2: structural habits are choices in these papers; otherwise: each edit carries k of n>
 
 ## Main edits
-<Important lexical and structural changes, with source evidence and reasons.>
+<Important lexical and structural changes, each with its kind and support. A substitution gives both variants' counts in the section and in the target venue. A structural edit gives k of n or the papers read. A consistency edit names the draft location it was matched to and is labelled as not corpus evidence.>
 
 ## Recommended revision
 <Complete manuscript prose, or the original if retained.>
 
+## Proposed insertions
+<Connectives or signposts the draft does not have, not applied: the exact sentence with the insertion, the relation it would state, where the draft already expresses it. Or “none”.>
+
 ## Unapplied choices and open questions
-<Material differences, alternatives, or a brief “none”.>
+<Material differences, alternatives, or a brief “none”. A structural habit that would need content the draft lacks is stated here as what is missing, first in the list when it concerns how a paragraph or section closes.>
 
 ## Preservation
 Mechanical: <PASS / FAIL / BLOCKED>; semantic: <PASS / FAIL / BLOCKED>.
@@ -377,7 +469,8 @@ File existence alone does not establish freshness. Before reusing a run, check t
 
 ---
 
-**Guide version:** 5.1.0 (2026-11-25) — count layers (`phrases.tsv`, `wordlist.tsv`, `glossary.md`) enter the comparison; lexical bundles become a comparison dimension; the term inventory joins Gate 1; `style-vocab.md` subsections are addressed by name.  
-**Previous:** 5.0.0 (2026-09-14).  
-**Paired SKILL.md:** meta-styling 5.1.0.  
+**Guide version:** 5.2.1 (2026-12-08) — after the first run on a real draft: counts for one venue in one section come from `synthesize.py --lookup`, never a hand count; a substitution is judged variant against variant; an insertion is never justified by frequency and is proposed, not applied; a consistency edit inside the draft is labelled as such.
+**5.2.0** (2026-12-08) — the corpus synthesis layer (`extraction-style-synthesis`) is read first when fresh; counts cover every paper and close reading two or three, chosen by a stated rule; target venue becomes an input; every edit reports its support as k of n.  
+**Previous:** 5.1.0 (2026-11-25) — count layers (`phrases.tsv`, `wordlist.tsv`, `glossary.md`) enter the comparison; lexical bundles become a comparison dimension; the term inventory joins Gate 1; `style-vocab.md` subsections are addressed by name.  
+**Paired SKILL.md:** meta-styling 5.2.1.  
 **Corpus contract:** extraction-style v3.x; the count layers need 3.1 (manifest schema 1.1.0). Verify actual headings and anchor format when reading older extractions.

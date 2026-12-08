@@ -7,15 +7,16 @@ A personal Claude Code skill collection in two domains: **academic research** (p
 Skills in use are organized into five packs under `skills/`:
 
 ```
-skills/                                                              30 skills
+skills/                                                              32 skills
 ├── persona/             virgil · beatrice · socrates · picasso · feynman-digest
 ├── metasci_writing/     meta-writing · meta-writing-insight · meta-writing-mapping · meta-writing-blog ·
 │                        meta-writing-korean · meta-rewriting-korean · meta-proofreading-korean ·
 │                        meta-rewriting · meta-rewriting-antiai · meta-review ·
-│                        meta-review-evidence · meta-figure-audit
+│                        meta-review-evidence · meta-figure-audit ·
+│                        meta-grilling
 ├── metasci_extraction/  extraction-knowledge · extraction-logic ·
-│                        extraction-style · meta-styling · meta-styling-hardcore ·
-│                        meta-styling-phrase
+│                        extraction-style · extraction-style-synthesis · meta-styling ·
+│                        meta-styling-hardcore · meta-styling-phrase
 ├── metasci_slide/       meta-slide-content · meta-slide-design
 └── metasci_workspace/   init-research-principles · init-writing-workspace · init-communication-rules ·
                          init-figure-rules · init-review-lessons
@@ -160,11 +161,13 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 | extraction-knowledge | Cited knowledge into 5 epistemological categories | `Knowledge_{topic}/` |
 | extraction-logic | Structure, argument logic, sentence frames | `Logic_{topic}/` |
 | extraction-style | Reference papers → style corpus: every word (`wordlist.tsv`) and recurrent 2–4-word phrase (`phrases.tsv`, lexical bundles) counted by script, sentence frames, measured style vocabulary, optional technical glossary, Style Card | `<corpus>/papers/<slug>/` |
+| extraction-style-synthesis | Existing style corpus (3+ papers) → cross-paper tables counted by script + per-section profiles + comparison papers | `synthesis/`, `style_profile.md` |
 
 ### Writing — produce prose that does not exist yet
 
 | Skill | Description | Output |
 |-------|-------------|--------|
+| meta-grilling | Interview the author about the logic of an idea, outline, paragraph, or manuscript; records decisions, never edits text. Optional local card UI (vendored grill-with-ui, MIT) | `Grilling_{topic}/decisions.md` + handoff doc |
 | meta-writing-mapping | Settle section/paragraph composition before any prose | `outline.md` |
 | meta-writing | Draft a section from own figures/tables/data + literature | English + Korean draft |
 | meta-writing-insight | Interview the author, author picks the argument frame, then draft (or rebuild an existing draft) with meta-writing | English + Korean draft, `insight/` |
@@ -352,7 +355,17 @@ the corpus; `meta-styling` applies it. They were split so that the rule
   technical terms (`glossary.md` + the draft's own list) before and after, then a
   sentence-by-sentence meaning check. Measured rates describe; they are never targets.
 
-Every report states N and the papers used; with N≤2 an applied structural habit is
+- **`extraction-style-synthesis`**: for a corpus of three or more papers. A script
+  counts the corpus across its papers (`synthesis/*.tsv`: in how many papers each
+  phrase, word, function word and frame type occurs, by section and venue; a fused
+  Results-and-discussion is kept apart from a pure Results), then one profile per
+  section is written from the tables and the papers' own analyses, with the papers to
+  read closely. Nothing is averaged and nothing under `papers/` is changed.
+  `meta-styling` reads this layer first when `synthesize.py --check` reports it fresh,
+  so wording evidence covers every paper while close reading stays at two or three.
+
+Every report states the papers read and the papers counted, and each edit its support
+as k of n; with N≤2 an applied structural habit is
 labelled a choice observed in those papers, not a norm. meta-review reads the same
 corpus's logic files to judge the argument and may propose changing a claim;
 meta-styling changes style only.
@@ -507,6 +520,7 @@ Research_{topic}/           # Agentic research output
   non-adjacent draft sentences or breaks the draft's order (`--impose` restores "impose
   first, report the damage"); frame words locked against swaps, fit re-measured after
   them; lost words by source sentence; Gate 1 on the cutter's `terms.txt` (`brickyard.py` 1.6.0)
+- extraction-style-synthesis 1.0.0: corpus-level layer for large corpora — `synthesize.py` recounts every 2–4-gram across papers (k of N by section and venue), sums words, counts stop-list words, parses every frame catalog; section profiles and `style_profile.md` on top. meta-styling 5.2.0 reads it first, takes a target venue, and reports each edit as k of n.
 - meta-styling-phrase 0.1.0: phrase-bank styling aimed at adoption — numbered bank rebuilt
   from `data/source/` (`build_bank.py`, substitution tables restored), four-group sweep of
   the whole bank in both directions, `verify.py` proves each borrowed chunk against the bank

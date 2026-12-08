@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extraction Style Synthesis"
+  short_description: "Synthesize an existing style corpus (extraction-style output, three or more papers) into a corpus-level layer that meta-styling can use directly: tables counted"
+  default_prompt: "Use $extraction-style-synthesis for this task."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta Prompt"
+  short_description: "개인 프롬프트 보관함"
+  default_prompt: "Use $meta-prompt for this task."

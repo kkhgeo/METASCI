@@ -7,7 +7,7 @@ A personal Claude Code skill collection in two domains: **academic research** (p
 Skills in use are organized into five packs under `skills/`:
 
 ```
-skills/                                                              32 skills
+skills/                                                              33 skills
 ├── persona/             virgil · beatrice · socrates · picasso · feynman-digest
 ├── metasci_writing/     meta-writing · meta-writing-insight · meta-writing-mapping · meta-writing-blog ·
 │                        meta-writing-korean · meta-rewriting-korean · meta-proofreading-korean ·
@@ -19,7 +19,7 @@ skills/                                                              32 skills
 │                        meta-styling-hardcore · meta-styling-phrase
 ├── metasci_slide/       meta-slide-content · meta-slide-design
 └── metasci_workspace/   init-research-principles · init-writing-workspace · init-communication-rules ·
-                         init-figure-rules · init-review-lessons
+                         init-figure-rules · init-review-lessons · meta-prompt
 
 codex-skills/            generated Codex build of the five packs above
 legacy-skills/           superseded — kept for reference, not loaded by the plugin
@@ -198,6 +198,8 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 | init-communication-rules | `AGENT_communication.md`: chatbot-tell removal for replies to the author | session start |
 | init-figure-rules | `AGENT_figures.md` + `figure_spec.yaml` + `figspec.py`: figures drawn from a pt/mm spec and audited against it | before figure work |
 | init-review-lessons | `AGENT_review_lessons.md` + `review_lessons/`: one lesson line per outside-AI review finding, one file per section | when a review comes in |
+
+Also in this pack: **meta-prompt**, a personal prompt vault. It stores a prompt verbatim as one file under `prompts/` with an `INDEX.md` line, lists and searches the stored prompts, and prints the chosen one in full without running it.
 
 File naming inside a workspace: `CLAUDE.md` and `AGENTS.md` are the fixed
 entry points the runtimes look for. Every other file the agent reads as
@@ -503,6 +505,9 @@ Research_{topic}/           # Agentic research output
 ## Version History
 
 ### Unreleased
+- Added meta-prompt (2026-12-09) to `metasci_workspace`: prompt vault with five stored
+  review prompts (slide copy, 8-gate check, Korean meta-narration, science-report
+  precision review, English academic style)
 - meta-review 3.0.0 (2026-12-06): split into an argument review and a separate sentence
   check. Argument: reference reviewers plus an outside reader; findings ranked by
   severity before agreement; one action per finding (Revise / Supply / Ask). Sentences:

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta Grilling"
+  short_description: "Grill the logic of a research idea, outline, paragraph, or manuscript"
+  default_prompt: "Use $meta-grilling for this task."

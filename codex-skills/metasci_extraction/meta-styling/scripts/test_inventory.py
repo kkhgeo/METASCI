@@ -88,6 +88,14 @@ class InventoryTests(unittest.TestCase):
     def test_partial_author_blocks(self):
         self.compare("Van Smith (2020) agreed.", "Smith (2020) agreed.", "author-year", 2)
 
+    def test_multiword_author_with_particle(self):
+        rows = self.compare("Impacts can prove significant (González Del Campo et al., 2021, pp. 6, 18).",
+                            "Impacts can prove significant (González Del Campo et al., 2021, pp. 6, 18).",
+                            "author-year")
+        self.assertEqual(self.items(rows, "citation"), {"gonzález del campo et al:2021"})
+        self.compare("This holds (González Del Campo et al., 2021).", "This holds (Campo et al., 2021).",
+                     "author-year", 1)
+
     def test_loose_year_is_a_number_with_note(self):
         rows = self.compare("Samples were collected in 2010 and 2011.", "Samples were collected in 2010 and 2011.",
                             "author-year")

@@ -1,5 +1,11 @@
 # Synthesis — Convergence / Divergence (small-N aware)
 
+> **Superseded for corpora of three or more papers (2026-12-08).** The
+> `extraction-style-synthesis` skill counts the corpus by script (`synthesis/*.tsv`) and
+> writes per-section profiles and `style_profile.md`. Use it instead of the manual
+> procedure below. This file is kept for the reasoning behind "never average" and for the
+> contract with `meta-styling`, both of which the new skill carries over.
+
 Goal: turn the per-paper Style Cards into one file a downstream styling/rewriting skill can
 use. The trap to avoid: with only **3-4 papers**, majority voting is meaningless — 3/4 vs 2/4
 cannot separate "norm" from "coincidence", and style references are usually hand-picked,

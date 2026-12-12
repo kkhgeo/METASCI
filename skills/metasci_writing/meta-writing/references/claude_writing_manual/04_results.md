@@ -1,5 +1,12 @@
 ﻿# Results, Figures & Tables
 
+> **Operational update (2026-12-12, meta-writing 1.4):** This file preserves source
+> guidance, including the blanket separation advice in `section-structure-28` below.
+> For current drafting, `../section_guides.md` §3 governs interpretation placement:
+> separate Results may include explanations, literature comparisons, alternative
+> accounts and limitations needed to understand or evaluate the finding. Follow the
+> agreed format, evidence and scope rather than treating the archived advice as a ban.
+
 Principles: **20** (12 from `bank/` + 8 re-mined) · Source: `Writing_Principles_Extraction/` (27 sources, 1,168 raw principles)
 
 > **Read `INDEX.md` before using this file.** Convergence measures *how often independent

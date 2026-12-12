@@ -140,9 +140,13 @@ particularly in [conditions where gap exists].
 ## 3. Results
 
 ### 목적
-데이터를 제시하고 선행연구와 비교
+연구 질문에 답하는 결과를 제시하고, 선택한 원고 형식 안에서 그 결과를 이해하고
+평가하는 데 필요한 설명을 함께 전개한다.
 
 ### 구조
+
+아래는 가능한 내용 묶음이며 고정된 세 단락이 아니다. 맵핑에서 정한 단락의 역할,
+해석의 목적·근거·범위를 먼저 따른다. 지도가 없으면 가용 자료와 원고 형식으로 판단한다.
 
 ```
 단락 1: 주요 결과 제시
@@ -156,22 +160,42 @@ particularly in [conditions where gap exists].
     가르는 파생량 1–2개와, 그것이 이 데이터에 대해 보여 주는 것. 가정은 인라인 표시
   - Knowledge: 필요할 때만
 
-단락 3: 선행연구와 비교  ← results_style: with-comparison 일 때만
-  - My Data vs Knowledge: 유사점과 차이점 (사실 대조까지만)
-  - 원인·메커니즘 해석은 넣지 않는다 → Discussion 소관
-  - Knowledge 카테고리: Empirical Precedents
+필요한 비교·해석: 해당 결과 묶음에 연결
+  - with-comparison: 선행연구와의 사실 비교
+  - with-interpretation: 결과의 의미, 가능한 기작, 대안 설명의 평가,
+    비교의 타당성과 해석상 한계를 근거에 맞게 전개
+  - Knowledge: 해당 비교·설명을 실제로 뒷받침하는 문헌
 ```
 
-> **results_style 분기**: `data-only`이면 단락 3을 생략하고 비교 문장 전체를 Discussion으로
-> 넘긴다. `with-comparison`(기본)이면 단락 3을 쓴다.
->
-> **Results에 들어갈 수 있는 해석과 없는 해석을 구분한다.**
-> - 들어간다: 내 데이터와 그 파생량이 **직접** 보여 주는 것. 예: "희석만 가정하면 S5에서
->   ~121 µg/L가 예상되나 측정값은 14 µg/L였다 — 희석만으로는 감소를 설명할 수 없다
->   [author judgement: SO4 treated as conservative]." 선행연구와 짧게 대조하는 문장도 된다.
-> - 넣되 표시한다: 문헌에 기댄 메커니즘을 짧게 언급할 때는 헤징하고 출처를 붙인다
->   ("consistent with sorption onto Fe oxyhydroxides (Chen et al., 2018)").
-> - Discussion으로 보낸다: 메커니즘의 본격 논증, 여러 문헌을 엮은 해석, 함의.
+### 해석의 배치와 범위
+
+- `data-only`는 결과와 필요한 읽기 안내를 보고하고, `with-comparison`은 선행연구와의
+  사실 비교까지 포함한다. `with-interpretation`이 기본이며 결과의 이해·평가에 필요한
+  설명을 허용한다. 사용자·투고처·합의한 지도에서 형식을 이미 정했다면 그대로 따른다.
+  어떤 모드에서도 비교 기준·지표의 뜻·필수 조건을 없애지 않는다.
+- **해석이라는 이유로 Results에서 배제하지 않는다.** 특정 결과와 직접 연결되는
+  의미 풀이, 기작 설명, 문헌 비교, 대안 설명 검토와 한계는 분리형 Results에도 쓸 수 있다.
+  논증 길이나 문헌 개수만으로 Discussion행을 결정하지 않는다.
+- **근거의 종류를 구분한다.** 이번 분석이 직접 검토한 과정, 문헌·이론이 뒷받침하는
+  가능성, 미검증 가설을 구분한다. 문헌상 가능한 기작을 이번 연구에서 입증한 것처럼
+  쓰지 않는다. 미검증 가설이 꼭 필요하면 그 이유와 검증되지 않은 범위를 밝힌다.
+  'may'를 붙이거나 Discussion으로 옮겨도 근거 부족은 해결되지 않는다.
+- **내용의 역할로 나눈다.** 개별 결과를 읽고 평가할 설명은 그 결과 가까이에 두고,
+  여러 결과의 종합, 연구 전체의 기여, 넓은 적용·정책 제언과 전체적인 한계는 별도
+  Discussion에서 확장하는 것을 기본으로 삼는다. 짧은 함의나 국소적인 한계를
+  Results에서 일괄 금지하지 않는다. 분야·원고 형식에 맞게 조정한다.
+- **이해의 연결을 보존한다.** 설명을 빼면 독자가 무엇을 스스로 추측해야 하는지 본다.
+  이미 확립한 근거를 받는 해석형 주제문도 가능하다. 매 단락에 '약한 토의' 한 문장이나
+  원인 후보를 의무적으로 붙이지 않는다. Discussion의 재언급은 새로운 종합·전개가
+  있을 때만 늘린다.
+- **맵핑을 근거 검증과 혼동하지 않는다.** 전달받은 배치 이유와 주장 범위를 유지하되
+  출처 확인에서 문제가 생기면 설명을 보완·축소하거나 보류하고 그 변경을 알린다.
+  코퍼스의 `R`이 실제 독립 Results인지 통합형인지 확인하며 출판된 사례 자체를
+  내 연구의 원인 설명이나 인과 추론의 근거로 삼지 않는다.
+
+이 기준은 `meta-writing-mapping` 2.8의 배치 원칙을 집필에 적용한 편집적 보완이다.
+맵핑 스킬이 함께 설치돼 있으면 [SCI_high 사례](../../meta-writing-mapping/references/results-interpretation-examples.md)를
+선택적으로 참고할 수 있다. 맵핑 스킬이나 SCI_high 코퍼스는 실행의 필수 의존성이 아니다.
 
 ### My Data → Knowledge 비교 패턴
 
@@ -191,8 +215,9 @@ the present study showed [different finding]."
 not been previously reported in [relevant domain/context]."
 ```
 
-> "Notably", "Surprisingly", "Interestingly" 같은 평가어는 Results에 쓰지 않는다.
-> 무엇이 주목할 만한지는 Discussion에서 근거와 함께 논한다.
+> "Notably", "Surprisingly", "Interestingly"만으로 결과를 평가하지 않는다.
+> 왜 중요한지 또는 무엇이 예상과 다른지를 구체적인 비교와 근거로 설명한다.
+> 이 설명이 해당 결과를 이해하는 데 필요하면 Results에도 둘 수 있다.
 
 ### 전환어
 
@@ -218,9 +243,9 @@ not been previously reported in [relevant domain/context]."
 
 ### Results 작성 규칙
 
-- **관찰한 것과, 내 데이터가 직접 보여 주는 것을 쓴다.** 파생 분석으로 경쟁 설명을 가를
-  수 있으면 그 결론까지 Results에 쓴다 (가정은 인라인 표시). 문헌 기반 메커니즘 논증은
-  Discussion 몫이다. 방법을 다시 설명하지 않는다.
+- **관찰·추론·설명을 구분해 연결한다.** 파생 분석으로 경쟁 설명을 가를 수 있으면
+  그 결론과 가정을 쓰고, 문헌 기반 설명도 위 배치 기준에 따라 포함한다. 결과 해석에
+  필요한 방법·가정은 짧게 안내하되 절차 전체를 반복하지 않는다.
 - **파생 수치와 요약 문장이 서로 맞아야 한다.** "감소의 대부분이 X–Y 구간에서 일어났다"
   같은 요약은 계산된 단계별 변화와 대조한 뒤 쓴다.
 - **표·그림에 이미 실린 값을 본문에서 되풀이하지 않는다.** 표 전체를 산문으로 재서술하는
@@ -240,7 +265,8 @@ not been previously reported in [relevant domain/context]."
 ## 4. Discussion
 
 ### 목적
-결과의 해석, 함의, 한계점, 향후 연구 방향 제시
+결과를 종합하여 연구 질문에 답하고 기여·함의·한계와 미해결 문제를 전개한다.
+Results에서 해석을 이미 했다면 무엇을 더 설명하거나 확장하는지 분명히 한다.
 
 ### 구조
 
@@ -300,8 +326,20 @@ not been previously reported in [relevant domain/context]."
   - 권함: "Our design provided sufficient power to detect [effect]."
 - **한계는 감추지 않되 방어와 함께 쓴다.** 한계를 스스로 열거하면 심사자에게 자각을 보이고,
   그 한계가 결론을 무너뜨리지 않는 이유를 밝힐 기회가 된다.
-- **모든 인과·기전 진술은 인용된 근거에 매핑되어야 한다.** 근거 없는 메커니즘을 만들어내지
-  말고 `[interpretation needed — no supporting source]`로 남긴다.
+- **인과·기전 진술은 해당 분석·문헌·이론적 전제에 연결한다.** 이 연구가 검토한 과정과
+  문헌에 기댄 가능성을 구분한다. 근거 없는 메커니즘을 만들어내지 말고
+  `[interpretation needed — no supporting source]`로 남긴다.
+
+### Results and Discussion 통합형
+
+별도 섹션 유형으로 다룬다. Results 지침과 Discussion 지침 중 해당 단락의 역할에
+필요한 기준을 함께 적용한다. `results_style`의 분리형 제한이나 두 섹션의 인용 개수를
+합산해 적용하지 않는다.
+
+결과 묶음마다 핵심 발견과 근거를 해석·비교에 연결하고, 필요한 곳에서 여러 결과를
+종합하거나 함의·한계를 전개한다. 결과 제시 → 근거 → 해석은 유용한 기본 흐름이지만,
+이미 확립한 결과를 받는 해석형 주제문도 가능하다. 모든 단락에 문헌·기작·함의를
+채우거나 별도 Discussion이 없다는 이유로 같은 해석을 반복하지 않는다.
 
 ---
 
@@ -332,8 +370,9 @@ not been previously reported in [relevant domain/context]."
 
 **3단계: 학술 문장 생성**
 ```
-Results용: 패턴 기술 + 선행연구 비교
-Discussion용: 패턴 해석 + 메커니즘 논의
+Results용: 패턴 기술 + 선택한 형식에 맞는 비교·해석 (§3 기준)
+Discussion용: 앞서 설명한 결과를 바탕으로 종합·확장·함의 전개
+통합 Results and Discussion용: 결과별 근거·해석·논의를 연결
 ```
 
 ### 그림 유형별 기술 패턴
@@ -472,7 +511,8 @@ values] in [different context]."
 - 약어 최소화 (첫 등장 시 풀어쓰기)
 - 구체적 수치 포함 (범위, 주요 값)
 - 과대 표현 금지 ("first ever", "groundbreaking" 등)
-- 평가적 진술 금지 ("Surprisingly, we observed…") — 판단은 Discussion 소관
+- 근거 없는 평가어를 피한다 ("Surprisingly, we observed…"). 필요한 해석과 의의는
+  본문이 뒷받침하는 범위에서 압축한다.
 - 첫 1-2문장은 인접 분야 밖 독자도 이해할 수 있어야 한다
 
 ---
@@ -531,8 +571,11 @@ values] in [different context]."
 
 - Introduction: 단락당 3-5개
 - Methods: 단락당 2-3개
-- Results: 단락당 0-2개. Results의 분량은 내 데이터 분석이 채운다. 서론용 배경 문헌(국가 통계, 일반 현황)을
-  Results에 넣지 않는다. 섹션 전체 `min_citations`는 Results에 적용하지 않는다
+- Results: 고정 할당량이나 상한을 두지 않는다. 필요한 비교·설명을 뒷받침하는 문헌만
+  인용한다. 배경 문헌도 해당 결과의 이해·평가에 필요한 경우에만 사용한다.
+  섹션 전체 `min_citations`는 Results에 적용하지 않는다.
+- Results and Discussion 통합형: 인용은 각 주장에 필요한 만큼 선택한다. Results와
+  Discussion의 개수를 더하지 않으며 섹션 전체 `min_citations`도 적용하지 않는다.
 - Discussion: 단락당 4-6개
 
 ### 시제 사용

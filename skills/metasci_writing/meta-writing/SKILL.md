@@ -4,7 +4,7 @@ description: >
   Draft a manuscript section that does not exist yet, from the user's own figures,
   tables, and data together with prior-literature sources. Use when the user asks
   for a section to be written ("글쓰기", "섹션 작성", "Results 써줘",
-  "Discussion 작성", "선행연구 정리"), or for a figure or table to be turned into
+  "Discussion 작성", "Results and Discussion 작성", "선행연구 정리"), or for a figure or table to be turned into
   prose ("이 그림 기반으로 써줘", "Figure 해석해줘").
   Not for text that already exists — rewriting a paragraph goes to meta-rewriting,
   argument review against reference papers and a sentence check to meta-review,
@@ -55,10 +55,12 @@ After parsing, confirm with the user before proceeding.
 ```xml
 <task_spec>
 Core topic: [topic]
-Section: [Introduction/Methods/Results/Discussion]
+Section: [Introduction/Methods/Results/Results and Discussion/Discussion]
 Scope: [full section/specific part]
 Focus: [perspective/objective]
 Core message: [the single central claim this text must land — one sentence]
+Mapping handoff: [available paragraph roles, interpretation purposes, supporting evidence,
+  claim limits, and planned Discussion extensions; or "not provided"]
 Target reader: [specialist / adjacent-field / general — default: adjacent-field]
 Request type: [topic/figure/table]
 
@@ -73,24 +75,30 @@ Knowledge Sources:
   web_search: [allowed/not allowed]
 
 Settings:
-  min_citations: [distinct sources across the whole section, default 5; not applied to Results]
+  min_citations: [distinct sources across the whole section, default 5; not applied to Results or combined Results and Discussion]
   paragraphs: [1-3, default 2]
   words_per_paragraph: [150-250]
   citation_style: APA 7
   language: [bilingual/english]
-  results_style: [data-only / with-comparison, default with-comparison]
+  results_style: [data-only / with-comparison / with-interpretation, default with-interpretation; for separate Results only]
 </task_spec>
+```
 
 > `Core message` is the organizing constraint for the whole draft: every paragraph must
 > advance it, and anything that does not is cut in Phase 3.5. If the user did not supply
 > one, derive a candidate from the sources and confirm it before writing.
-> `Target reader` sets how much jargon is unpacked. `results_style: data-only` moves all
-> comparison sentences out of Results and into Discussion.
+> `Target reader` sets how much jargon is unpacked. Respect an existing mapping handoff
+> and the user's chosen Results format without reconfirming settled decisions.
+> `data-only` reports findings and necessary orientation; `with-comparison` also allows
+> factual comparisons with prior work; `with-interpretation` additionally allows
+> evidence-supported explanation needed to understand or evaluate the findings.
+> None requires a fixed number of interpretive sentences or a closing interpretation.
+> Combined Results and Discussion is a separate section type, not a results_style option.
 > `min_citations` counts **distinct sources across the section**. Citations *per paragraph*
-> vary by section and are set in one place only — `section_guides.md` §공통 주의사항 §인용 밀도
-> (Introduction 3-5, Methods 2-3, Results 0-2, Discussion 4-6). Use that table, not a
-> single global number. In Results the space goes to analysing My Data, not to citations.
-```
+> vary by section and are set in one place only — `section_guides.md` §공통 주의사항 §인용 밀도.
+> Use that table, not a single global number. Results and combined Results and Discussion
+> have no citation quota or cap: cite the support each comparison or explanation needs,
+> without adding citations or commentary merely to reach a count.
 
 ### Section Reference
 
@@ -98,7 +106,8 @@ Settings:
 |---------|---------|-------------|----------------|
 | Introduction | Background, prior research, gap, objectives | Minimal | Primary (synthesis of prior research) |
 | Methods | Methods, techniques, samples | Sample/instrument information | Methodology references/citations |
-| Results | Data presentation, comparison | **Primary** (subject of description) | Comparison target |
+| Results | Findings and their supported interpretation, within the chosen format | **Primary** (subject of description and interpretation) | Comparison and explanatory support when needed |
+| Results and Discussion | Findings connected to interpretation, synthesis and implications | **Primary** (evidence for the argument) | Support for explanation, comparison and wider context |
 | Discussion | Interpretation, implications, limitations | **Primary** (subject of interpretation) | Basis for interpretation |
 
 ---
@@ -151,10 +160,10 @@ sequentially.
 
 | Gap Type | Judgment Criteria | Response |
 |----------|------------------|----------|
-| Insufficient citations | Below minimum citation count (not checked for Results) | Additional PDF/Web search |
+| Insufficient citations | Below minimum citation count (not checked for Results or combined Results and Discussion) | Additional PDF/Web search |
 | Insufficient comparison data | No prior studies matching My Data patterns | Web search |
 | Insufficient recent research | No studies after 2023 | Web search |
-| Insufficient interpretation basis | No theories/mechanisms to cite in Discussion | PDF/Web search |
+| Insufficient interpretation basis | A planned explanation in Results, combined Results and Discussion, or Discussion lacks necessary support | Identify the missing support; consult sources or narrow/defer the explanation |
 
 ---
 
@@ -175,15 +184,22 @@ reference here. Open `INDEX.md` when unsure which file covers a topic. When the 
 why a rule holds, or needs a source to give a supervisor or reviewer, quote the principle's
 own citation.
 
+For combined Results and Discussion, read the combined-section guidance in
+`section_guides.md` and the relevant Results and Discussion manual blocks. For
+interpretation placement and evidence-calibrated claim strength, the current
+`section_guides.md` §3 takes precedence over older blanket separation or fixed-strength
+advice in the source manual and its diagnostic notes. Preserve source quotations as
+historical guidance; do not apply them as universal prohibitions.
+
 Three questions the corpus leaves open — **abstract length, title length, abstract voice** —
 are settled by the target journal rather than by evidence. On reaching one, read
 `claude_writing_manual/DECISIONS.md`, put both positions to the user with their sources,
 and ask which applies. Record the answer in the draft.
 
-Two further questions are already settled; offer them as decided, not as options. First
-person carries decisions, interpretations, and arguments. Claim strength sits mid-range
-("suggests", "indicates"). `claude_writing_manual/DIAGNOSTIC-MAP.md` records the reasoning,
-and is what to consult when the manual and another reference here appear to disagree.
+First person may carry decisions, interpretations, and arguments. Match claim strength
+to the particular evidence and study design; do not impose mid-range verbs on every
+claim. `claude_writing_manual/DIAGNOSTIC-MAP.md` records the historical decisions and
+the current precedence for Results interpretation.
 
 ### Core Rules
 
@@ -192,7 +208,7 @@ and is what to consult when the manual and another reference here appear to disa
 - Knowledge Sources must always be cited in (Author, Year) format.
 - When mixing My Data and Knowledge in a single sentence, clearly indicate which is original research and which is prior literature.
 
-**Derived Analysis Rule (Results, Discussion, figure/table requests):**
+**Derived Analysis Rule (Results, combined Results and Discussion, Discussion, figure/table requests):**
 - Description is not enough. Before drafting, run writing_template §3-2: list the
   explanations the data must choose between and compute the quantities that separate
   them, following `references/data_analysis.md`.
@@ -201,15 +217,20 @@ and is what to consult when the manual and another reference here appear to disa
 - State each derived result's assumption inline, for example
   `[author judgement: SO4 treated as conservative]`. Where the data cannot separate two
   explanations, say so. That is a result.
-- What the derived quantities show about this data set belongs in Results. The
-  literature-based argument for why belongs in Discussion.
+- What the derived quantities show about this data set belongs with the finding.
+  Evidence-supported explanations, including literature-based mechanisms, may also
+  belong in Results when needed to understand or evaluate that finding. Use
+  `section_guides.md` §3 for placement, evidence and scope; reserve broader synthesis
+  and extensions for Discussion when separate. Do not invent a mechanism merely to
+  give a derived result an interpretation.
 
 **Paragraph Writing Rules:**
 1. Topic sentence: Begin with the central claim
 2. Evidence: Cite Knowledge Sources at the density set for this section in
    `section_guides.md` §인용 밀도
 3. Transitions: Connect to the previous paragraph's last idea
-4. Concluding sentence: State implications or connect to the next paragraph
+4. Concluding sentence: Add an implication or transition only if it contributes needed
+   meaning; do not force a closing interpretation or repeat a completed finding
 5. Source diversity: Mix different source types when possible
 6. One idea per sentence: Split sentences that carry two independent claims
 7. Density: Every sentence must earn its place. Cut wording that adds no information
@@ -247,13 +268,17 @@ about to be deleted is wasted effort.
 
 - [ ] **Core message test** — does every paragraph advance the `Core message`? Name the
       contribution of each paragraph in one clause. A paragraph with no answer gets cut.
+- [ ] **Interpretation placement** — retain explanations needed to understand or
+      evaluate a finding, consistent with the chosen format and mapping handoff. Check
+      their evidence and scope; do not remove them simply because the heading is Results.
+      Where Discussion repeats an explanation, identify what new synthesis it adds.
 - [ ] **Deletion test** — remove each paragraph in turn. If nothing downstream breaks and
       no information is lost, delete it permanently.
 - [ ] **Order** — do the paragraphs follow the order set in `writing_template.md` §5-3?
       Do Results and Discussion follow the same sequence as Methods?
 - [ ] **Coverage** — is any claim in the section left unsupported, and is any collected
       source left unused for no reason?
-- [ ] **Analysis depth** (Results, Discussion, figure/table requests) — does the draft
+- [ ] **Analysis depth** (Results, combined Results and Discussion, Discussion, figure/table requests) — does the draft
       use at least one derived quantity to separate competing explanations, or say
       that the data cannot? Is any Results citation there only to reach a count?
 
@@ -354,10 +379,15 @@ that each check was verified against rather than asserting quality in the abstra
   as if the original had been read.
 
 ### Interpretation Boundary
-- Map every causal or mechanistic statement to a specific Knowledge claim. An explanation
-  with no source behind it belongs to the author, not to the draft.
+- Map every causal or mechanistic statement to the study analysis, inspected literature,
+  or explicit theoretical assumptions that support it. Distinguish a mechanism tested
+  here from a literature-supported possibility and an untested author hypothesis.
+  A literature citation alone does not establish the mechanism in this study.
+- An untested hypothesis may be identified as such when needed for the argument and
+  grounded in a stated rationale. A hedge alone does not supply that rationale.
 - Where an interpretation is needed and no source covers it, write
-  `[interpretation needed — no supporting source]` and let the author supply it.
+  `[interpretation needed — no supporting source]` and identify the needed evidence.
+  Moving an unsupported explanation to Discussion does not resolve the problem.
 
 ### Quality Standards
 - Spread the section's support across several sources rather than leaning on one
@@ -388,7 +418,7 @@ the numbers themselves.
 | `references/data_analysis.md` | Loop 3 §3-2 — Results, Discussion, figure/table requests | Competing-explanation procedure, menu of derived quantities with the assumption each needs, where derived results go |
 | `scripts/derive.py` | Loop 3 §3-2 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
 | `references/parallel-processing.md` | Loop 1 counts 3+ Knowledge files, 2+ PDFs, or figures and tables both | Dispatch thresholds, subagent prompts, merge rule |
-| `references/section_guides.md` | Phase 3, 3.5 — per section | **How** to write it: structure, transitions, worked phrasing, tense table, voice policy, reporting verbs, citation density, expressions to avoid. Covers Introduction, Methods, Results, Discussion, Abstract, Conclusion, and figure/table interpretation |
+| `references/section_guides.md` | Phase 3, 3.5 — per section | **How** to write it: structure, interpretation placement, transitions, worked phrasing, tense table, voice policy, reporting verbs, citation density, expressions to avoid. Covers Introduction, Methods, Results, combined Results and Discussion, Discussion, Abstract, Conclusion, and figure/table interpretation |
 | `references/citation-and-verification.md` | Phase 4 | APA 7 required fields, in-text forms per source type, Step 3 fidelity procedure, report template, post-verification correction rules |
 | `references/claude_writing_manual/` | Phase 3 — per section, `00_universal.md` + the section file | **What must be in it**: required elements, anti-patterns, and a verbatim source quote behind each. `DECISIONS.md` for the three journal-bound questions; `DIAGNOSTIC-MAP.md` when references appear to disagree |
 
@@ -401,4 +431,5 @@ the field, restating the abstract, chaining objectives together — are in the m
 
 ---
 
-**Version**: 1.3.0
+**Version**: 1.4.0 (2026-12-12) — Results interpretation follows the finding's role,
+evidence and scope; mapping handoff and combined Results and Discussion are explicit.

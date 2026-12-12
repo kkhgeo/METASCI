@@ -8,7 +8,7 @@ description: >
   For prose drafting, rewriting, or sentence correction, use the corresponding
   writing skill.
 metadata:
-  version: "2.7.0"
+  version: "2.8.0"
 ---
 
 # 글의 지도 그리기
@@ -34,6 +34,8 @@ metadata:
 - 지도 작성·수정·저장: [지도 형식과 예시](references/map-format.md)를 읽는다.
 - 구성 판단: [섹션별 기준](references/section-checklists.md)의 적용 원칙,
   독자·리뷰어 관점의 공통 점검과 해당 섹션을 읽는다. 전체 원고라면 관련 섹션들을 함께 본다.
+  Results의 해석 배치는 해당 기준의 'Results와 Discussion 사이의 배치'를 따른다.
+  섹션 이름만으로 해석을 옮기거나 삭제하지 않는다.
 - 전체 구성이나 여러 섹션에 걸친 주장·배치 변경을 다룰 때:
   [정합성 기준](references/structural-integrity.md)을 읽는다.
   한 섹션 내부의 구성만 요청하면 기본적으로 읽지 않는다.
@@ -106,4 +108,7 @@ metadata:
 근거 미확인은 확인하거나 주장 범위·배치를 조정하기 전까지 확정으로 처리하지 않는다.
 
 집필로 이어갈 때는 해당 범위의 지도와 남은 확인 사항·집필 주의사항을 전달한다.
+Results에 해석을 두기로 했다면 어느 결과를 이해·평가하는 데 필요한지, 그 근거와
+주장 범위, Discussion에서 추가로 전개할 내용을 해당 단락 설명에 남겨 함께 전달한다.
+집필·리뷰 단계에서 재검토할 때도 섹션 이름만이 아니라 이 배치 이유와 근거를 대조하도록 한다.
 이는 인계 자료이며 다른 스킬이 자동으로 읽거나 단계를 생략한다는 뜻은 아니다.

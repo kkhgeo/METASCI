@@ -30,6 +30,10 @@ Outside this pass:
 
 An edit changes how a sentence says something and never what it says.
 
+Interpretation in Results is not a wording defect. Do not delete, relocate or weaken
+an explanation merely because of the section heading. Its placement, evidence and
+claim strength belong to the argument review, including any supplied mapping context.
+
 - **May:** reword, reorder within a sentence, split one sentence or join two, attach a
   noun to a bare "this" when only one referent is possible, bring two names to one where
   the draft itself shows they are the same thing (§5.1), correct grammar.

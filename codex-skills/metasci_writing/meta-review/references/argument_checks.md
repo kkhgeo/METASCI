@@ -87,8 +87,10 @@ levels are defensible.
 - **Each step follows from the one before.** Where the reader needs something not yet
   given (a term defined later, a result reported later), the order is broken. Major.
 - **Obligatory moves present.** §4 marks them per section.
-- **Content in the right section.** Method detail in Discussion, findings in the
-  Introduction, interpretation in Results. Major when it displaces the section's own work.
+- **Content serves this section's job.** Judge its role in the agreed manuscript format,
+  not a label-based ban on interpretation in Results. A placement finding must identify
+  what work is displaced, duplicated or made harder to follow, and why moving the content
+  helps without removing a necessary link. Apply the Results criteria in §4.
 - **Nothing the question does not need.** A result, comparison or background passage
   that the stated question does not require dilutes the argument. Minor; name what could
   move or go.
@@ -144,25 +146,56 @@ absence; never draft one.
 
 ### Results (Brett 1994)
 
-Cycle per finding: orient the reader → present the finding → comment on its significance
-within the data.
+A useful cycle is orientation → finding and evidence → explanation needed to understand
+or evaluate it. This is not a mandatory paragraph template or closing-comment requirement;
+an interpretive topic sentence can also introduce evidence or build on a prior finding.
 
 - Are findings ordered by importance or by an analytical logic, not by collection order?
 - Does each paragraph carry one finding or one coherent group?
 - Is a pattern reported, or are numbers narrated one by one with no pattern stated?
 - Does the text say what the figure cannot, in place of repeating it?
-- Is there interpretation that belongs in Discussion, or a causal claim the presented
-  data do not carry?
+- Does an explanation help the reader understand or evaluate a specific finding? A
+  separate Results section may include mechanisms, literature comparisons, alternative
+  explanations and local limitations. Do not flag their presence alone.
+- Does it respect the chosen format (results-only, with factual comparison, with
+  interpretation) and any supplied mapping rationale? Infer from the actual request
+  and manuscript, not the word Results alone. If the format is unstated, judge function
+  and support; ask only when the choice materially changes the review.
+- Is the explanation tested by this study, supported as a possibility by literature or
+  theory, or an untested hypothesis? A literature-supported mechanism is not automatically
+  established here. A hedge alone does not fix missing support, and moving an unsupported
+  explanation to Discussion does not supply it. Unread cited support remains unverified,
+  not proved absent.
+- Is the claim's scope and certainty proportionate to that support? Check both overreach
+  and excessive hedging; no list of verbs sets the right strength for every claim.
+- Would removing the interpretation leave a necessary comparison, inference or
+  qualification for the reader to reconstruct? Missing explanatory links are findings
+  when they obstruct the argument, not an instruction to add a mechanism to every paragraph.
+- Does the passage extend from a local result to whole-study synthesis or broader
+  applications? Such extensions often belong in Discussion, but a brief implication
+  needed to understand the finding may stay. Judge the actual manuscript and venue.
 - Does each quantitative claim come with its uncertainty and its comparison group? A
   claim without them cannot be evaluated.
 
+For a proposed move or removal, name the passage's function, the evidence/scope issue
+or duplication, and how the reader's understanding survives the change. If Discussion
+was not supplied, do not assert that the passage is duplicated there. A mapping choice
+does not exempt a claim from review, but revising it requires a substantive reason.
+
+Reference logic files can establish how a paper is organized; they do not establish
+the user's mechanism or validate the reference's causal inference. Check whether the
+reference really has separate Results and Discussion: a corpus `R` label may be fused.
+Comparable moves from a fused section are usable with that distinction stated.
+
 ### Results and Discussion (combined)
 
-Cycle per major finding: present → interpret → compare with prior work → state what it adds.
+Connect evidence and interpretation for each major finding, then compare, synthesize
+or discuss implications as the paragraph's job requires. This is not a four-move quota.
 
-- Is each finding presented with data before it is interpreted?
-- Is each interpretation tied to the data just presented?
-- Does the cycle close by saying what the finding adds, in a sentence of its own?
+- Does each interpretation have identifiable supporting data in this paragraph or
+  the supplied preceding context?
+- Is the link from those data to the interpretation explicit and proportionate?
+- Is what the finding adds clear without a compulsory separate closing sentence?
 - Does the sequence of findings follow an argument?
 - Is there a data statement with no analytical follow-through, or a speculative claim
   beyond the data?
@@ -176,6 +209,9 @@ three in bold are obligatory and usually cycle together.
 - Does it open on the key finding, interpreted, not on a restatement of the purpose?
 - Are results interpreted, or repeated? "X was 40% higher" is Results. Discussion says
   what explains it.
+- If Results already explains the finding, does Discussion develop a synthesis,
+  comparison or broader implication rather than repeat the same explanation? This
+  division is contextual; interpretation is not exclusive to Discussion.
 - Is the interpretive logic spelled out, and are causal claims within what the design
   supports?
 - Is comparison with prior work specific (named studies, what they found, how this

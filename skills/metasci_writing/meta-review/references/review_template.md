@@ -14,9 +14,15 @@ report.
    (`P2-S3`) for internal use.
 2. **Fix the section.** Stated by the user, or read from a heading. Otherwise ask. A
    combined "Results and Discussion" is its own section type.
+   Record `interpretation_context`: the chosen Results format and any supplied mapping
+   handoff (paragraph role, purpose of its interpretation, supporting evidence, scope,
+   and planned Discussion extensions). Use existing decisions without another approval
+   step. If absent, record "not provided — assess function and support without assuming
+   a results-only format". Include this concise context in all reviewer prompts.
 3. **Find the logic files** in the order SKILL.md gives. Record which form each paper
    uses and which heading of its logic file covers the draft's section. A paper that
    fuses sections (for example "Results and discussion") is matched to that fused section.
+   Label that match explicitly; a corpus R label alone does not show separate Results.
 4. **Note what else is available.** If the rest of the manuscript or a counterpart
    section was given, the checks between sections (`argument_checks.md` §5) can run.
    Otherwise they are recorded as not run.
@@ -56,6 +62,8 @@ available, play the reviewers in turn and keep the reports separate.
 - the evidence given for each claim, and whether the link from evidence to claim is
   stated
 - the strength of each claim as written (shown, suggested, possible)
+- for an interpretation, the finding it explains or evaluates and its relationship to
+  the supplied mapping purpose; the mapping is intent, not verified support
 
 Finish this map before reading the logic file. It is part of the report.
 
@@ -109,6 +117,7 @@ Read first:
 
 Section: {section}
 Reference paper: {slug}
+Results format and mapping handoff: {interpretation_context}
 Logic file: {logic_file_path}   (matching part: {matching_heading})
 Counterpart section: {counterpart_text or "not provided — report §5 checks as not run"}
 
@@ -143,6 +152,13 @@ whether the argument is portable:
   right kind and amount for how strongly the claim is put?
 - Does each paragraph do what its intent line says?
 
+A Results heading does not prohibit explanation. Mechanisms, comparisons, alternative
+accounts and local limitations can be needed to understand or evaluate a finding.
+Judge their role, support and scope against the supplied format and mapping context.
+Flag a missing explanatory link when it obstructs understanding, but do not demand
+an interpretation in every paragraph. Moving a claim to Discussion does not fix
+missing support. A mapping decision is not proof of the claim.
+
 You do not review wording, sentence length, voice, tense, register or term choice. If a
 sentence is clumsy and you still followed the argument, it is not a finding.
 
@@ -161,6 +177,7 @@ be done depends on the author's answer. One finding has one fix kind.
 Section: {section}
 Intent, one line per paragraph ({confirmed by the author | as read, not confirmed}):
 {confirmed_intent}
+Results format and mapping handoff: {interpretation_context}
 
 Draft, paragraphs and sentences numbered:
 {draft_text}
@@ -226,6 +243,9 @@ Read first:
   {skill_path}/references/sentence_checks.md   all of it
 
 Section: {section}
+Results format and mapping handoff: {interpretation_context}
+This context does not authorize content changes: do not delete or relocate an
+interpretation as sentence polish. Substantive concerns go to the argument review.
 
 Draft, paragraphs and sentences numbered:
 {draft_text}
@@ -295,6 +315,13 @@ One or two sentences: how the prose reads, and what recurs.
 3. **Check each finding against the scope.** Drop any that is about wording, rhythm,
    voice, tense, register or term choice, and count the drops in `synthesis.md`. Wording
    is the sentence reviewer's; it does not enter this list.
+   Also drop a placement finding based only on the presence of interpretation in
+   Results, the number of explanatory sentences/citations, or a fused reference's
+   section label. A real finding must identify a reader consequence, a format conflict,
+   an evidence/scope problem or demonstrated duplication. Check proposed moves against
+   the mapping rationale and preserve necessary explanatory links. Do not declare
+   duplication with an unavailable Discussion. Record substantive changes to the
+   agreed placement and their reasons in the argument change log.
 4. **Settle conflicts.** When reviewers disagree on whether something is a problem, or
    propose opposite fixes or different fix kinds, record both positions and the reason
    they differ. For one problem with different fix kinds, choose one: Ask if the action
@@ -395,6 +422,7 @@ file leaves out the other pass's blocks.
 - Section: {section}
 - Reference papers: {slug (form, matching heading)}, …
 - Counterpart section: {provided: which | not provided}
+- Results format and mapping handoff: {interpretation_context}
 - Passes: {argument and sentences | argument only | sentences only}
 - Revised draft: {yes | findings only}
 
@@ -547,6 +575,8 @@ A run with one pass leaves out the other pass's items.
 - [ ] No sentence Edit changes a number, citation, term, hedge or claim, or adds a
       logical relation.
 - [ ] Argument findings and sentence edits are in separate parts of the report.
+- [ ] No finding treats interpretation in Results as a defect by itself; proposed
+      moves preserve necessary links and account for the supplied mapping rationale.
 - [ ] Every claim-strength or scope change is listed for the author.
 - [ ] Checks not run are named as not run.
 - [ ] The report gives places in words, with no internal ids.

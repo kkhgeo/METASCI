@@ -1,6 +1,6 @@
 # Derived Analysis of My Data
 
-Read this in Loop 3, step 3-2, whenever the section is Results or Discussion,
+Read this in Loop 3, step 3-2, whenever the section is Results, combined Results and Discussion, or Discussion,
 or the request is to turn a figure or table into prose. Step 3-1 describes the
 data (ranges, medians, trends, outliers). This step asks what the data can
 *show*: which explanations they can tell apart, and what quantities computed
@@ -79,7 +79,14 @@ could do, never estimated.
   ("As/SO4 fell from 0.17 to 0.02 µg/mg between S1 and S5, so dilution alone does
   not account for the As decrease [author judgement: SO4 treated as
   conservative]"). Brief interpretation of this kind belongs in Results.
-- **Discussion:** why it happens, drawing on the literature (sorption onto Fe
-  oxyhydroxides, per Chen et al.), with hedging and citations.
+- **Results interpretation:** an explanation of why it happens, including a literature-
+  supported mechanism, can accompany the finding when needed for its understanding or
+  evaluation and permitted by the chosen Results format. Distinguish a process tested
+  by this analysis from a supported possibility. See `section_guides.md` §3.
+- **Discussion:** synthesize findings and develop broader explanations, implications
+  and limits. The presence of a mechanism or citation alone does not determine placement.
+- **Combined Results and Discussion:** connect derived evidence and interpretation
+  within each finding group, with synthesis where needed; do not require a mechanism
+  or closing interpretation for every computed quantity.
 - A derived result that tells two explanations apart can also be the topic
   sentence of a Discussion paragraph, restated as the answer.

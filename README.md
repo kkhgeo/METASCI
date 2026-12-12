@@ -7,13 +7,13 @@ A personal Claude Code skill collection in two domains: **academic research** (p
 Skills in use are organized into five packs under `skills/`:
 
 ```
-skills/                                                              33 skills
+skills/                                                              34 skills
 ├── persona/             virgil · beatrice · socrates · picasso · feynman-digest
 ├── metasci_writing/     meta-writing · meta-writing-insight · meta-writing-mapping · meta-writing-blog ·
 │                        meta-writing-korean · meta-rewriting-korean · meta-proofreading-korean ·
 │                        meta-rewriting · meta-rewriting-antiai · meta-review ·
 │                        meta-review-evidence · meta-figure-audit ·
-│                        meta-grilling
+│                        meta-grilling · meta-paragraph-evolution
 ├── metasci_extraction/  extraction-knowledge · extraction-logic ·
 │                        extraction-style · extraction-style-synthesis · meta-styling ·
 │                        meta-styling-hardcore · meta-styling-phrase
@@ -180,6 +180,7 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 | Skill | Description | Needs |
 |-------|-------------|-------|
 | meta-rewriting | One paragraph: diagnose + 3 complete alternatives | nothing |
+| meta-paragraph-evolution | Rebuild one paragraph with justified deletions, supported additions, and bounded revision; report material changes and verification limits. English and Korean | draft; supporting material for factual additions; no required corpus |
 | meta-review | Two separate passes. Argument review: claims, support, strength and line of argument, judged against reference papers' logic files by per-paper reviewers and an outside reader. Sentence check: clarity, concision, grammar, connectors, term consistency and register, on principle and without a corpus | `logic.md` from a style corpus, or `_logic.md` (argument pass only) |
 | meta-review-evidence | Are these phrases actually used in published papers? | nothing |
 | meta-proofreading-korean | Korean academic/policy draft → rubric-tiered panel proofreading | Korean draft |

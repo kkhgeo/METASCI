@@ -30,6 +30,7 @@ skills/
 │   ├── meta-rewriting-korean/
 │   ├── meta-rewriting-antiai/
 │   ├── meta-review/
+│   ├── meta-paragraph-evolution/ # substantive paragraph reconstruction with justified cuts and supported additions
 │   ├── meta-review-evidence/
 │   ├── meta-proofreading-korean/
 │   ├── meta-figure-audit/

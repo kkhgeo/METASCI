@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta Paragraph Evolution"
+  short_description: "Rebuild paragraphs with justified cuts and additions"
+  default_prompt: "Use $meta-paragraph-evolution to rebuild this academic paragraph, removing unnecessary content, adding supported missing content, and explaining the material changes."

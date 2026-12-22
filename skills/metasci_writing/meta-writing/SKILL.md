@@ -43,12 +43,10 @@ Take what the run needs from these places, in this order. What the user says in 
 
 1. **A structure map** from `meta-writing-mapping`: in the conversation, a file the user names, or
    `outline.md` in the working folder. When there is one, follow **Writing from a Structure Map**.
-2. **`writing.local.md`** in the working folder, if it exists: paths and writing settings.
-3. **The working folder itself:** look for the figures, tables, data, Knowledge files, and PDFs.
+2. **The working folder itself:** look for the figures, tables, data, Knowledge files, and PDFs.
 
-`writing.local.md` is optional. When it is missing, use the defaults in the task spec. Do not ask
-for it or suggest making one. Ask for a path only when a source the section needs is in none of
-these places.
+Settings that none of these give take the defaults in the task spec. Ask for a path only when a source
+the section needs is in none of these places.
 
 ---
 
@@ -69,6 +67,7 @@ and open items. Take from these:
 - **Core message:** the map's own. Derive one from the claims only if the map has none.
 - **Writing rules:** tense, terms, banned phrases, which numbers may appear, how to mark a missing
   fact. They override this skill's defaults.
+- **Writing settings:** the section `집필 설정`, if the map has one (below).
 - **Open questions** that touch the section.
 
 How to read it:
@@ -89,6 +88,30 @@ How to read it:
 
 If the request names no section or paragraph, or everything in it is already written, list what is
 unwritten and ask which to write.
+
+### Settle the writing settings once
+
+The first time you write from a map that has no `집필 설정` section, read the map and look through the
+working folder. Then ask the author, in one message, only for the settings those leave unknown.
+Usually these are where the source folders are, the target journal, and, before Results, how far
+Results may interpret (`results_style`). Send the questions for the first paragraph in the same message. If nothing is
+unknown, ask nothing.
+
+Offer in that message to record the answers in the map, and write them only if the author agrees. Add
+one short section at the end of the file and change nothing else:
+
+```markdown
+## 집필 설정 (YYYY-MM-DD)
+
+- 자료 위치: [그림, 표, 데이터, Knowledge, PDF 폴더]
+- 결과에서 해석하는 범위: [답]
+- 투고할 학술지: [이름 또는 미정]
+```
+
+Record only what the map does not already say, so that each fact stays in one place. Write `미정` for
+what the author has not decided, and do not ask it again unless a paragraph depends on it. Later
+paragraphs and sessions read this section instead of asking. If the author changes a setting, update
+its line. If they decline, or the map is not a file, keep the answers for this conversation only.
 
 ### Write one paragraph at a time
 
@@ -114,7 +137,7 @@ Revise from the author's comments before moving on. If they ask for the whole se
 all the questions first, then write through without stopping.
 
 Save approved paragraphs in the section file the map names, if it names one, without touching the
-text already there. Do not edit the map. After the last paragraph, check the section as a whole and
+text already there. Do not edit the map, apart from the `집필 설정` section the author agreed to. After the last paragraph, check the section as a whole and
 give the closing blocks of **Output Format**.
 
 If the map plans sections only, propose the paragraphs of the requested section in a short list,
@@ -130,7 +153,7 @@ steps 2 to 7, reusing what earlier paragraphs already read and established.
 
 | Step | Do | Read at this point |
 |---|---|---|
-| 1 | Read the structure map or settings if there are any, fill in the task spec, ask only for what is missing (Phase 1) | The section manual and `section_guides/common.md` |
+| 1 | Read the structure map if there is one, fill in the task spec, ask only for what is missing (Phase 1) | The section manual and `section_guides/common.md` |
 | 2 | Scan, read, and analyse the sources (Phase 2) | `writing_template.md` for formats; `figures_tables.md` for figures and tables; `data_analysis.md` for derived analysis |
 | 3 | Write the skeleton, check its key citations (Phase 3) | `00_universal.md`, just before the skeleton |
 | 4 | Draft in English (Phase 3) | |
@@ -144,7 +167,7 @@ The rules under **Constraints** hold from the first step to the last.
 
 ## Input Parsing (Phase 1)
 
-Fill in the task spec from the request, the map, and the settings, then read the section manual (below). Ask
+Fill in the task spec from the request, the map, and the working folder, then read the section manual (below). Ask
 only for what is missing and cannot be found in the files, in one message. Otherwise go on without
 stopping.
 
@@ -496,5 +519,5 @@ the numbers themselves.
 
 ---
 
-**Version**: 1.11.0 (2026-12-22) — the output is the text, its references, and what the author must act
-on; reading ends when the claims are supported; what the map dropped stays out of the text.
+**Version**: 1.12.0 (2026-12-22) — writing settings live in the structure map: asked once, recorded
+with the author's agreement, and read from there afterwards.

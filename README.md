@@ -123,7 +123,6 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 │   └── references/extraction_template.md
 ├── meta-writing/
 │   ├── SKILL.md
-│   ├── writing.local.template.md
 │   └── references/{writing_template,citation-and-verification}.md, claude_writing_manual/{00_universal,01–06 per section}.md,
 │                     section_guides/{common,figures_tables,web_search}.md
 ├── meta-rewriting/
@@ -313,7 +312,7 @@ Multi-source academic section writing with clear separation between user's own d
 
 **Starts from:** a structure map from `meta-writing-mapping` (in the conversation or `outline.md`) when there is one: it takes the current paragraphs, order, claims, and writing rules from the map, asks what only the author can answer, and writes one paragraph at a time.
 
-**Project config (optional):** `writing.local.md` for per-project paths, figure/table mapping, and writing settings.
+**Project settings:** kept in the structure map (`outline.md`) under `집필 설정`. The skill asks once for what the map and the working folder do not say, and records the answers with the author's agreement.
 
 ```
 > "Write Results section based on my figures and Knowledge folder"

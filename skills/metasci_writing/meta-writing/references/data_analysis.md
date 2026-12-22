@@ -82,7 +82,8 @@ could do, never estimated.
 - **Results interpretation:** an explanation of why it happens, including a literature-
   supported mechanism, can accompany the finding when needed for its understanding or
   evaluation and permitted by the chosen Results format. Distinguish a process tested
-  by this analysis from a supported possibility. See `section_guides.md` §3.
+  by this analysis from a supported possibility. See `section_guides/results.md`
+  §해석의 배치와 범위.
 - **Discussion:** synthesize findings and develop broader explanations, implications
   and limits. The presence of a mechanism or citation alone does not determine placement.
 - **Combined Results and Discussion:** connect derived evidence and interpretation

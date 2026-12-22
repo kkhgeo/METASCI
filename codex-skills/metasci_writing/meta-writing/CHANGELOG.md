@@ -1,5 +1,18 @@
 # CHANGELOG — meta-writing (metasci_writing / finalized)
 
+## 1.4.1 (2026-12-22)
+
+- **`section_guides.md`를 섹션별 파일로 분리** (사용자 결정). 한 섹션을 쓸 때 다른 섹션의
+  지침까지 읽지 않게 하려는 것이며, 지침 내용은 바꾸지 않았다. `references/section_guides/`에
+  `introduction` · `methods` · `results` · `discussion` · `abstract` · `conclusion`과,
+  모든 섹션에서 읽는 `common`(인용 밀도·시제·태·인용 동사·약어·피할 표현), 그림·표를
+  기술할 때 읽는 `figures_tables`, 웹 검색 때 읽는 `web_search`를 두었다.
+- Results and Discussion 통합형 지침은 `discussion.md` 끝에 있다. 통합형은
+  `results.md`와 `discussion.md`를 함께 읽는다.
+- 섹션 번호는 없앴다. 5번이 두 개(그림/표 해석, Abstract)였고, 파일이 나뉘어 번호가
+  필요 없다. `§3`으로 가리키던 곳은 `section_guides/results.md` §해석의 배치와 범위로 고쳤다.
+- 이 파일을 참조하던 SKILL.md, 참조 파일, 매뉴얼 안내문, meta-writing-insight를 갱신했다.
+
 ## 1.4.0 (2026-12-12)
 
 - mapping 2.8의 Results 해석 배치 기준을 반영했다. 개별 결과의 이해·평가에 필요한

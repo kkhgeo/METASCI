@@ -124,7 +124,7 @@ Or copy individual skill folders (e.g. `skills/persona/virgil/`) into `~/.claude
 ├── meta-writing/
 │   ├── SKILL.md
 │   ├── writing.local.template.md
-│   └── references/{writing_template,section_guides,citation-and-verification}.md
+│   └── references/{writing_template,citation-and-verification}.md, section_guides/<section>.md
 ├── meta-rewriting/
 │   ├── SKILL.md
 │   └── references/{blueprint-template,journal-styles,output-formats}.md

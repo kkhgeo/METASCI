@@ -55,7 +55,7 @@ shared manuals cannot drift.
 |---|---|---|
 | Exploration and output formats | `../meta-writing/references/writing_template.md` | Loops 1–5, §5-0 skeleton table, output blocks A–G |
 | Parallel dispatch rules | `../meta-writing/references/parallel-processing.md` | Subagent thresholds |
-| Section craft | `../meta-writing/references/section_guides.md` | Structure, tense, citation density |
+| Section craft | `../meta-writing/references/section_guides/<section>.md` + `common.md` in the same folder; `figures_tables.md` when describing a figure or table | Structure, tense, citation density |
 | Required elements | `../meta-writing/references/claude_writing_manual/` | `00_universal.md` + section file |
 | Citation verification | `../meta-writing/references/citation-and-verification.md` | Phase 6 |
 
@@ -203,8 +203,8 @@ one.** Save all frames and the choice to `insight/frames.md`.
 ## Phase 4 — Draft
 
 Write prose for the chosen skeleton under every `meta-writing` Phase 3 rule (Core Rules,
-Paragraph Writing Rules, Source Language Discipline), reading `section_guides.md` and the
-manual for the section. Then run `meta-writing` Phase 3.5 once. While drafting:
+Paragraph Writing Rules, Source Language Discipline), reading the section's guide file,
+`section_guides/common.md`, and the manual for the section. Then run `meta-writing` Phase 3.5 once. While drafting:
 
 - **Specific details come from the files only.** Sample IDs, site names, analytical
   conditions, and values come from My Data or the brief. A detail found in neither is

@@ -2,7 +2,7 @@
 
 > **Operational update (2026-12-12, meta-writing 1.4):** This file preserves source
 > guidance, including the blanket separation advice in `section-structure-28` below.
-> For current drafting, `../section_guides.md` §3 governs interpretation placement:
+> For current drafting, `../section_guides/results.md` §해석의 배치와 범위 governs interpretation placement:
 > separate Results may include explanations, literature comparisons, alternative
 > accounts and limitations needed to understand or evaluate the finding. Follow the
 > agreed format, evidence and scope rather than treating the archived advice as a ban.

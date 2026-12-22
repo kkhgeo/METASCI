@@ -8,7 +8,7 @@ sentence.
 
 | Question | Go to |
 |---|---|
-| How do I write this section? (structure, transitions, phrasing) | `meta-writing/references/section_guides.md` |
+| How do I write this section? (structure, transitions, phrasing) | `meta-writing/references/section_guides/<section>.md` + `common.md` |
 | What is wrong with this paragraph? (single-paragraph diagnosis) | `meta-rewriting/references/section-checklists.md` |
 | Does this section's argument hold? (move analysis, claim strength) | `meta-review/references/argument_checks.md` |
 | Why is this sentence hard to read? (reader cognition) | `meta-rewriting/references/principles.md` |

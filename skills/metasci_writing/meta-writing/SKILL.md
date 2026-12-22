@@ -167,27 +167,25 @@ Knowledge Sources:
   web_search: [allowed/not allowed, default allowed]
 
 Settings:
-  min_citations: [distinct sources across the whole section, default 5; not applied to Results, combined Results and Discussion, Conclusion, or Abstract, nor to a section written from a map]
-  paragraphs: [as in the structure map; without one 1-3, default 2; an Abstract is one paragraph within the journal's limit]
-  words_per_paragraph: [default 150-250]
+  length: [as in the structure map, the journal's limit, or the author's request; otherwise as many paragraphs as there are claims to make; an Abstract is one paragraph]
   citation_style: APA 7
   language: [bilingual/english, default bilingual]
   results_style: [data-only / with-comparison / with-interpretation, default with-interpretation; for separate Results only]
 </task_spec>
 ```
 
-> `Core message` is the organizing constraint for the whole draft: every paragraph must
-> advance it, and anything that does not is cut in Phase 3.5. If the user did not supply
-> one, derive a candidate from the sources in Phase 2 and mark it as derived in the output.
+> `Core message` organizes the draft, and the evidence can change it. If a null, unfavourable, or
+> unexpected result strains it, keep the result and revise the message; if the message is the
+> map's or the author's, tell the author. If the user did not supply one, derive a candidate from
+> the sources in Phase 2 and mark it as derived in the output.
+> Length follows the claim: a paragraph ends when its claim is supported and qualified.
 > `Target reader` sets how much jargon is unpacked. Keep the decisions settled in the
 > structure map and the user's chosen Results format without reconfirming them.
 > `data-only` reports findings and necessary orientation; `with-comparison` also allows
 > factual comparisons with prior work; `with-interpretation` additionally allows
 > evidence-supported explanation needed to understand or evaluate the findings.
 > Combined Results and Discussion is a separate section type, not a results_style option.
-> `min_citations` counts **distinct sources across the section**. Citations *per paragraph*
-> vary by section and are set in one place only — `section_guides/common.md` §인용 밀도.
-> Use that table, not a single global number.
+> There is no target number of citations. `section_guides/common.md` §인용 says when a claim needs one.
 
 ### Read the section manual now
 
@@ -205,7 +203,7 @@ to look for and what to ask the author.
 | Abstract, title, keywords | `01_title_abstract.md` |
 
 Open only the file for the section being written, not the folder. Read
-`references/section_guides/common.md` with it: citation density, tense, voice, reporting verbs,
+`references/section_guides/common.md` with it: when to cite, tense, voice, reporting verbs,
 abbreviations. Then add to the task spec what the section needs and the inputs lack.
 
 ---
@@ -231,8 +229,8 @@ Loop 3: Literature Reading
   - Extract Claim + Citation pairs
 
 Loop 4: Derived Analysis and Comparison
-  - Name the competing explanations, compute the quantities that separate them
-    (references/data_analysis.md)
+  - Where a pattern needs explaining, name the competing explanations and compute the
+    quantities that separate them (references/data_analysis.md)
   - Pair My Data patterns with comparable prior work
 
 Loop 5: Gap Check + Web Search
@@ -255,7 +253,7 @@ Finish one loop before starting the next. One or two sources run sequentially.
 
 | Gap Type | Judgment Criteria | Response |
 |----------|------------------|----------|
-| Insufficient citations | Below minimum citation count (where `min_citations` applies) | Additional PDF/Web search |
+| Unsupported claim | A planned claim rests on prior work and no source read so far supports it | Additional PDF/Web search; narrow the claim or report the gap if none is found |
 | Insufficient comparison data | No prior studies matching My Data patterns | Web search |
 | Insufficient recent research | No studies from the last three years | Web search |
 | Insufficient interpretation basis | A planned explanation in Results, combined Results and Discussion, or Discussion lacks necessary support | Identify the missing support; consult sources or narrow/defer the explanation |
@@ -299,8 +297,9 @@ If `meta-rewriting` is not installed, say that the source record is not availabl
 - When mixing My Data and Knowledge in a single sentence, clearly indicate which is original research and which is prior literature.
 
 **Derived Analysis Rule (Results, combined Results and Discussion, Discussion, figure/table requests):**
-- Description is not enough. In Loop 4, list the explanations the data must choose between and
-  compute the quantities that separate them, following `references/data_analysis.md`.
+- Where a paragraph explains a pattern, ask which explanations the data could tell apart, and
+  compute what separates them, following `references/data_analysis.md`. This is usually what turns
+  a description into an analysis. Where nothing is being explained, describe and move on.
 - Compute with `scripts/derive.py` or Bash when a data file exists. Never do the
   arithmetic in your head. Values derived from figure readings are approximate (`~`).
 - State each derived result's assumption inline, for example
@@ -332,18 +331,18 @@ about to be deleted is wasted effort. Revise the English only.
 
 ### Global pass (logic and focus)
 
-- [ ] **Core message test** — name in one clause what each paragraph adds to the `Core message`.
-      Delete a paragraph with no answer, or one whose removal loses nothing. If it comes from
-      the structure map, keep it and tell the author.
+- [ ] **What each paragraph is for** — say what the reader would lose without it. Cut repetition and
+      background that nothing depends on. Keep a null, unfavourable, or unexpected result even when
+      it does not support the `Core message`. If the paragraph comes from the structure map, keep
+      it and tell the author.
 - [ ] **Interpretation placement** — does it follow `04_results.md` part 3 and the structure map?
       Do not remove an explanation simply because the heading is Results.
 - [ ] **Order** — do the paragraphs follow the skeleton (and the section manual, without a map)?
       Do Results and Discussion follow the same sequence as Methods?
-- [ ] **Coverage** — is any claim left unsupported, and is any collected
-      source left unused for no reason?
-- [ ] **Analysis depth** (Results, combined Results and Discussion, Discussion, figure/table requests) — does the draft
-      use at least one derived quantity to separate competing explanations, or say
-      that the data cannot? Is any Results citation there only to reach a count?
+- [ ] **Coverage** — is any claim left unsupported? Is any citation there only because the source
+      was collected?
+- [ ] **Analysis depth** — where the draft explains a pattern in My Data, has it used what the data can
+      say about the alternatives, or said that the data cannot separate them?
 
 ### Local pass (language)
 
@@ -461,7 +460,7 @@ that each check was verified against rather than asserting quality in the abstra
   A literature citation alone does not establish the mechanism in this study.
 - An untested hypothesis may be identified as such when needed for the argument and
   grounded in a stated rationale. A hedge alone does not supply that rationale.
-- Where an interpretation is needed and no source covers it, write
+- Where an interpretation is needed and none of these supports it, write
   `[interpretation needed — no supporting source]` and identify the needed evidence.
   Moving an unsupported explanation to Discussion does not resolve the problem.
 
@@ -486,16 +485,16 @@ the numbers themselves.
 | File | Read when | What only this file has |
 |------|-----------|-------------------------|
 | `references/writing_template.md` | Phase 2, the skeleton, and the output | Extraction formats, My Data analysis procedure, gap-report template, skeleton table, per-source handling, output templates |
-| `references/data_analysis.md` | Loop 4 — Results, Discussion, figure/table requests | Competing-explanation procedure, menu of derived quantities with the assumption each needs |
+| `references/data_analysis.md` | Loop 4 — when a paragraph explains a pattern in My Data | Competing-explanation procedure, menu of derived quantities with the assumption each needs |
 | `scripts/derive.py` | Loop 4 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
 | `references/parallel-processing.md` | Loop 1 counts 3+ Knowledge files, 2+ PDFs, or figures and tables both | Dispatch thresholds, subagent prompts, merge rule |
-| `references/section_guides/common.md` | Phase 1, before the sources — every section | Citation density, tense table, voice policy, reporting verbs, abbreviations, wording to replace |
-| `references/section_guides/figures_tables.md` | Loop 2 — when reading a figure or table | Figure and table reading steps, description patterns by figure type, combined interpretation |
+| `references/section_guides/common.md` | Phase 1, before the sources — every section | When to cite, tense table, voice policy, reporting verbs, abbreviations, wording to replace |
+| `references/section_guides/figures_tables.md` | Loop 2 — when reading a figure or table | Figure and table reading steps, comparison with prior work, combined interpretation |
 | `references/section_guides/web_search.md` | Loop 5 — when a web search is run | Query construction, trusted academic sources, source priority |
 | `references/citation-and-verification.md` | Phase 4 | APA 7 required fields, in-text forms per source type, Step 3 fidelity procedure, report template, post-verification correction rules |
 | `references/claude_writing_manual/` | Section file in Phase 1; `00_universal.md` before the skeleton | `00_universal.md`: the principles that hold in every section. Section files `01`–`06`: what the section must contain and how to write it; `04_results.md` sets interpretation placement and `05_discussion.md` part 7 covers combined Results and Discussion. `DECISIONS.md` only when the user asks for the sources behind a journal-bound question |
 
 ---
 
-**Version**: 1.9.0 (2026-12-22) — from a structure map, the skill takes the plan as it is, asks the
-author what only they can answer, and writes one paragraph at a time.
+**Version**: 1.10.0 (2026-12-22) — citation counts, paragraph lengths, and sentence templates are gone;
+the claim and its evidence decide them. The AI Assistance Log records only what the run did.

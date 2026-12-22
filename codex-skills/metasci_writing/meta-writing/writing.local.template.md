@@ -27,9 +27,7 @@
 | 항목 | 값 | 비고 |
 |------|-----|------|
 | default_language | bilingual | bilingual / english |
-| min_citations | 5 | 섹션 전체에서 서로 다른 문헌의 최소 수 |
-| paragraphs_per_section | 2 | 섹션당 단락 수 (1-3). 구조 지도가 있으면 지도를 따른다 |
-| words_per_paragraph | 150-250 | 단락당 단어 수 |
+| length | | 학술지나 저자가 정한 분량이 있을 때만 적는다. 비워 두면 주장에 맞춰 정한다 |
 | citation_style | APA 7 | APA 7 고정 |
 
 ## 프로젝트 맥락

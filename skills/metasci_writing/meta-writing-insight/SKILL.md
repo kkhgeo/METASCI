@@ -55,7 +55,7 @@ shared manuals cannot drift.
 |---|---|---|
 | Exploration and output formats | `../meta-writing/references/writing_template.md` | Loops 1–5, §골격 확정 skeleton table, output blocks A–G |
 | Parallel dispatch rules | `../meta-writing/references/parallel-processing.md` | Subagent thresholds |
-| Section settings | `../meta-writing/references/section_guides/common.md`; `figures_tables.md` in the same folder when describing a figure or table | Citation density, tense, voice |
+| Section settings | `../meta-writing/references/section_guides/common.md`; `figures_tables.md` in the same folder when describing a figure or table | When to cite, tense, voice |
 | Section manual | `../meta-writing/references/claude_writing_manual/` | `00_universal.md` + the file for the section: contents, structure, wording |
 | Citation verification | `../meta-writing/references/citation-and-verification.md` | Phase 6 |
 

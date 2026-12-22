@@ -1,7 +1,7 @@
 # Derived Analysis of My Data
 
-Read this in Loop 4 whenever the section is Results, combined Results and Discussion, or Discussion,
-or the request is to turn a figure or table into prose. Loop 2 describes the
+Read this in Loop 4 when a paragraph explains a pattern in My Data. A paragraph that only describes
+does not need it. Loop 2 describes the
 data (ranges, medians, trends, outliers). This step asks what the data can
 *show*: which explanations they can tell apart, and what quantities computed
 from them do that.
@@ -13,8 +13,8 @@ assumptions inline, so the author can accept, change or drop it.
 
 ## 1. Start from competing explanations
 
-Before computing anything, write down two to four explanations the data must
-choose between. Take them from the `Core message`, the Knowledge claims
+Before computing anything, write down the explanations the data could tell
+apart. Take them from the `Core message`, the Knowledge claims
 gathered in Loop 3, and what any reader of the figure would ask.
 
 | Observation | Typical competing explanations |
@@ -70,12 +70,12 @@ could do, never estimated.
 - **Check for internal contradiction.** After writing, compare every sentence
   that summarises where or when a change happened ("most of the removal
   occurred between …") against the derived numbers. They must agree.
-- **One or two derived results per paragraph.** The aim is the analysis that
-  separates explanations, not a table turned into prose.
+- **Report the derived results that separate explanations.** Leave out the ones that do not
+  change the reading, so that the paragraph is not a table turned into prose.
 
 ## 4. Where derived results go
 
-What a derived quantity shows about this data set belongs with the finding, for example "As/SO4
-fell from 0.17 to 0.02 µg/mg between S1 and S5, so dilution alone does not account for the As
-decrease [author judgement: SO4 treated as conservative]". Placement of any further explanation is
+What a derived quantity shows about this data set belongs with the finding, for example "[X]/[Y]
+fell from [a] to [b] between [site 1] and [site 2], so dilution alone does not account for the [X]
+decrease [author judgement: [Y] treated as conservative]". Placement of any further explanation is
 set in `claude_writing_manual/04_results.md` part 3.

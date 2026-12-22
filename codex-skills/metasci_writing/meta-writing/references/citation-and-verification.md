@@ -184,7 +184,7 @@ My Data:
 - **총 본문 인용 수**: N개
 - **총 참고문헌 수**: N개
 - **내 데이터 참조 수**: Figure N개, Table N개
-- **매칭 성공**: N개 (100%)
+- **매칭 성공**: N개 중 N개
 - **검증 상태**: ✅ PASS / ⚠️ ISSUES FOUND
 
 ### Citation-Reference Matching
@@ -218,8 +218,8 @@ My Data:
 
 | 상태 | 본문 수치 | 재계산 값 | 계산 (명령) | 가정 |
 |------|----------|----------|------------|------|
-| ✅ | As/SO4 0.17 → 0.02 µg/mg (S1→S5) | 0.169 → 0.019 | derive.py data.csv ratio As SO4 | SO4 보존성 |
-| ❌ → 수정 | "most removal between pH 3.9 and 5.5" | S1→S3에서 69% 감소 | derive.py data.csv change As | — |
+| ✅ | [본문의 파생 수치] | [재계산 값] | derive.py data.csv ratio [X] [Y] | [Y] 보존성 |
+| ❌ → 수정 | "most of the decrease occurred between [A] and [B]" | [가장 크게 줄어든 구간과 비율] | derive.py data.csv change [X] | — |
 
 ### Format Validation
 
@@ -273,7 +273,8 @@ My Data:
 - [ ] Web search results verified for reliability
 - [ ] No fabricated DOIs, URLs, years, or authors
 - [ ] No verbatim source sentences carried into the manuscript without quotation marks
-- [ ] Every causal/mechanistic statement maps to a cited source
+- [ ] Each causal or mechanistic statement names what supports it: an analysis in this study, a
+      source that was read, or a stated assumption. A hypothesis is marked as one and gives its rationale
 
 **한국어:**
 - [ ] 모든 본문 인용이 참고문헌에 존재
@@ -290,7 +291,8 @@ My Data:
 - [ ] Web 검색 결과 신뢰성 확인
 - [ ] DOI/URL/연도/저자 조작 없음
 - [ ] 소스 원문 문장을 따옴표 없이 그대로 옮긴 곳 없음
-- [ ] 모든 인과·기전 진술이 인용 근거에 매핑됨
+- [ ] 인과·기전 진술마다 무엇이 뒷받침하는지 밝힘: 이 연구의 분석, 읽은 문헌, 또는 명시한 가정.
+      가설은 가설로 표시하고 그렇게 보는 까닭을 적음
 
 ---
 
@@ -316,7 +318,7 @@ My Data:
 | 원본이 주장과 반대로 말함 | 해당 문장 삭제 + 보고 | ✅ |
 | Knowledge 경유 인용의 원문 미확보 | `[unverified secondary citation]` 또는 간접 인용으로 전환 | ✅ |
 | 이미지 판독 수치 | `~` 근사 표기 유지 — 정확값으로 승격 금지 | ✅ (승격 시) |
-| 근거 없는 인과·기전 진술 | 자동 생성 금지 — `[interpretation needed]` 표기 | ✅ |
+| 이 연구의 분석, 읽은 문헌, 명시한 가정 가운데 어느 것도 받치지 않는 인과·기전 진술 | 가설로 표시하고 까닭을 적거나, 까닭도 없으면 `[interpretation needed — no supporting source]` 표기 | ✅ |
 
 > 원본 소스가 없는 정보는 **절대 자동으로 추가하지 않는다.** 검증되지 않은
 > 항목은 `[missing]`으로 남기고 사용자에게 보고한다.
@@ -325,4 +327,4 @@ My Data:
 
 ---
 
-**Version**: 1.1.0
+**Version**: 1.2.0

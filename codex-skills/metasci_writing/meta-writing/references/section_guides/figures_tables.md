@@ -12,7 +12,7 @@
 - 정량적 정보 추출 (범위, 그룹, 추세)
 ```
 
-**1.5단계: 파생 분석** — Loop 4에서 `../data_analysis.md`를 따른다. 그림이 보여 주는 패턴을
+**1.5단계: 파생 분석** — 패턴을 설명하는 단락이면 Loop 4에서 `../data_analysis.md`를 따른다. 그림이 보여 주는 패턴을
 두고 어떤 설명들이 경쟁하는지 적고, 그림·표에서 계산할 수 있는 파생량으로 가른다.
 이미지에서 읽은 값으로 만든 파생량은 근사값(~)이다.
 
@@ -30,35 +30,9 @@ Discussion용: 앞서 설명한 결과를 바탕으로 종합·확장·함의 �
 통합 Results and Discussion용: 결과별 근거·해석·논의를 연결
 ```
 
-## 그림 유형별 기술 패턴
+## 그림을 문장으로 옮기기
 
-**산점도 (Scatter plot):**
-```
-"Figure N shows the relationship between X and Y.
-The values ranged from A to B for X and C to D for Y.
-[N개의 그룹/추세/패턴] were identified."
-```
-
-**공간 분포도 (Spatial map):**
-```
-"The spatial distribution of X is presented in Figure N.
-Higher values were observed in [지역], while lower values
-were concentrated in [지역]."
-```
-
-**시계열 (Time series):**
-```
-"Temporal variations of X are shown in Figure N.
-[증가/감소/변동] trends were observed during [기간],
-with [최대/최소] values occurring in [시점]."
-```
-
-**박스 플롯 (Box plot):**
-```
-"Figure N compares the distribution of X across [그룹].
-The median values ranged from A ([그룹1]) to B ([그룹2]),
-with [그룹N] showing the largest variability."
-```
+그림이 보여 주는 것 가운데 이 단락의 주장에 필요한 것을 쓴다. 문장의 꼴은 발견한 내용을 따른다.
 
 ## 표(Table) 해석
 
@@ -81,15 +55,10 @@ with [그룹N] showing the largest variability."
 | [변수2] | [범위] | [범위] | [범위] |
 ```
 
-**3단계: 비교 문장 생성**
+**3단계: 비교를 문장으로 옮기기**
 
-```
-"The [variable] values in this study ([range]) are comparable
-to those reported for [context/domain]. [Author1] et al.
-([Year]) documented a range of [range] in similar
-settings, while [Author2] et al. ([Year]) reported [different
-values] in [different context]."
-```
+값이 같은지 다른지와, 그 비교가 이 단락의 주장에 무엇을 보태는지를 쓴다. 지역이나 측정 조건이 달라
+견주기 어려우면 그 차이를 함께 밝힌다.
 
 ## 복합 해석 (그림 + 표 + Knowledge)
 

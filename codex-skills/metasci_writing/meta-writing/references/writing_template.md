@@ -152,13 +152,13 @@ Results·통합형·Discussion은 이 단계를 문헌보다 먼저 한다. Intr
 출력: 중간 결과 B
 ```
 
-### 4-1. 파생 분석 (Results·Discussion·그림/표 해석 요청일 때 필수)
+### 4-1. 파생 분석 (내 데이터의 패턴을 설명하는 단락일 때)
 
 Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **보여 줄 수 있는지** 묻는다.
 절차와 지구화학용 분석 메뉴는 `references/data_analysis.md`에 있다 — 이 단계에 들어서면 읽는다.
 
 ```
-1. 경쟁 설명 2–4개를 먼저 적는다 (Core message, Loop 3의 Knowledge claim, 그림을 본
+1. 데이터가 가를 수 있는 경쟁 설명을 먼저 적는다 (Core message, Loop 3의 Knowledge claim, 그림을 본
    독자가 물을 질문에서). 예: 하류 감소 → 희석 / 제거 / 공급원 변화
 2. 각 설명 쌍을 가르는 파생량을 고른다 (보존성 추적자 비, 희석만 가정한 예측값,
    fold-change, 거리당 감쇠 상수, 원소비, 혼합 비율, 기준 초과 등)
@@ -201,7 +201,7 @@ Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **
 ### 갭 체크 항목
 
 ```
-□ 최소 인용 수 충족? (Results·통합형·Conclusion·Abstract는 해당 없음)
+□ 선행연구에 기대는 주장마다 그것을 뒷받침하는 문헌을 읽었는가?
 □ 핵심 키워드 모두 커버?
 □ 최신 연구 포함? (최근 3년)
 □ 지역별 데이터 균형?
@@ -225,7 +225,7 @@ Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **
 
 | 항목 | 상태 | 조치 |
 |------|------|------|
-| 최소 인용 수 (5개) | ✅ / ❌ | - / Web 검색 |
+| 선행연구에 기대는 주장의 근거 | ✅ / ❌ [근거가 없는 주장] | - / PDF/Web 검색 |
 | 내 데이터 비교 대상 확보 | ✅ / ❌ | - / Web 검색 |
 | 최근 3년 연구 | ✅ / ❌ | - / Web 검색 |
 | 해석 근거 충분 | ✅ / ❌ | - / PDF/Web 검색 |
@@ -266,15 +266,14 @@ Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **
 ```
 Core message: [이 글이 관철해야 할 단 하나의 주장]
 
-| 단락 | topic sentence (한 줄) | 근거 소스 | Core message 기여 |
+| 단락 | topic sentence (한 줄) | 근거 (내 데이터·문헌) | 이 단락이 없으면 독자가 잃는 것 |
 |------|----------------------|----------|------------------|
-| 1 | [주장] | Figure 1, (Author, Year) | [어떻게 기여하는가] |
-| 2 | [주장] | (Author, Year) x2 | [어떻게 기여하는가] |
-| 3 | [주장] | Table 1, (Author, Year) | [어떻게 기여하는가] |
+| 1 | [주장] | [근거] | [잃는 것] |
 ```
 
-- Core message 기여를 한 줄로 못 쓰는 단락은 골격 단계에서 뺀다. 쓰고 나서 빼는 것보다 싸다.
-  구조 지도에 있는 단락은 빼지 말고 저자에게 문제를 알린다.
+- 없어도 독자가 잃는 것이 없는 단락은 골격 단계에서 뺀다. 핵심 메시지와 맞지 않는 결과, 차이가
+  없다는 결과, 예상 밖의 결과는 빼지 않는다. 그런 결과가 핵심 메시지와 어긋나면 메시지를 고친다.
+  구조 지도에 있는 단락과 저자가 준 핵심 메시지는 그대로 두고 저자에게 문제를 알린다.
 - `claude_writing_manual/` 섹션 파일의 구성 항목은 *일반 템플릿*이다. 이 표는 *이번 원고*의 논지다.
 - 근거 소스가 비어 있는 단락이 있으면 Loop 5로 돌아가 보완하거나 범위를 줄인다.
 
@@ -308,7 +307,7 @@ Core message, 소스가 정해 주지 않는 해석, 빠진 사실을 표시한�
 - [3] Read N Knowledge files ([파일명 목록])
 - [4] Gap check: [부족 항목] → [보완 방법]
 - [5] Synthesized all sources → wrote [섹션명]
-- [6] Reference verification → all citations validated
+- [6] Reference verification → [N of N citations confirmed; what could not be confirmed]
 
 **한국어:**
 - [1] [구조 지도 / writing.local.md / 작업 폴더의 파일]에서 시작
@@ -316,7 +315,7 @@ Core message, 소스가 정해 주지 않는 해석, 빠진 사실을 표시한�
 - [3] Knowledge 파일 N개 읽기
 - [4] 갭 체크: [부족 항목] → [보완 방법]
 - [5] 모든 소스 종합 → [섹션명] 작성
-- [6] 레퍼런스 검증 → 모든 인용 확인
+- [6] 레퍼런스 검증 → [N개 중 N개 확인, 확인하지 못한 것]
 ```
 
 ### B) Source Summary (소스 요약)
@@ -355,14 +354,10 @@ Core message, 소스가 정해 주지 않는 해석, 빠진 사실을 표시한�
 #### Paragraph 1
 
 **[English]**
-[My Data 기술]. [Knowledge 비교 (Author1, Year)].
-Furthermore, [PDF 근거 (Author2, Year)].
-[결론/전환문].
+[단락]
 
 **[한국어]**
-[내 데이터 기술]. [Knowledge 비교 (Author1, Year)].
-또한, [PDF 근거 (Author2, Year)].
-[결론/전환문].
+[단락]
 ```
 
 ### D) References (APA 7)
@@ -382,27 +377,29 @@ Furthermore, [PDF 근거 (Author2, Year)].
 투고 시 AI 사용 공개(disclosure)를 요구하는 저널이 늘고 있다. A) Approach Checklist에
 재료가 이미 있으므로 그것을 공개용 형식으로 정리한다.
 
+이번 실행에서 실제로 한 일과 하지 않은 일만, 실행 기록을 보고 적는다: 읽은 자료, 계산한 값,
+제안한 해석, 끝낸 확인과 끝내지 못한 확인. 저자가 이 내용을 투고용 공개문에 옮길 수 있으므로,
+여기의 틀린 줄은 학술지에 내는 거짓 진술이 된다.
+
 ```markdown
 ## G) AI Assistance Log
 
 ### 개입 층위
-[ ] 기술 지원 — 서식·인용 정리·번역 수준
-[x] 텍스트 개발 — 단락 초안 생성
-[ ] 전환적 — 해석·논증 구성에 관여
+[이번 실행에 맞는 것을 고른다]
+- 기술 지원 — 서식·인용 정리·번역 수준
+- 텍스트 개발 — 단락 초안 생성
+- 전환적 — 해석·논증 구성에 관여
 > 층위가 높을수록 저자 검토 부담이 커집니다.
 
 ### 수행한 작업
-- Knowledge 파일 N개에서 Claim-Citation 추출
-- Figure N / Table N 판독 및 기술
-- [섹션명] 초안 단락 N개 생성 (영/한)
-- APA 7 참고문헌 서식 정리
-- 인용-참고문헌 매칭 및 Claim-Source 대조 검증
+- [읽은 자료: 파일명, 전문인지 일부인지]
+- [계산한 값: 무엇을 어떤 명령으로. 원자료에 없던 파생 수치를 모두 적는다]
+- [제안한 해석과 스스로 정한 핵심 메시지]
+- [작성·번역한 단락]
+- [끝낸 확인]
 
 ### 수행하지 않은 작업
-- 데이터 생성·수정 없음
-- 통계 재계산 없음
-- 원자료에 없는 수치 산출 없음
-- 제공되지 않은 문헌의 인용 생성 없음
+- [하지 않았거나 끝내지 못한 확인, 읽지 못한 자료]
 
 ### 저자 확인이 필요한 항목
 - [근사값으로 표기된 수치 목록]
@@ -411,7 +408,8 @@ Furthermore, [PDF 근거 (Author2, Year)].
 
 ### 저널 제출용 disclosure 초안
 "During the preparation of this work the author(s) used [tool] to draft and edit
-sections of the manuscript based on author-supplied data and literature. The author(s)
+sections of the manuscript [and to: compute derived values / propose interpretations / search
+the literature — keep what this run did]. The author(s)
 reviewed and edited the content and take full responsibility for the content of the
 publication."
 > 실제 문구는 투고처 정책에 맞춰 저자가 조정하십시오.
@@ -489,4 +487,4 @@ publication."
 
 ---
 
-**Version**: 1.1.0
+**Version**: 1.2.0

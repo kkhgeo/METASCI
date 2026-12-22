@@ -203,8 +203,7 @@ one.** Save all frames and the choice to `insight/frames.md`.
 
 ## Phase 4 — Draft
 
-The chosen frame is the confirmed skeleton, so do not stop for `meta-writing` Phase 3 Step 2 again.
-Write prose for it under every `meta-writing` Phase 3 rule (Core Rules,
+Write prose for the chosen skeleton under every `meta-writing` Phase 3 rule (Core Rules,
 Source Language Discipline), reading `section_guides/common.md`, and
 `00_universal.md` plus the section file in the manual. Then run `meta-writing`
 Phase 3.5 once. While drafting:

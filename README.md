@@ -309,7 +309,7 @@ Multi-source academic section writing with clear separation between user's own d
 | 2nd | PDF folder (direct reading) | `(Author, Year)*` |
 | 3rd | Web search (gap filling) | `(Author, Year)†` |
 
-**Process:** Section manual → Source scan → My Data ↔ Literature (My Data first for Results and Discussion) → Derived analysis → Gap check → Skeleton (author confirms) → English draft → Revision → Verification → Korean translation
+**Process:** Section manual → Source scan → My Data ↔ Literature (My Data first for Results and Discussion) → Derived analysis → Gap check → Skeleton → English draft → Revision → Verification → Korean translation
 
 **Project config:** `writing.local.md` for per-project paths, figure/table mapping, and writing settings.
 

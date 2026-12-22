@@ -53,7 +53,7 @@ Before starting, search for `writing.local.md` in the current directory.
 |---|---|---|
 | 1 | Load settings, fill in the task spec, ask only for what is missing (Phase 1) | The section manual and `section_guides/common.md` |
 | 2 | Scan, read, and analyse the sources (Phase 2) | `writing_template.md` for formats; `figures_tables.md` for figures and tables; `data_analysis.md` for derived analysis |
-| 3 | Write the skeleton, check its key citations, **stop for the author** (Phase 3) | `00_universal.md`, just before the skeleton |
+| 3 | Write the skeleton, check its key citations (Phase 3) | `00_universal.md`, just before the skeleton |
 | 4 | Draft in English (Phase 3) | |
 | 5 | Revise (Phase 3.5) | |
 | 6 | Verify, correct, recheck what changed (Phase 4) | `citation-and-verification.md` |
@@ -67,7 +67,7 @@ The rules under **Constraints** hold from the first step to the last.
 
 Fill in the task spec from the request and the settings, then read the section manual (below). Ask
 only for what is missing and cannot be found in the files, in one message. Otherwise go on without
-stopping. The author confirms the argument later, at the skeleton.
+stopping.
 
 ```xml
 <task_spec>
@@ -105,7 +105,7 @@ Settings:
 
 > `Core message` is the organizing constraint for the whole draft: every paragraph must
 > advance it, and anything that does not is cut in Phase 3.5. If the user did not supply
-> one, derive a candidate from the sources in Phase 2 and confirm it with the skeleton.
+> one, derive a candidate from the sources in Phase 2 and mark it as derived in the output.
 > `Target reader` sets how much jargon is unpacked. Respect an existing mapping handoff
 > and the user's chosen Results format without reconfirming settled decisions.
 > `data-only` reports findings and necessary orientation; `with-comparison` also allows
@@ -197,21 +197,17 @@ section. Then write the skeleton: the `Core message`, and for each paragraph one
 its evidence, in the table of `references/writing_template.md` §골격 확정. Follow the section
 manual or the mapping handoff for order.
 
-Before showing it, check the claims the skeleton rests on against their sources. A claim taken
+Before drafting, check the claims the skeleton rests on against their sources. A claim taken
 from a Knowledge file is secondhand (Constraints, Secondary citations). Drop or narrow what the
 source does not support.
 
-### Step 2. Stop for the author
+Do not stop for confirmation. Go straight on to the draft, and give the skeleton table in output
+block A so that the author can check the argument afterwards. Mark there a `Core message` you
+derived yourself, any interpretation the sources do not settle, and any missing facts.
 
-Show the skeleton and ask for confirmation once. Include the `Core message`, any interpretation
-the sources do not settle, and any missing facts the section needs. Do not ask again about what the
-author has already settled, for example in a mapping handoff or a chosen frame; if everything is
-settled, go on. If nobody can answer in this run, go on and state in the output that the skeleton
-was not confirmed.
+### Step 2. Draft
 
-### Step 3. Draft
-
-Turn the confirmed skeleton into English prose, following the universal principles, the section
+Turn the skeleton into English prose, following the universal principles, the section
 manual, and `common.md`. If they are no longer in context, read them again. Do not translate yet.
 
 Files `00` to `06` of the manual state the rules in force and carry no sources. When the user asks
@@ -262,7 +258,7 @@ about to be deleted is wasted effort. Revise the English only.
       Delete a paragraph with no answer, or one whose removal loses nothing.
 - [ ] **Interpretation placement** — does it follow `04_results.md` part 3 and the mapping handoff?
       Do not remove an explanation simply because the heading is Results.
-- [ ] **Order** — do the paragraphs follow the confirmed skeleton and the section manual?
+- [ ] **Order** — do the paragraphs follow the skeleton and the section manual?
       Do Results and Discussion follow the same sequence as Methods?
 - [ ] **Coverage** — is any claim in the section left unsupported, and is any collected
       source left unused for no reason?
@@ -345,7 +341,7 @@ All output consists of the following 7 sections:
 
 | Section | Content |
 |---------|---------|
-| A) Approach Checklist | 3-8 step task summary (English + Korean) |
+| A) Approach Checklist | 3-8 step task summary (English + Korean) and the skeleton table |
 | B) Source Summary | Summary by source type + gap report |
 | C) Main Text | English paragraphs + Korean translation |
 | D) References | APA 7, single alphabetical list (no source-type grouping/markers) |
@@ -420,5 +416,4 @@ the numbers themselves.
 ---
 
 **Version**: 1.7.0 (2026-12-22) — the section manual is read before the sources, My Data before
-the literature for Results and Discussion, the author confirms the skeleton, and the Korean
-translation follows verification.
+the literature for Results and Discussion, and the Korean translation follows verification.

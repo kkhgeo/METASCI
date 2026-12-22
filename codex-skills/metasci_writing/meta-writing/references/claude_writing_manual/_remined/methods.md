@@ -23,7 +23,7 @@ The passive voice is appropriate in Methods, even though it is generally discour
 
 **Sources (1):** fisher-2013
 **Scope:** Methods
-**[+] Re-mined 2026-08-10** — from `fisher-2013-17`. Explicit source support for the exception already noted in `paragraph-logic-3` (`00_universal.md`). Do not apply the active-voice default mechanically here.
+**[+] Re-mined 2026-08-10** — from `fisher-2013-17`. Explicit source support for the exception already noted in `paragraph-logic-3` (`meta-rewriting/references/source-records/00_universal.md`). Do not apply the active-voice default mechanically here.
 
 ### `remined-methods-4` — convergence 1
 Build the section around **how**, **when**, and **why** — and where the site matters, **where**. The "why" does not stop at justifying the method: explain why the planned activities are expected to produce those outcomes.

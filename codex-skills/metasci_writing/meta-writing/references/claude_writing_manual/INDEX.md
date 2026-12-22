@@ -2,6 +2,9 @@
 
 **This is not the norm reference. It is the citation layer behind the norm references.**
 
+`00_universal.md` is the exception: since 2026-12-22 it states the principles in force, without
+quotes or source records, and is read before drafting any section.
+
 Three assets already answer *what is correct* and *what is broken*. This folder answers
 *who says so, in what words, and how well verified* — because none of them carry a quotable
 sentence.
@@ -50,14 +53,12 @@ different agents — do not conflate them. That folder remains the upstream sour
 
 ## Loading protocol
 
-Load **the one file for the section being worked on.** Nothing else. General sentence and
-paragraph rules are in `../section_guides/common.md`; `00_universal.md` is their archive.
+Load **`00_universal.md` plus the one file for the section being worked on.** Nothing else.
 
 | Task | Load |
 |---|---|
-| Drafting or revising a section | that section's file |
-| Looking up the source behind a general rule | `00_universal.md` |
-| Sentence/paragraph proofreading | `../section_guides/common.md` (+ `meta-rewriting/references/principles.md` for reader-cognition theory) |
+| Drafting or revising a section | `00_universal.md` + that section's file |
+| Sentence/paragraph proofreading | `00_universal.md` (+ `meta-rewriting/references/principles.md` for reader-cognition theory) |
 | Planning manuscript structure | `02_introduction.md` + the section files in play |
 | Deciding what goes where | this file's table below |
 | Preparing to submit | `09_submission.md` |
@@ -67,7 +68,7 @@ paragraph rules are in `../section_guides/common.md`; `00_universal.md` is their
 
 | File | Principles | Covers |
 |---|---:|---|
-| `00_universal.md` | 54 | **Archive, not read for drafting.** Sentence and paragraph craft that applies everywhere — concision, active voice, topic sentences, transitions, register, tense |
+| `00_universal.md` | 16 | Principles in force in every section — paragraph and flow, sentences, words, scholarly argument. Rebuilt on 2026-12-22 from the original 54 entries, whose IDs (`paragraph-logic-N`, `section-structure-N`), quotes, and sources are kept in `meta-rewriting/references/source-records/00_universal.md` |
 | `01_title_abstract.md` | 45 | Title, abstract, keywords |
 | `02_introduction.md` | 39 | Introduction, literature review, objectives, hypotheses |
 | `03_methods.md` | 26 | Methods — reproducibility, design, endpoints, ethics, statistics, instruments |
@@ -82,7 +83,7 @@ paragraph rules are in `../section_guides/common.md`; `00_universal.md` is their
 | `12_ai_use.md` | 20 | Generative AI use — **thin evidence, see below** |
 | `DECISIONS.md` | 5 | Questions the corpus does not answer. No defaults. |
 
-327 entries total = 185 principles from `bank/` + 11 cross-filings + 131 re-mined. Nine principles
+The original build had 327 entries (54 of them universal) = 185 principles from `bank/` + 11 cross-filings + 131 re-mined. Nine principles
 legitimately belong to two or more sections (e.g. `section-structure-61`, Methods↔Results
 consistency) and appear in each, marked *also filed under*.
 

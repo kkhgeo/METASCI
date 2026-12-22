@@ -2,20 +2,21 @@
 
 ## 1.5.0 (2026-12-22)
 
-일반 글쓰기 원칙을 한 곳에만 두고 매번 읽는 분량을 줄였다 (사용자 결정: SKILL.md와 겹치면
-SKILL.md를 정리하고, 뻔한 원칙은 뺀다).
+공통 매뉴얼을 집필 전에 반드시 읽을 원칙으로 다시 썼다 (사용자 결정: 매뉴얼 구조는 유지하고,
+출처 기록은 빼고, SKILL.md와 겹치면 SKILL.md를 정리한다).
 
-- **`section_guides/common.md`에 §단락과 문장 신설** (11개 규칙). SKILL.md의 Paragraph
-  Writing Rules와 `00_universal.md`에서 집필에 필요한 것만 모았다. 지시어(7), 명사화(8),
-  독자에게 없는 맥락(9 뒷부분), 과잉 완화(10 뒷부분), 철자 체계(6), 짧은 문장의 연속(4)은
-  SKILL.md에 없던 내용이다.
-- **SKILL.md에서 제거:** Paragraph Writing Rules 8개, 1인칭·주장 강도 문단, 인용 동사 항목,
-  Phase 3.5 언어 점검의 중복 항목. 인용 밀도는 `common.md`, 소스 다양성은 Quality
-  Standards에 이미 있다. 인용·결측·근사값·해석 경계 규칙은 그대로 둔다.
-- **`00_universal.md`는 보관 파일로 전환.** 집필 때 읽지 않는다. 원칙 54개와 인용문·출처
-  기록은 그대로이며, 현행 규칙과 다른 6개(9·10·17·36·44·48)에 `[superseded]`를 표시했다.
+- **`claude_writing_manual/00_universal.md` 재작성.** 54개 항목을 영어 원칙 16개로 줄였다.
+  영역은 단락과 흐름, 문장, 단어, 학술적 논증이며, 원칙이 부딪칠 때 명료성을 우선한다는
+  기준을 맨 앞에 두었다. 인용문과 출처 기록은 뺐다. 원본은
+  `meta-rewriting/references/source-records/00_universal.md`에 있다.
+- **현행 규칙과 어긋나던 6개를 고쳤다** (9 닫는 문장, 10 용어 바꿔 쓰기, 17 인칭, 36 비유,
+  44 글머리표, 48 Results의 해석).
+- **SKILL.md에서 제거:** Paragraph Writing Rules, 1인칭·주장 강도 문단, 인용 동사 항목,
+  Phase 3.5 언어 점검의 중복 항목. 인용·결측·근사값·해석 경계 규칙은 그대로 둔다.
+- **`section_guides/common.md`:** universal과 겹치는 항목을 빼고, 섹션마다 달라지는 설정과
+  바꿔 쓸 표현만 남겼다.
 - `introduction.md`에 가설을 영가설 형태로 쓰지 않는다는 구절을 추가했다.
-- `INDEX.md`의 읽기 절차와 meta-writing-insight의 참조를 맞췄다.
+- `INDEX.md`, `_SOURCE.md`, 옛 원칙 번호를 가리키던 곳, meta-writing-insight를 맞췄다.
 
 ## 1.4.1 (2026-12-22)
 

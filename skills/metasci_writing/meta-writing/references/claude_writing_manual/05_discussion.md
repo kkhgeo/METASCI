@@ -121,7 +121,7 @@ Criticize other people's work diplomatically. Rather than naming a weakness in t
 
 **Sources (1):** ecarnot-2015
 **Scope:** Discussion
-**[+] Re-mined 2026-08-09** — from `ecarnot-2015-41`. Section-specific case of `paragraph-logic-28` in `00_universal.md`.
+**[+] Re-mined 2026-08-09** — from `ecarnot-2015-41`. Section-specific case of `paragraph-logic-28` in `meta-rewriting/references/source-records/00_universal.md`.
 
 ### `remined-discussion-6` — convergence 1
 Do not be afraid to report negative results. A well-designed, well-conducted study contributes to the evidence base whether or not it found what it hoped for, and negative findings advance a field by questioning received wisdom and refuting anecdote.

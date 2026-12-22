@@ -145,7 +145,7 @@ does not, ask which convention the field follows — the two sources come from d
 | **B** | Past (perfect) tense and **passive voice** | `hengl-2002` | "past (perfect) tense and passive voice(!)" — the exclamation mark is the source's |
 
 This is a direct contradiction on the same object, and `hengl-2002` flags its own position as
-deliberate. It is also field-bound: `paragraph-logic-3` in `00_universal.md` records that the
+deliberate. It is also field-bound: `paragraph-logic-3` in `meta-rewriting/references/source-records/00_universal.md` records that the
 active voice is the general default *except* where the agent is irrelevant or deliberately
 backgrounded, which is exactly the case some fields make for Methods-like abstract prose.
 

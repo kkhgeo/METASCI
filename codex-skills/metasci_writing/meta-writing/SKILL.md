@@ -174,25 +174,24 @@ sequentially.
 
 ## Writing (Phase 3)
 
-Read four things before drafting each section, in this order:
+Read five things before drafting each section, in this order:
 
 | Read | For |
 |---|---|
 | `references/writing_template.md` §Loop 5 | The drafting procedure — settle the skeleton, then write prose |
 | `references/section_guides/<section>.md` | **How** to write this section — structure, transitions, worked phrasing, section rules |
-| `references/section_guides/common.md` | What applies to every section — paragraph and sentence rules, citation density, tense, voice, reporting verbs, abbreviations, expressions to avoid |
+| `references/section_guides/common.md` | Settings that change by section — citation density, tense, voice — plus reporting verbs, abbreviations, wording to replace |
+| `claude_writing_manual/00_universal.md` | The principles that hold in every section — clarity, paragraph, sentence, word choice, scholarly argument |
 | The matching section file in `claude_writing_manual/` | **What must be in it** — required elements, anti-patterns, and the source behind each |
 
 `<section>` is `introduction`, `methods`, `results`, `discussion`, `abstract`, or `conclusion`.
 Open only the file for the section being written. When the section describes a figure or
 table, also read `section_guides/figures_tables.md`.
 
-The manual sits at `references/claude_writing_manual/`, inside this skill. Read that one
-file, not the folder. The manual holds 327 principles indexed by section, each carrying a verbatim source
-quote, its supporting sources, and its verification status; 131 of them appear in no other
-reference here. `00_universal.md` is an archive of the general principles and their sources;
-do not read it for drafting. Open `INDEX.md` when unsure which file covers a topic. When the user asks
-why a rule holds, or needs a source to give a supervisor or reviewer, quote the principle's
+The manual sits at `references/claude_writing_manual/`, inside this skill. Read those two
+files, not the folder. In the section files each principle carries a verbatim source quote, its
+supporting sources, and its verification status; 131 of them appear in no other reference
+here. Open `INDEX.md` when unsure which file covers a topic. When the user asks why a rule holds, or needs a source to give a supervisor or reviewer, quote the principle's
 own citation.
 
 For combined Results and Discussion, read both `section_guides/results.md` and
@@ -232,8 +231,8 @@ and ask which applies. Record the answer in the draft.
   and extensions for Discussion when separate. Do not invent a mechanism merely to
   give a derived result an interpretation.
 
-**Paragraph and sentence rules** are in `section_guides/common.md` §단락과 문장. They are
-kept only there.
+**Writing principles** for paragraphs, sentences, words, and scholarly argument are in
+`claude_writing_manual/00_universal.md`. They are kept only there.
 
 **Source Language Discipline** — guards against plagiarism and against distorting what a
 source said:
@@ -279,7 +278,8 @@ about to be deleted is wasted effort.
 
 ### Local pass (language)
 
-- [ ] The draft holds up against each rule in `section_guides/common.md`
+- [ ] The draft holds up against each principle in `claude_writing_manual/00_universal.md` and the
+      settings in `section_guides/common.md`
 - [ ] The English and Korean versions still say the same thing
 
 Record what changed in this pass — it feeds A) Approach Checklist.
@@ -410,11 +410,11 @@ the numbers themselves.
 | `scripts/derive.py` | Loop 3 §3-2 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
 | `references/parallel-processing.md` | Loop 1 counts 3+ Knowledge files, 2+ PDFs, or figures and tables both | Dispatch thresholds, subagent prompts, merge rule |
 | `references/section_guides/<section>.md` | Phase 3, 3.5 — only the section being written | **How** to write it: structure, transitions, worked phrasing, section rules. `results.md` also sets interpretation placement; `discussion.md` also covers combined Results and Discussion |
-| `references/section_guides/common.md` | Phase 3, 3.5 — every section | Paragraph and sentence rules, citation density, tense table, voice policy, reporting verbs, abbreviations, expressions to avoid |
+| `references/section_guides/common.md` | Phase 3, 3.5 — every section | Citation density, tense table, voice policy, reporting verbs, abbreviations, wording to replace |
 | `references/section_guides/figures_tables.md` | Phase 3 — when describing a figure or table | Figure and table reading steps, description patterns by figure type, combined interpretation |
 | `references/section_guides/web_search.md` | Loop 4 — when a web search is run | Query construction, trusted academic sources, source priority |
 | `references/citation-and-verification.md` | Phase 4 | APA 7 required fields, in-text forms per source type, Step 3 fidelity procedure, report template, post-verification correction rules |
-| `references/claude_writing_manual/` | Phase 3 — only the file for the section being written | **What must be in it**: required elements, anti-patterns, and a verbatim source quote behind each. `DECISIONS.md` for the three journal-bound questions; `DIAGNOSTIC-MAP.md` when references appear to disagree; `00_universal.md` only to look up the source behind a general rule |
+| `references/claude_writing_manual/` | Phase 3, 3.5 — `00_universal.md` + the section file | `00_universal.md`: the principles that hold in every section. Section file: **what must be in it** — required elements, anti-patterns, and a verbatim source quote behind each. `DECISIONS.md` for the three journal-bound questions; `DIAGNOSTIC-MAP.md` when references appear to disagree |
 
 The section guides and the manual do not substitute for each other. Writing Methods,
 `methods.md` and `common.md` give the sentence patterns and the passive-voice policy; that the
@@ -425,5 +425,5 @@ the field, restating the abstract, chaining objectives together — are in the m
 
 ---
 
-**Version**: 1.5.0 (2026-12-22) — General writing rules live once, in
-`section_guides/common.md`; `00_universal.md` is an archive and is not read for drafting.
+**Version**: 1.5.0 (2026-12-22) — `00_universal.md` is rebuilt as 16 principles
+to read before drafting; SKILL.md and `common.md` no longer repeat them.

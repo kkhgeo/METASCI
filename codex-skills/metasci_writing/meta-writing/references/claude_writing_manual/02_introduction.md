@@ -173,7 +173,7 @@ Do not open with stock phrases — "recent advances in XYZ", or anything invokin
 
 **Sources (1):** b5-schulzrinne
 **Scope:** Introduction & Literature Review
-**[+] Re-mined 2026-08-09** — from `b5-schulzrinne-28`. Section-specific case of `paragraph-logic-36` (avoid clichés) in `00_universal.md`.
+**[+] Re-mined 2026-08-09** — from `b5-schulzrinne-28`. Section-specific case of `paragraph-logic-36` (avoid clichés) in `meta-rewriting/references/source-records/00_universal.md`.
 
 ### `remined-intro-7` — convergence 1
 Anti-pattern — the development chronicle. An introduction that recounts what your lab built, which earlier versions you struggled with, and what the system is called is a history of your group, not of the problem. Open on the problem and the contribution.

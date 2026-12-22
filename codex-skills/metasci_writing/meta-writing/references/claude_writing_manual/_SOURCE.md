@@ -7,6 +7,9 @@ skills and resolves on any machine.
 directory where the corpus work happens (`Writing_Principles_Extraction/by-source/`
 → `bank/` → here). Edit there, then copy the folder over this one.
 
+**Exception:** `00_universal.md` has been written by hand in this repository since 2026-12-22
+(meta-writing 1.5.0). Do not overwrite it with the build output.
+
 Nothing else in the skills reads the `Z:` path. Reach this folder by relative path:
 
 | From | Path |

@@ -311,14 +311,14 @@ Multi-source academic section writing with clear separation between user's own d
 
 **Process:** Section manual → Source scan → My Data ↔ Literature (My Data first for Results and Discussion) → Derived analysis → Gap check → Skeleton → English draft → Revision → Verification → Korean translation
 
-**Starts from:** a structure map from `meta-writing-mapping` (in the conversation or `outline.md`) when there is one: its paragraphs, order, claims, and named sources are used as they are.
+**Starts from:** a structure map from `meta-writing-mapping` (in the conversation or `outline.md`) when there is one: it takes the current paragraphs, order, claims, and writing rules from the map, asks what only the author can answer, and writes one paragraph at a time.
 
 **Project config (optional):** `writing.local.md` for per-project paths, figure/table mapping, and writing settings.
 
 ```
 > "Write Results section based on my figures and Knowledge folder"
 > "이 그림 기반으로 Discussion 써줘"
-> "맵핑 결과로 Results 써줘"
+> "outline.md 보고 서론 써줘"
 > "Write Introduction from Knowledge_environmental"
 ```
 

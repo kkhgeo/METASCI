@@ -48,8 +48,7 @@ to write academic paper sections.
 Take what the run needs from these places, in this order. What the user says in the request wins.
 
 1. **A structure map** from `meta-writing-mapping`: in the conversation, a file the user names, or
-   `outline.md` in the working folder. When one covers the requested
-   section, start from it (next section).
+   `outline.md` in the working folder. When there is one, follow **Writing from a Structure Map**.
 2. **`writing.local.md`** in the working folder, if it exists: paths and writing settings.
 3. **The working folder itself:** look for the figures, tables, data, Knowledge files, and PDFs.
 
@@ -57,41 +56,76 @@ Take what the run needs from these places, in this order. What the user says in 
 for it or suggest making one. Ask for a path only when a source the section needs is in none of
 these places.
 
-### Starting from a structure map
+---
 
-The map holds a table of paragraphs (단락, 맡은 일, 말하는 바), a description of each paragraph,
-and the questions left for the author. Read it into the task spec:
+## Writing from a Structure Map
 
-| In the map | Use it as |
-|---|---|
-| Title and opening lines | Section, scope, and the material the map was based on |
-| Rows of the table and their order | The paragraphs to write, their number, and their order |
-| 맡은 일, 말하는 바 | The role and the claim of each paragraph |
-| First part of a description (written in -다) | What the paragraph must convey, its scope, and its certainty |
-| Second part (written in -습니다) | The evidence it rests on, what is missing, and which points are only proposals. These are notes to the author; keep them out of the manuscript |
-| Effects outside this scope | What to leave for another section |
+When there is a map, it is the plan. Do not make another one. Take the structure and the claims from
+it, ask the author what only they can answer, and write **one paragraph at a time**.
 
-- **Do not redesign the map.** Its paragraph count replaces the `paragraphs` setting. If the map
-  gives sections only, plan the paragraphs of the requested section within the role it assigns. If
-  it gives sentences, keep their order within that paragraph.
-- **Find the files yourself.** The map names its sources but seldom gives paths. Look for them in
-  the conversation, next to the map file, and in the working folder.
-- **`Core message`:** the map has no such field. Use the one agreed in the conversation, or derive
-  it from the map's claims.
-- **Open questions:** use the answers given in the conversation. Ask only about one whose answer
-  would change the section's main claim. For the others, write no more than the evidence supports
-  and list the question in output block A.
-- **The map is a plan, not evidence.** Check its numbers and claims against the sources, and write
-  the paragraph from the sources instead of translating the description. Where a source does not
-  support the map, narrow the claim and say so in block A.
-- **If the map compares itself with a draft** (초고와 견주면), read the draft too. Keep a paragraph
-  marked 그대로 as it is, and write the others.
+### Read the map
 
-If the map covers several sections and the request does not say which to write, ask which one.
+A map can cover the whole manuscript and keep old versions beside current ones. List its headings
+first (`grep -n '^#'`), then read only: the core message and the notes under it, the section-level
+plan, the part for the requested section, what other sections ask of it, and the log of decisions
+and open items. Take from these:
+
+- **Paragraphs:** each one's name, role, claim, evidence, and order, from the current table. Count
+  its rows; a number in the text may be out of date.
+- **Core message:** the map's own. Derive one from the claims only if the map has none.
+- **Writing rules:** tense, terms, banned phrases, which numbers may appear, how to mark a missing
+  fact. They override this skill's defaults.
+- **Open questions** that touch the section.
+
+How to read it:
+
+- **The latest decision wins.** Compare the dates in the table, the descriptions, and the log. The log
+  may drop a sentence that a description still contains. Skip what is marked old or removed.
+- **Separate content from notes by meaning, not by verb ending.** Why a paragraph sits where it
+  does, what is a proposal, what to check, and what changed are notes to the author. Keep them out
+  of the manuscript.
+- **Do not redraft finished text.** If the map or the section file says a paragraph is written or
+  approved, leave it and say so. Read it for terms, tense, and what has already been said.
+- **The map is a plan, not evidence.** Check its numbers, claims, and figure and table labels against
+  the sources. It names sources more often than it gives paths, so look for the files beside the
+  map and in the working folder.
+
+If the request names no section or paragraph, or everything in it is already written, list what is
+unwritten and ask which to write.
+
+### Write one paragraph at a time
+
+Once per section, read the section manual, `common.md`, `00_universal.md`, and the finished sections.
+Then, for each unwritten paragraph in the map's order:
+
+1. **Ask.** State the paragraph's claim in one line, then ask only what the map and the sources leave
+   open and the author alone can settle: a fact the map marks for the author, two decisions that
+   conflict, a choice that changes the claim. Wait for the answer. With nothing to ask, go on to the draft. Do not ask for
+   approval of a plan the map already holds.
+2. **Read** the figures, data, and literature this paragraph rests on (Phase 2, for this paragraph).
+3. **Draft, revise, and verify** it (Phases 3 to 4), then translate it. If a question went unanswered,
+   leave the map's own mark, such as `[author: ...]`, or `[missing: ...]` if it has none.
+4. **Hand it over and wait.** Give the English, the Korean, and the references it cites. List what
+   departs from the map and why, what is still marked, and any decision the map should record. In the
+   same message, ask the questions for the next paragraph.
+
+Revise from the author's comments before moving on. If they ask for the whole section at once, ask
+all the questions first, then write through without stopping.
+
+Save approved paragraphs in the section file the map names, if it names one, without touching the
+text already there. Do not edit the map. After the last paragraph, check the section as a whole and
+give the output blocks.
+
+If the map plans sections only, propose the paragraphs of the requested section in a short list,
+and settle them with the author before the first paragraph. If it plans sentences, keep their order
+as far as later decisions keep them.
 
 ---
 
 ## Order of Work
+
+Without a map, write the section in one run, in this order. With a map, steps 2 to 7 run once per
+paragraph.
 
 | Step | Do | Read at this point |
 |---|---|---|
@@ -120,8 +154,8 @@ Section: [Introduction/Methods/Results/Results and Discussion/Discussion/Conclus
 Scope: [full section/specific part]
 Focus: [perspective/objective]
 Core message: [the single central claim this text must land — one sentence; "to be derived" if not supplied]
-Structure map: [where it is; per paragraph: name, role, claim, evidence, claim limits, what Discussion
-  will add; open questions; or "not provided"]
+Structure map: [path; paragraphs to write and paragraphs already finished; the map's writing rules;
+  open questions; or "not provided"]
 Target reader: [specialist / adjacent-field / general — default: adjacent-field]
 Target journal: [name, with its word limit and format rules if known; or "not decided"]
 Request type: [topic/figure/table]
@@ -138,7 +172,7 @@ Knowledge Sources:
   web_search: [allowed/not allowed, default allowed]
 
 Settings:
-  min_citations: [distinct sources across the whole section, default 5; not applied to Results, combined Results and Discussion, Conclusion, or Abstract]
+  min_citations: [distinct sources across the whole section, default 5; not applied to Results, combined Results and Discussion, Conclusion, or Abstract, nor to a section written from a map]
   paragraphs: [as in the structure map; without one 1-3, default 2; an Abstract is one paragraph within the journal's limit]
   words_per_paragraph: [default 150-250]
   citation_style: APA 7
@@ -240,15 +274,15 @@ Finish one loop before starting the next. One or two sources run sequentially.
 Read `references/claude_writing_manual/00_universal.md`, the principles that hold in every
 section. Then write the skeleton: the `Core message`, and for each paragraph one line of claim and
 its evidence, in the table of `references/writing_template.md` §골격 확정. With a
-structure map, its rows are the skeleton: add the evidence and citations found in Phase 2. Without
-one, follow the section manual for order.
+structure map, the row of the paragraph in hand is the skeleton: add the evidence and citations found
+in Phase 2. Without one, follow the section manual for order.
 
 Before drafting, check the claims the skeleton rests on against their sources. A claim taken
 from a Knowledge file is secondhand (Constraints, Secondary citations). Drop or narrow what the
 source does not support.
 
-Do not stop for confirmation. Go straight on to the draft, and give the skeleton table in output
-block A so that the author can check the argument afterwards. Mark there a `Core message` you
+Do not stop to have the skeleton approved. Go straight on to the draft, and give the skeleton table
+in output block A so that the author can check the argument afterwards. Mark there a `Core message` you
 derived yourself, any interpretation the sources do not settle, any missing facts, and any place
 where the text departs from the structure map.
 
@@ -277,6 +311,8 @@ If `meta-rewriting` is not installed, say that the source record is not availabl
 - State each derived result's assumption inline, for example
   `[author judgement: SO4 treated as conservative]`. Where the data cannot separate two
   explanations, say so. That is a result.
+- If the map allows only numbers from finished tables and figures, use derived values to test the
+  interpretation, keep them out of the text, and suggest the useful ones when you hand over.
 - Where derived results and their explanation go is set in `04_results.md` part 3. Do not invent
   a mechanism merely to give a derived result an interpretation.
 
@@ -303,12 +339,12 @@ about to be deleted is wasted effort. Revise the English only.
 
 - [ ] **Core message test** — name in one clause what each paragraph adds to the `Core message`.
       Delete a paragraph with no answer, or one whose removal loses nothing. If it comes from
-      the structure map, keep it and report the problem in block A.
+      the structure map, keep it and tell the author.
 - [ ] **Interpretation placement** — does it follow `04_results.md` part 3 and the structure map?
       Do not remove an explanation simply because the heading is Results.
 - [ ] **Order** — do the paragraphs follow the skeleton (and the section manual, without a map)?
       Do Results and Discussion follow the same sequence as Methods?
-- [ ] **Coverage** — is any claim in the section left unsupported, and is any collected
+- [ ] **Coverage** — is any claim left unsupported, and is any collected
       source left unused for no reason?
 - [ ] **Analysis depth** (Results, combined Results and Discussion, Discussion, figure/table requests) — does the draft
       use at least one derived quantity to separate competing explanations, or say
@@ -318,6 +354,8 @@ about to be deleted is wasted effort. Revise the English only.
 
 - [ ] The draft holds up against `claude_writing_manual/00_universal.md`, the section file, and the
       settings in `section_guides/common.md`
+
+- [ ] With a map: look for each phrase the map bans, in its English form too, and check its tense and terms
 
 Record what changed in this pass — it feeds A) Approach Checklist.
 
@@ -385,7 +423,8 @@ For bilingual output, translate once the English is verified.
 The seven blocks below are the deliverable. `references/writing_template.md` §출력 형식 상세
 holds the fill-in template for each, including the G) AI Assistance Log disclosure draft.
 
-All output consists of the following 7 sections:
+A paragraph written from a map is handed over as described in **Write one paragraph at a time**; the
+blocks follow once, after the last paragraph. All output consists of the following 7 sections:
 
 | Section | Content |
 |---------|---------|
@@ -463,5 +502,5 @@ the numbers themselves.
 
 ---
 
-**Version**: 1.8.0 (2026-12-22) — a structure map from `meta-writing-mapping` is a direct starting
-point, and `writing.local.md` is optional.
+**Version**: 1.9.0 (2026-12-22) — from a structure map, the skill takes the plan as it is, asks the
+author what only they can answer, and writes one paragraph at a time.

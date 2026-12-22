@@ -37,7 +37,7 @@ assumption that has to be written inline.
 | Quantity | What it separates | Needs | Inline assumption to flag |
 |---|---|---|---|
 | Ratio to a conservative tracer (X/Cl, X/SO4, X/Na) | Dilution vs removal or addition of X | Tracer measured at every point | `[author judgement: <tracer> treated as conservative]` |
-| Dilution-only prediction: X₀ × (tracer / tracer₀) | Same, expressed as "expected if only dilution" vs measured | Same | Same; also that the upstream end-member is S1 |
+| Dilution-only prediction: X₀ × (tracer / tracer₀) | Same, expressed as "expected if only dilution" vs measured | Same | Same; also that the first point is the upstream end-member |
 | Fold change and percent change between points | Where along the path the change happens | Values at both points | None if exact; `~` if read from a figure |
 | Change per unit distance or time; first-order constant k = ln(C₁/C₂)/Δx | Steep vs gradual reaches; comparison with literature rates | Distances or times | `[author judgement: first-order decline assumed]` |
 | Two-end-member mixing fraction f = (C_mix − C_b)/(C_a − C_b) | How much of a sample is each source | Both end-members measured | End-member composition; conservative behaviour |
@@ -57,9 +57,8 @@ could do, never estimated.
   give the command in the notes to the author. Arithmetic done in the head is
   the most common source of a derived number that contradicts the draft's own
   figures.
-- **Grade each number.** Exact (from a data file), approximate (read off an
-  image: write `~` and flag it for the author), or not available. A ratio of
-  two approximate values is approximate.
+- **Carry the grade of the inputs.** A quantity derived from a value read off an image is
+  approximate too, and is written with `~`.
 - **No site-level value that the inputs do not hold.** If only summary
   statistics exist for a variable, derive only from those, and say what cannot
   be computed.

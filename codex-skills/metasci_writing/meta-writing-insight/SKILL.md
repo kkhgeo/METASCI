@@ -265,7 +265,7 @@ the brief check and the number check (Phase 6) on it.
 
 ## Phase 6 — Verification
 
-Run `meta-writing` Phase 4 in full: Steps 1–5 and the Verification Checklist. Step 3
+Run `meta-writing` Phase 4 in full: checks V1 to V5, the checklist, and the recheck. V3
 (claim-source fidelity) is not optional. Add two checks:
 
 - **Numbers.** Every number in the text matches a value in My Data or the brief, with

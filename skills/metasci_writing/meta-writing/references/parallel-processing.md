@@ -49,7 +49,7 @@ Use the same shape, substituting the PDF path for the file contents and adding:
 
 ```
 Record the page or section each Claim came from, so the writer can verify it
-against the original during Phase 4 Step 3.
+against the original during check V3.
 ```
 
 ## Merging returns

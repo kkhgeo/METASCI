@@ -293,7 +293,7 @@ Core message: [이 글이 관철해야 할 단 하나의 주장]
 
 `with-interpretation`에서는 선행연구가 비교 대상뿐 아니라 해당 결과의 기작·대안 설명·
 해석상 한계를 뒷받침할 수 있다. 내 관측 결과, 문헌이 확립한 지식, 이번 자료에 대한
-저자의 추론을 구분한다. 배치와 근거의 기준은 `claude_writing_manual/04_results.md` 4번을 따른다.
+저자의 추론을 구분한다. 배치와 근거의 기준은 `claude_writing_manual/04_results.md` 3번을 따른다.
 맵핑에서 전달된 설명의 역할·근거·범위와 Discussion에서 확장할 내용을 골격에 반영한다.
 
 **Discussion 섹션에서:**

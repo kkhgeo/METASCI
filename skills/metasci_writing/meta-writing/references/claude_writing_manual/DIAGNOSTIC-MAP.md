@@ -5,7 +5,7 @@
 > argument checks are distilled in `meta-review/references/argument_checks.md`. The comparison
 > below records how the two bases relate; the rulings in *Precedence* still stand.
 
-> **2026-12-12 operational precedence:** `04_results.md` part 4 governs Results interpretation and its boundary with Discussion. It supersedes
+> **2026-12-12 operational precedence:** `04_results.md` part 3 governs Results interpretation and its boundary with Discussion. It supersedes
 > historical blanket separation advice and any fixed mid-range claim-strength rule
 > below. Calibrate each claim to its evidence and design, and preserve useful
 > interpretation assigned by the manuscript map unless substantive review warrants a change.

@@ -83,7 +83,7 @@ could do, never estimated.
   supported mechanism, can accompany the finding when needed for its understanding or
   evaluation and permitted by the chosen Results format. Distinguish a process tested
   by this analysis from a supported possibility. See `claude_writing_manual/04_results.md`
-  part 4.
+  part 3.
 - **Discussion:** synthesize findings and develop broader explanations, implications
   and limits. The presence of a mechanism or citation alone does not determine placement.
 - **Combined Results and Discussion:** connect derived evidence and interpretation

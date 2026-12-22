@@ -1,11 +1,5 @@
 # Methods
 
-Read this with `00_universal.md` before drafting Methods. It covers both what the section must
-contain and how to write it. Citation density, tense, and voice are in
-`../section_guides/common.md`.
-
-## Purpose
-
 Let a competent reader with the same resources repeat the study and judge whether its results can
 be trusted.
 
@@ -15,7 +9,7 @@ model]`, `[missing: ethics approval]`. Most of this section is fact, so gaps her
 ## 1. Organise the section
 
 Follow the manuscript map. Without a map, use the blocks below in this order. Give each method its
-own subsection when the journal allows headings.
+own subsection when the journal allows headings. Within a block, follow the order of the objectives.
 
 1. **Study design:** observational or experimental, cross-sectional or repeated, controls, and any
    grouping. State this first.
@@ -23,15 +17,12 @@ own subsection when the journal allows headings.
 3. **Measurements:** instrument, conditions, protocol, and quality control.
 4. **Data processing and statistics:** always last.
 
-Present methods in the order of the objectives. Results will follow the same order.
-
 ## 2. Decide how much detail to give
 
 - **Test each detail:** would a reader who lacks it get a different result, or be unable to judge
   this one? If so, include it. Leave out steps that are routine in the field.
 - **Summarise a published procedure and cite it.** Describe in full only what you changed.
-- **Say how, when, and where, and why** when the reason is not obvious. One short sentence on what
-  a measurement was for is enough.
+- **Say why** a measurement was made when the reason is not obvious, in one short sentence.
 - **Justify a choice that departs from common practice**, or a harder procedure used where a simpler
   one exists. Use a citation, a guideline, or the condition that required it. If the sources give no
   reason, write `[justification needed]`.
@@ -44,6 +35,7 @@ Present methods in the order of the objectives. Results will follow the same ord
 - **Give precision and accuracy, and how they were determined:** reference materials, blanks,
   replicates, and detection limits where they apply. Say how values below detection were treated.
 - **Name software with its version**, and say where data and code can be found.
+- **For models**, give inputs, parameters, initial conditions, and how performance was measured.
 
 ## 4. Report the statistics
 
@@ -61,29 +53,10 @@ Include all of these that apply:
 - Every result needs a method described here, and every method described here needs a result.
 - Include derived quantities. If Results uses a ratio, a mass balance, or a model, state how it was
   computed and what it assumes.
-- Do not report findings here. The number of samples collected belongs here. What they showed does
-  not.
 
-## 6. Requirements for particular studies
+## 6. Approvals and reporting checklists
 
-Use only the rows that apply.
-
-| Study | Also report |
-|---|---|
-| People, animals, or protected sites | Approval body and number, consent, permits, registration number |
-| Trials and intervention studies | Primary and secondary endpoints, and how each was measured |
-| Reviews and meta-analyses | Databases, search terms, date limits, inclusion criteria, who screened, method of synthesis |
-| Models and algorithms | Inputs, parameters, initial conditions, how performance was measured, what was compared |
-| Questionnaires and scales | Source of the scale, version and language, how it was validated |
-| Qualitative studies | The research tradition followed, and how each choice serves the question |
-
-## 7. Wording
-
-| Purpose | Wording |
-|---|---|
-| Count | a total of [N] samples were collected |
-| Instrument | were analysed using [instrument] ([model], [manufacturer]) |
-| Calibration | calibrated against [standard] |
-| Precision | with a precision of ±[value] ([unit]) |
-| Established method | following the method of; as described by |
-| Modified method | following [Author] ([Year]), except that |
+- Studies of people, animals, or protected sites need the approval body and number, consent, and
+  permits.
+- For a trial, meta-analysis, survey, or qualitative study, follow the reporting checklist for that
+  design (for example CONSORT or PRISMA).

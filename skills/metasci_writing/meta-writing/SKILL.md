@@ -184,23 +184,23 @@ Read four things before drafting each section, in this order:
 | Methods | `03_methods.md` |
 | Results | `04_results.md` |
 | Discussion | `05_discussion.md` |
-| Combined Results and Discussion | `04_results.md` and `05_discussion.md` (part 9) |
+| Combined Results and Discussion | `04_results.md` and `05_discussion.md` (part 7) |
 | Conclusion | `06_conclusion.md` |
 | Abstract, title, keywords | `01_title_abstract.md` |
 
 Open only the file for the section being written, not the folder. When the section describes a
 figure or table, also read `references/section_guides/figures_tables.md`. Interpretation placement
-is set in `04_results.md` part 4.
+is set in `04_results.md` part 3.
 
 Files `00` to `06` state the rules in force and carry no sources. When the user asks why a rule
 holds, or needs a source to give a supervisor or reviewer, look in
 `../meta-rewriting/references/source-records/`, which keeps the original entries with their quotes.
 If `meta-rewriting` is not installed, say that the source record is not available here.
 
-Three questions the corpus leaves open — **abstract length, title length, abstract voice** —
-are settled by the target journal rather than by evidence. On reaching one, read
-`claude_writing_manual/DECISIONS.md`, put both positions to the user with their sources,
-and ask which applies. Record the answer in the draft.
+Abstract length, title length, and abstract voice are settled by the target journal.
+`01_title_abstract.md` says what to ask. Record the answer in the draft. Open
+`claude_writing_manual/DECISIONS.md` only when the user asks for the sources behind the
+disagreement.
 
 ### Core Rules
 
@@ -221,7 +221,7 @@ and ask which applies. Record the answer in the draft.
 - What the derived quantities show about this data set belongs with the finding.
   Evidence-supported explanations, including literature-based mechanisms, may also
   belong in Results when needed to understand or evaluate that finding. Use
-  `claude_writing_manual/04_results.md` part 4 for placement,
+  `claude_writing_manual/04_results.md` part 3 for placement,
   evidence and scope; reserve broader synthesis
   and extensions for Discussion when separate. Do not invent a mechanism merely to
   give a derived result an interpretation.
@@ -408,9 +408,9 @@ the numbers themselves.
 | `references/section_guides/figures_tables.md` | Phase 3 — when describing a figure or table | Figure and table reading steps, description patterns by figure type, combined interpretation |
 | `references/section_guides/web_search.md` | Loop 4 — when a web search is run | Query construction, trusted academic sources, source priority |
 | `references/citation-and-verification.md` | Phase 4 | APA 7 required fields, in-text forms per source type, Step 3 fidelity procedure, report template, post-verification correction rules |
-| `references/claude_writing_manual/` | Phase 3, 3.5 — `00_universal.md` + the section file | `00_universal.md`: the principles that hold in every section. Section files `01`–`06`: what the section must contain and how to write it; `04_results.md` sets interpretation placement and `05_discussion.md` part 9 covers combined Results and Discussion. `DECISIONS.md` for the three journal-bound questions |
+| `references/claude_writing_manual/` | Phase 3, 3.5 — `00_universal.md` + the section file | `00_universal.md`: the principles that hold in every section. Section files `01`–`06`: what the section must contain and how to write it; `04_results.md` sets interpretation placement and `05_discussion.md` part 7 covers combined Results and Discussion. `DECISIONS.md` only when the user asks for the sources behind a journal-bound question |
 
 ---
 
-**Version**: 1.6.0 (2026-12-22) — each section has one English manual file,
-`claude_writing_manual/01`–`06`, which replaces the separate section guide.
+**Version**: 1.6.1 (2026-12-22) — `claude_writing_manual/00`–`06` trimmed: rules already in
+`SKILL.md` or `00_universal.md`, and wording tables, are no longer repeated.

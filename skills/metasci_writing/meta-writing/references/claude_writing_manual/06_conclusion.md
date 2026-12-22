@@ -1,21 +1,11 @@
 # Conclusion
 
-Read this with `00_universal.md` before drafting a Conclusion. It covers both what the section must
-contain and how to write it.
-
-## Purpose
-
 Leave the reader with the answer to the research question and a final judgement on what it is worth.
-
-## 1. Organise the section
-
 One to three short paragraphs. If the journal has no separate Conclusion, end the Discussion this way.
 
 1. **Answer:** the question in brief, and the answer to it.
 2. **Contribution:** what this adds to understanding, and what it changes in practice, if anything.
 3. **Limits and next step (optional):** the one or two that matter most.
-
-## 2. Write it
 
 - **Synthesise. Do not list the results again.** Join the main findings into one statement. Keep a
   number only if the answer depends on it.
@@ -29,12 +19,3 @@ One to three short paragraphs. If the journal has no separate Conclusion, end th
   means.
 - **Use few citations**, usually none and at most two.
 - **Make the next step concrete:** name the question and what would answer it.
-
-## 3. Wording
-
-| Purpose | Wording |
-|---|---|
-| Finding | this study showed that; the results indicate that |
-| Contribution | these findings extend [idea] to; this allows |
-| Limit | these results apply to; whether this holds in [setting] was not tested |
-| Next step | measuring [X] would show whether |

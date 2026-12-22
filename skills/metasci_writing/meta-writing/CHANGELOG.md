@@ -1,5 +1,13 @@
 # CHANGELOG — meta-writing (metasci_writing / finalized)
 
+## 1.6.1 (2026-12-22)
+
+- **`claude_writing_manual/00`–`06` 축약** (사용자 결정). 32,033자에서 22,992자로 줄였다.
+  표현 표, SKILL.md·universal과 겹치는 지침, 섹션 초안과 무관한 지침을 뺐다.
+- **초록을 쓸 때 `DECISIONS.md`를 읽지 않는다.** 저널에 물을 내용을 `01_title_abstract.md`에
+  넣었고, `DECISIONS.md`는 사용자가 출처를 물을 때만 연다.
+- Results의 해석 배치는 `04_results.md` 3번, 통합형은 `05_discussion.md` 7번이다.
+
 ## 1.6.0 (2026-12-22)
 
 섹션별 매뉴얼과 섹션 가이드를 섹션마다 영어 파일 하나로 통합했다 (사용자 결정).

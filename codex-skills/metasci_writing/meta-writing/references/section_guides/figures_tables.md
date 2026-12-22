@@ -25,7 +25,7 @@
 
 **3단계: 학술 문장 생성**
 ```
-Results용: 패턴 기술 + 선택한 형식에 맞는 비교·해석 (`results.md` 기준)
+Results용: 패턴 기술 + 선택한 형식에 맞는 비교·해석 (`../claude_writing_manual/04_results.md` 기준)
 Discussion용: 앞서 설명한 결과를 바탕으로 종합·확장·함의 전개
 통합 Results and Discussion용: 결과별 근거·해석·논의를 연결
 ```

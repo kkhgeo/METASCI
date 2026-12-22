@@ -1,30 +1,40 @@
-﻿# Conclusion
+# Conclusion
 
-Principles: **2** · Source: `Writing_Principles_Extraction/` (27 sources, 1,168 raw principles)
+Read this with `00_universal.md` before drafting a Conclusion. It covers both what the section must
+contain and how to write it.
 
-> **Read `INDEX.md` before using this file.** Convergence measures *how often independent
-> advice sources rediscovered a principle* — it does NOT measure how mandatory the principle
-> is. Counts are raw and not author-deduplicated: `tweets-01a`–`01d` are four splits of one
-> account, so principles supported by them are over-counted (flagged inline).
-> `ecarnot-2015` and `saver-2007`, which skipped adversarial verification during extraction,
-> were cross-checked against their source PDFs on 2026-08-09 — 94 quotes, zero unconfirmed.
+## Purpose
 
----
+Leave the reader with the answer to the research question and a final judgement on what it is worth.
 
-### `section-structure-11` — convergence 9
-The conclusion synthesizes points already made and delivers a final judgement; introduce no new information there.
+## 1. Organise the section
 
-> "Only information included in the main body of the text should be referred to in the conclusion section. Do not introduce new information in the conclusion."
+One to three short paragraphs. If the journal has no separate Conclusion, end the Discussion this way.
 
-**Sources (9):** b3-lund, b6-fess, fisher-2013, b1-iufro, tweets-04, tweets-01c, tweets-02, pautasso-2013, hon-uf
-**Scope:** Conclusion
+1. **Answer:** the question in brief, and the answer to it.
+2. **Contribution:** what this adds to understanding, and what it changes in practice, if anything.
+3. **Limits and next step (optional):** the one or two that matter most.
 
-### `section-structure-54` — convergence 1
-A one-line conclusion summarizing the main finding suffices in the abstract — optionally one more sentence on implications — and it must relate directly to the main objective and endpoint.
+## 2. Write it
 
-> "A one-line conclusion summarizing your main finding is sufficient, with perhaps a short sentence with the implications for future research, if you have enough space. The conclusion should be directly related to the main objective and endpoint"
+- **Synthesise. Do not list the results again.** Join the main findings into one statement. Keep a
+  number only if the answer depends on it.
+  - Weak: "Nitrate decreased, isotope ratios increased, and oxygen was low."
+  - Better: "Nitrate was removed mainly by [process] below [depth], so [consequence]."
+- **Add nothing new:** no new data, results, or arguments.
+- **Answer the gap named in the Introduction**, in the same terms.
+- **Keep the strength the claims had in the Discussion.** A conclusion often loses its conditions
+  when shortened. Check that each one is still there.
+- **Do not copy the Abstract.** The Abstract covers the whole study. The Conclusion covers what it
+  means.
+- **Use few citations**, usually none and at most two.
+- **Make the next step concrete:** name the question and what would answer it.
 
-**Sources (1):** ecarnot-2015
-**Scope:** Conclusion · also filed under: 01_title_abstract.md
-**[v] Verified 2026-08-09** — sole source `ecarnot-2015`; quote confirmed verbatim against the source PDF.
+## 3. Wording
 
+| Purpose | Wording |
+|---|---|
+| Finding | this study showed that; the results indicate that |
+| Contribution | these findings extend [idea] to; this allows |
+| Limit | these results apply to; whether this holds in [setting] was not tested |
+| Next step | measuring [X] would show whether |

@@ -174,33 +174,33 @@ sequentially.
 
 ## Writing (Phase 3)
 
-Read five things before drafting each section, in this order:
+Read four things before drafting each section, in this order:
 
 | Read | For |
 |---|---|
 | `references/writing_template.md` §Loop 5 | The drafting procedure — settle the skeleton, then write prose |
-| `references/section_guides/<section>.md` | **How** to write this section — structure, transitions, worked phrasing, section rules |
 | `references/section_guides/common.md` | Settings that change by section — citation density, tense, voice — plus reporting verbs, abbreviations, wording to replace |
-| `claude_writing_manual/00_universal.md` | The principles that hold in every section — clarity, paragraph, sentence, word choice, scholarly argument |
-| The matching section file in `claude_writing_manual/` | **What must be in it** — required elements, anti-patterns, and the source behind each |
+| `references/claude_writing_manual/00_universal.md` | The principles that hold in every section — clarity, paragraph, sentence, word choice, scholarly argument |
+| The matching section file in `references/claude_writing_manual/` | What this section must contain and how to write it — organisation, required elements, weak and better examples, wording |
 
-`<section>` is `introduction`, `methods`, `results`, `discussion`, `abstract`, or `conclusion`.
-Open only the file for the section being written. When the section describes a figure or
-table, also read `section_guides/figures_tables.md`.
+| Section | File |
+|---|---|
+| Introduction | `02_introduction.md` |
+| Methods | `03_methods.md` |
+| Results | `04_results.md` |
+| Discussion | `05_discussion.md` |
+| Combined Results and Discussion | `04_results.md` and `05_discussion.md` (part 9) |
+| Conclusion | `06_conclusion.md` |
+| Abstract, title, keywords | `01_title_abstract.md` |
 
-The manual sits at `references/claude_writing_manual/`, inside this skill. Read those two
-files, not the folder. In the section files each principle carries a verbatim source quote, its
-supporting sources, and its verification status; 131 of them appear in no other reference
-here. Open `INDEX.md` when unsure which file covers a topic. When the user asks why a rule holds, or needs a source to give a supervisor or reviewer, quote the principle's
-own citation.
+Open only the file for the section being written, not the folder. When the section describes a
+figure or table, also read `references/section_guides/figures_tables.md`. Interpretation placement
+is set in `04_results.md` part 4.
 
-For combined Results and Discussion, read both `section_guides/results.md` and
-`section_guides/discussion.md` (its last block covers the combined format), and the
-relevant Results and Discussion manual blocks. For
-interpretation placement and evidence-calibrated claim strength, the current
-`section_guides/results.md` §해석의 배치와 범위 takes precedence over older blanket separation or fixed-strength
-advice in the source manual and its diagnostic notes. Preserve source quotations as
-historical guidance; do not apply them as universal prohibitions.
+Files `00` to `06` state the rules in force and carry no sources. When the user asks why a rule
+holds, or needs a source to give a supervisor or reviewer, look in
+`../meta-rewriting/references/source-records/`, which keeps the original entries with their quotes.
+If `meta-rewriting` is not installed, say that the source record is not available here.
 
 Three questions the corpus leaves open — **abstract length, title length, abstract voice** —
 are settled by the target journal rather than by evidence. On reaching one, read
@@ -226,7 +226,7 @@ and ask which applies. Record the answer in the draft.
 - What the derived quantities show about this data set belongs with the finding.
   Evidence-supported explanations, including literature-based mechanisms, may also
   belong in Results when needed to understand or evaluate that finding. Use
-  `section_guides/results.md` §해석의 배치와 범위 for placement,
+  `claude_writing_manual/04_results.md` part 4 for placement,
   evidence and scope; reserve broader synthesis
   and extensions for Discussion when separate. Do not invent a mechanism merely to
   give a derived result an interpretation.
@@ -278,7 +278,7 @@ about to be deleted is wasted effort.
 
 ### Local pass (language)
 
-- [ ] The draft holds up against each principle in `claude_writing_manual/00_universal.md` and the
+- [ ] The draft holds up against `claude_writing_manual/00_universal.md`, the section file, and the
       settings in `section_guides/common.md`
 - [ ] The English and Korean versions still say the same thing
 
@@ -409,21 +409,13 @@ the numbers themselves.
 | `references/data_analysis.md` | Loop 3 §3-2 — Results, Discussion, figure/table requests | Competing-explanation procedure, menu of derived quantities with the assumption each needs, where derived results go |
 | `scripts/derive.py` | Loop 3 §3-2 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
 | `references/parallel-processing.md` | Loop 1 counts 3+ Knowledge files, 2+ PDFs, or figures and tables both | Dispatch thresholds, subagent prompts, merge rule |
-| `references/section_guides/<section>.md` | Phase 3, 3.5 — only the section being written | **How** to write it: structure, transitions, worked phrasing, section rules. `results.md` also sets interpretation placement; `discussion.md` also covers combined Results and Discussion |
 | `references/section_guides/common.md` | Phase 3, 3.5 — every section | Citation density, tense table, voice policy, reporting verbs, abbreviations, wording to replace |
 | `references/section_guides/figures_tables.md` | Phase 3 — when describing a figure or table | Figure and table reading steps, description patterns by figure type, combined interpretation |
 | `references/section_guides/web_search.md` | Loop 4 — when a web search is run | Query construction, trusted academic sources, source priority |
 | `references/citation-and-verification.md` | Phase 4 | APA 7 required fields, in-text forms per source type, Step 3 fidelity procedure, report template, post-verification correction rules |
-| `references/claude_writing_manual/` | Phase 3, 3.5 — `00_universal.md` + the section file | `00_universal.md`: the principles that hold in every section. Section file: **what must be in it** — required elements, anti-patterns, and a verbatim source quote behind each. `DECISIONS.md` for the three journal-bound questions; `DIAGNOSTIC-MAP.md` when references appear to disagree |
-
-The section guides and the manual do not substitute for each other. Writing Methods,
-`methods.md` and `common.md` give the sentence patterns and the passive-voice policy; that the
-section needs an ethics-approval statement, pre-specified subgroups, primary and secondary
-endpoints, and supplier contacts for materials is in the manual alone. The Introduction
-anti-patterns — opening with your own lab's development history, opening with praise for
-the field, restating the abstract, chaining objectives together — are in the manual alone.
+| `references/claude_writing_manual/` | Phase 3, 3.5 — `00_universal.md` + the section file | `00_universal.md`: the principles that hold in every section. Section files `01`–`06`: what the section must contain and how to write it; `04_results.md` sets interpretation placement and `05_discussion.md` part 9 covers combined Results and Discussion. `DECISIONS.md` for the three journal-bound questions |
 
 ---
 
-**Version**: 1.5.0 (2026-12-22) — `00_universal.md` is rebuilt as 16 principles
-to read before drafting; SKILL.md and `common.md` no longer repeat them.
+**Version**: 1.6.0 (2026-12-22) — each section has one English manual file,
+`claude_writing_manual/01`–`06`, which replaces the separate section guide.

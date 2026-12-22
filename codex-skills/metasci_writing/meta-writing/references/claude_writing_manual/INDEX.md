@@ -2,8 +2,11 @@
 
 **This is not the norm reference. It is the citation layer behind the norm references.**
 
-`00_universal.md` is the exception: since 2026-12-22 it states the principles in force, without
-quotes or source records, and is read before drafting any section.
+Files `00` to `06` are the exception. Since 2026-12-22 they state the principles in force, without
+quotes or source records: `00_universal.md` for every section, and one file per section that also
+replaces the former section guide. They are read before drafting. Their original entries, with
+quotes and sources, are in `meta-rewriting/references/source-records/`. What follows describes how
+the original manual was built, and still applies to files `07` to `12`.
 
 Three assets already answer *what is correct* and *what is broken*. This folder answers
 *who says so, in what words, and how well verified* — because none of them carry a quotable
@@ -11,7 +14,7 @@ sentence.
 
 | Question | Go to |
 |---|---|
-| How do I write this section? (structure, transitions, phrasing) | `meta-writing/references/section_guides/<section>.md` + `common.md` |
+| How do I write this section? (contents, structure, phrasing) | `00_universal.md` + the section file here, and `../section_guides/common.md` |
 | What is wrong with this paragraph? (single-paragraph diagnosis) | `meta-rewriting/references/section-checklists.md` |
 | Does this section's argument hold? (move analysis, claim strength) | `meta-review/references/argument_checks.md` |
 | Why is this sentence hard to read? (reader cognition) | `meta-rewriting/references/principles.md` |
@@ -69,12 +72,12 @@ Load **`00_universal.md` plus the one file for the section being worked on.** No
 | File | Principles | Covers |
 |---|---:|---|
 | `00_universal.md` | 16 | Principles in force in every section — paragraph and flow, sentences, words, scholarly argument. Rebuilt on 2026-12-22 from the original 54 entries, whose IDs (`paragraph-logic-N`, `section-structure-N`), quotes, and sources are kept in `meta-rewriting/references/source-records/00_universal.md` |
-| `01_title_abstract.md` | 45 | Title, abstract, keywords |
-| `02_introduction.md` | 39 | Introduction, literature review, objectives, hypotheses |
-| `03_methods.md` | 26 | Methods — reproducibility, design, endpoints, ethics, statistics, instruments |
-| `04_results.md` | 20 | Results, figures, tables |
-| `05_discussion.md` | 24 | Discussion, limitations, future work |
-| `06_conclusion.md` | 2 | Conclusion |
+| `01_title_abstract.md` | merged | Abstract, title, keywords |
+| `02_introduction.md` | merged | Introduction: context, prior work, gap, question and objectives |
+| `03_methods.md` | merged | Methods: detail, measurements, statistics, requirements by study type |
+| `04_results.md` | merged | Results: format, reporting, placing interpretation, captions |
+| `05_discussion.md` | merged | Discussion, and combined Results and Discussion |
+| `06_conclusion.md` | merged | Conclusion |
 | `07_references.md` | 17 | Citation mechanics, what to cite and what not, reference handling |
 | `08_authorship_acknowledgements.md` | 2 | Authorship, acknowledgements |
 | `09_submission.md` | 26 | Venue choice, compliance, pre-submission checks, review process, rejection and resubmission |

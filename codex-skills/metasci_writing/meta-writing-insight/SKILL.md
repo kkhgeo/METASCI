@@ -60,8 +60,8 @@ shared manuals cannot drift.
 |---|---|---|
 | Exploration and output formats | `../meta-writing/references/writing_template.md` | Loops 1–5, §5-0 skeleton table, output blocks A–G |
 | Parallel dispatch rules | `../meta-writing/references/parallel-processing.md` | Subagent thresholds |
-| Section craft | `../meta-writing/references/section_guides/<section>.md` + `common.md` in the same folder; `figures_tables.md` when describing a figure or table | Structure, tense, citation density |
-| Required elements | `../meta-writing/references/claude_writing_manual/` | `00_universal.md` + section file |
+| Section settings | `../meta-writing/references/section_guides/common.md`; `figures_tables.md` in the same folder when describing a figure or table | Citation density, tense, voice |
+| Section manual | `../meta-writing/references/claude_writing_manual/` | `00_universal.md` + the file for the section: contents, structure, wording |
 | Citation verification | `../meta-writing/references/citation-and-verification.md` | Phase 6 |
 
 **`meta-writing` must be installed alongside.** If a path does not open, tell the user
@@ -208,8 +208,8 @@ one.** Save all frames and the choice to `insight/frames.md`.
 ## Phase 4 — Draft
 
 Write prose for the chosen skeleton under every `meta-writing` Phase 3 rule (Core Rules,
-Source Language Discipline), reading the section's guide file, `section_guides/common.md`,
-and `00_universal.md` plus the section file in the manual. Then run `meta-writing`
+Source Language Discipline), reading `section_guides/common.md`, and
+`00_universal.md` plus the section file in the manual. Then run `meta-writing`
 Phase 3.5 once. While drafting:
 
 - **Specific details come from the files only.** Sample IDs, site names, analytical

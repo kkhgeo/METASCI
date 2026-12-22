@@ -31,10 +31,9 @@ to write academic paper sections.
 | Results | "This study showed ~ (Figure 1)" | "Similar to (Chen et al., 2024)" |
 | Discussion | "The observed pattern suggests ~" | "Explained by Chen (2024)'s model" |
 
-**Knowledge Sources Priority:**
-1. Knowledge folder (markdown) — Already structured knowledge, always first priority
-2. PDF folder — Supplements papers not covered by Knowledge
-3. Web search — Latest information or gap filling
+**Knowledge Sources:** use the Knowledge files to find what is known and where. For a claim the
+paragraph rests on, open the paper itself when it is available. The Knowledge file is an index and a
+memory aid, not the authority. Search the web for what neither covers.
 
 ---
 
@@ -81,6 +80,9 @@ How to read it:
   of the manuscript.
 - **Do not redraft finished text.** If the map or the section file says a paragraph is written or
   approved, leave it and say so. Read it for terms, tense, and what has already been said.
+- **What the map dropped stays out of the text**, in every section, not only where the note sits. This
+  covers evidence, comparisons, and readings marked as considered but not used. Before adding
+  evidence that the paragraph's row does not list, search the whole map for it.
 - **The map is a plan, not evidence.** Check its numbers, claims, and figure and table labels against
   the sources. It names sources more often than it gives paths, so look for the files beside the
   map and in the working folder.
@@ -104,12 +106,16 @@ Then, for each unwritten paragraph in the map's order:
    departs from the map and why, what is still marked, and any decision the map should record. In the
    same message, ask the questions for the next paragraph.
 
+Write the paragraph the map asks for. If the evidence suggests a better claim or order, a finding the
+map lacks, or a use for something it dropped, say so in one or two sentences when you hand it over,
+and leave the decision to the author.
+
 Revise from the author's comments before moving on. If they ask for the whole section at once, ask
 all the questions first, then write through without stopping.
 
 Save approved paragraphs in the section file the map names, if it names one, without touching the
 text already there. Do not edit the map. After the last paragraph, check the section as a whole and
-give the output blocks.
+give the closing blocks of **Output Format**.
 
 If the map plans sections only, propose the paragraphs of the requested section in a short list,
 and settle them with the author before the first paragraph. If it plans sentences, keep their order
@@ -119,8 +125,8 @@ as far as later decisions keep them.
 
 ## Order of Work
 
-Without a map, write the section in one run, in this order. With a map, steps 2 to 7 run once per
-paragraph.
+Without a map, write the section in one run, in this order. With a map, each paragraph goes through
+steps 2 to 7, reusing what earlier paragraphs already read and established.
 
 | Step | Do | Read at this point |
 |---|---|---|
@@ -210,9 +216,12 @@ abbreviations. Then add to the task spec what the section needs and the inputs l
 
 ## Exploration and Analysis (Phase 2)
 
-Follow the five loops below. `references/writing_template.md` §Loop 1-5 adds the extraction
-format, the My Data procedure, the gap-report template, and per-source handling. Open it when a
-step needs a format or a rule the summary does not supply.
+Reading is done when every claim the paragraph makes has a source or a value behind it, or is marked
+as lacking one. The five loops below name the kinds of work, not a fixed sequence: move between them
+as the evidence requires, and look up literature when the analysis calls for it.
+
+`references/writing_template.md` §Loop 1-5 adds the extraction format, the My Data procedure, and
+per-source handling. Open it when a step needs a format or a rule the summary does not supply.
 
 ```
 Loop 1: Source Scan
@@ -224,8 +233,8 @@ Loop 2: My Data Description
     (section_guides/figures_tables.md); grade each number exact or approximate
 
 Loop 3: Literature Reading
-  - Read up to 5 Knowledge files first, then more Knowledge/PDF as needed, chosen by the
-    patterns found in Loop 2 and by what the section manual requires
+  - Choose what to read by the patterns found in Loop 2 and by what the section manual
+    requires; open the paper itself for the claims the paragraph rests on
   - Extract Claim + Citation pairs
 
 Loop 4: Derived Analysis and Comparison
@@ -238,16 +247,15 @@ Loop 5: Gap Check + Web Search
     (section_guides/web_search.md)
 ```
 
-**The order of Loops 2 and 3 depends on the section.** Results, combined Results and Discussion,
-and Discussion read My Data first, so that its patterns decide which literature to read.
-Introduction reads the literature first. Methods starts from the facts the author supplies about
-samples and instruments, then reads the method references. Conclusion and Abstract start from the
-finished sections of the paper, and use Loops 2-5 only to fill a gap. Loop 4 applies wherever the
-section reports or interprets My Data.
+**What to read first depends on the section.** Results, combined Results and Discussion, and
+Discussion read My Data first, so that its patterns decide which literature to read. Introduction
+reads the literature first. Methods starts from the facts the author supplies about samples and
+instruments, then reads the method references. Conclusion and Abstract start from the finished
+sections of the paper, and go back to the sources only to fill a gap. Loop 4 applies wherever the
+section explains a pattern in My Data.
 
-Loop 1 counts the sources. At 3 or more Knowledge files, 2 or more PDFs, or figures and
-tables both present, read `references/parallel-processing.md` and use subagents within a loop.
-Finish one loop before starting the next. One or two sources run sequentially.
+Read the author's figures, tables, and data yourself, together. Consider subagents only for a large
+set of papers that can be read independently (`references/parallel-processing.md`).
 
 ### Gap Check Criteria
 
@@ -255,7 +263,7 @@ Finish one loop before starting the next. One or two sources run sequentially.
 |----------|------------------|----------|
 | Unsupported claim | A planned claim rests on prior work and no source read so far supports it | Additional PDF/Web search; narrow the claim or report the gap if none is found |
 | Insufficient comparison data | No prior studies matching My Data patterns | Web search |
-| Insufficient recent research | No studies from the last three years | Web search |
+| Possibly outdated basis | The claim depends on the current state of the field, such as a gap or a novelty claim, and no recent work was checked | Web search for recent work |
 | Insufficient interpretation basis | A planned explanation in Results, combined Results and Discussion, or Discussion lacks necessary support | Identify the missing support; consult sources or narrow/defer the explanation |
 
 ---
@@ -274,10 +282,8 @@ Before drafting, check the claims the skeleton rests on against their sources. A
 from a Knowledge file is secondhand (Constraints, Secondary citations). Drop or narrow what the
 source does not support.
 
-Do not stop to have the skeleton approved. Go straight on to the draft, and give the skeleton table
-in output block A so that the author can check the argument afterwards. Mark there a `Core message` you
-derived yourself, any interpretation the sources do not settle, any missing facts, and any place
-where the text departs from the structure map.
+Do not stop to have the skeleton approved. Go straight on to the draft. Without a map, give the
+skeleton table with the output so that the author can check the argument afterwards.
 
 ### Step 2. Draft
 
@@ -351,8 +357,6 @@ about to be deleted is wasted effort. Revise the English only.
 
 - [ ] With a map: look for each phrase the map bans, in its English form too, and check its tense and terms
 
-Record what changed in this pass — it feeds A) Approach Checklist.
-
 ---
 
 ## Verification (Phase 4)
@@ -360,7 +364,7 @@ Record what changed in this pass — it feeds A) Approach Checklist.
 The five steps below are the sequence — follow them directly.
 `references/citation-and-verification.md` supplies what each step needs: in-text citation
 forms per source type, APA 7 required fields, the Step 3 fidelity procedure, the
-post-verification correction rules, and the report template Step 5 fills in.
+post-verification correction rules, and the tables of the full verification report.
 
 ### Verification Summary
 
@@ -372,7 +376,7 @@ Step 3b: Derived-number check (recompute every derived value in the text from th
          data with scripts/derive.py or Bash; check every summary sentence, such as
          "most of the decrease occurred between X and Y", against those numbers)
 Step 4: Source-specific verification (Knowledge original cross-check, PDF metadata, Web URL)
-Step 5: Generate verification report (PASS / ISSUES FOUND status + issue list)
+Step 5: Report what the author must act on, once each (Output Format, Notes to the author)
 ```
 
 **Step 3 is not optional.** Steps 1-2 only prove that a citation *exists* and is formatted
@@ -385,20 +389,16 @@ paragraph: the paragraph must still hold together, and the correction must not c
 sentence. Repeat Step 3 or 3b for a sentence that now makes a different claim.
 
 ### Verification Checklist
-- [ ] All in-text citations exist in References
-- [ ] No orphan references
-- [ ] APA 7 format compliance
-- [ ] **Each claim is supported by the source cited for it** (not just that the source exists)
-- [ ] **Citations inherited from a Knowledge file were traced to their original source**,
-      or are flagged as unverified secondary citations
-- [ ] My Data references (Figure/Table) match actual files
-- [ ] **Every supplied figure/table is referenced somewhere in the text** (reverse check)
-- [ ] Values read from figure images are marked approximate unless taken from raw data
-- [ ] **Every derived value was recomputed and matches; no summary sentence contradicts
-      the draft's own numbers**
+
+What the steps above do not cover:
+
+- [ ] Each causal or mechanistic statement names what supports it (Interpretation Boundary)
+- [ ] Figure and table references match the actual files, and every figure or table supplied for this
+      section or paragraph is mentioned
+- [ ] Values read from figure images carry `~` unless taken from raw data
 - [ ] No r, R², slope or p value appears unless the data or a stated computation supplies it
-- [ ] No fabrication of DOI/URL/year/author
-- [ ] No verbatim sentences carried over from sources without quotation marks
+- [ ] No sentence is carried over from a source without quotation marks
+- [ ] With a map: nothing it dropped has come back into the text
 
 ---
 
@@ -414,29 +414,23 @@ For bilingual output, translate once the English is verified.
 
 ## Output Format
 
-The seven blocks below are the deliverable. `references/writing_template.md` §출력 형식 상세
-holds the fill-in template for each, including the G) AI Assistance Log disclosure draft.
+Deliver the text with its references, then what the author needs to act on. Say each thing once, in
+the block where it belongs.
 
-A paragraph written from a map is handed over as described in **Write one paragraph at a time**; the
-blocks follow once, after the last paragraph. All output consists of the following 7 sections:
+| Block | When | Content |
+|---|---|---|
+| **Main Text** | Always | English paragraphs and the Korean translation, labelled as a draft |
+| **References** | Always | APA 7, one alphabetical list, no source-type grouping or markers |
+| **Notes to the author** | Always | Only what needs the author: claims that could not be confirmed, approximate readings, missing facts, derived values with their computation and assumptions, a `Core message` or interpretation you supplied, departures from the map, questions. Leave out checks that passed |
+| **AI Assistance Log** | Once per section | What this run did and did not do, and a disclosure draft |
+| **Full record** | When the author asks, or once after a whole section | Skeleton table, sources read, verification tables |
 
-| Section | Content |
-|---------|---------|
-| A) Approach Checklist | 3-8 step task summary (English + Korean) and the skeleton table |
-| B) Source Summary | Summary by source type + gap report |
-| C) Main Text | English paragraphs + Korean translation |
-| D) References | APA 7, single alphabetical list (no source-type grouping/markers) |
-| E) Self-Assessment | Quality checklist (self-reported — not quality assurance) |
-| F) Verification Report | Reference verification report |
-| G) AI Assistance Log | What this skill did and did not do + disclosure draft |
+One paragraph written from a map is handed over as the first three blocks only (**Write one paragraph
+at a time**). `references/writing_template.md` §출력 형식 상세 holds the templates.
 
-**C) Main Text is a draft, not a finished section.** Label it as such. The author decides
-the argument, validates the interpretation, and owns the final wording. Where a sentence
-rests on an interpretive judgement the sources do not settle, flag it inline for the author.
-
-**E) and F) are self-reports.** A `✅ PASS` means the checks in this run found no issues,
-not that the text is correct. State that alongside the verdict, and cite the file or item
-that each check was verified against rather than asserting quality in the abstract.
+The author decides the argument, validates the interpretation, and owns the final wording. Where a
+sentence rests on an interpretive judgement the sources do not settle, flag it inline. Verification is
+a self-report: it can say that this run found no issue, not that the text is correct.
 
 ---
 
@@ -446,6 +440,12 @@ that each check was verified against rather than asserting quality in the abstra
 - Transcribe every DOI, URL, year, and author name from the source in front of you.
   A field you cannot see gets `[missing: field]`
 - Web search results carry their source and access date
+- Write "we found no study" only when a search was made, and tell the author where. Otherwise say
+  what was not checked in the notes, not in the manuscript
+- Keep the reference list in step with the text yourself: add an entry when its details are visible
+  in a source you opened, including one found on the web, and drop an entry nothing cites. Report
+  these changes in one line. Ask only about entries the author supplied, and about anything that
+  changes a claim
 - **Secondary citations**: Claim-Citation pairs harvested from a Knowledge markdown are
   secondhand — the Knowledge file reports what some other paper said. Before citing that
   original author, confirm the claim against the original work. If the original is not
@@ -484,10 +484,10 @@ the numbers themselves.
 
 | File | Read when | What only this file has |
 |------|-----------|-------------------------|
-| `references/writing_template.md` | Phase 2, the skeleton, and the output | Extraction formats, My Data analysis procedure, gap-report template, skeleton table, per-source handling, output templates |
+| `references/writing_template.md` | Phase 2, the skeleton, and the output | Extraction formats, My Data analysis procedure, skeleton table, per-source handling, output templates |
 | `references/data_analysis.md` | Loop 4 — when a paragraph explains a pattern in My Data | Competing-explanation procedure, menu of derived quantities with the assumption each needs |
 | `scripts/derive.py` | Loop 4 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
-| `references/parallel-processing.md` | Loop 1 counts 3+ Knowledge files, 2+ PDFs, or figures and tables both | Dispatch thresholds, subagent prompts, merge rule |
+| `references/parallel-processing.md` | A large set of papers can be read independently | What can be split, subagent prompts, merge rule |
 | `references/section_guides/common.md` | Phase 1, before the sources — every section | When to cite, tense table, voice policy, reporting verbs, abbreviations, wording to replace |
 | `references/section_guides/figures_tables.md` | Loop 2 — when reading a figure or table | Figure and table reading steps, comparison with prior work, combined interpretation |
 | `references/section_guides/web_search.md` | Loop 5 — when a web search is run | Query construction, trusted academic sources, source priority |
@@ -496,5 +496,5 @@ the numbers themselves.
 
 ---
 
-**Version**: 1.10.0 (2026-12-22) — citation counts, paragraph lengths, and sentence templates are gone;
-the claim and its evidence decide them. The AI Assistance Log records only what the run did.
+**Version**: 1.11.0 (2026-12-22) — the output is the text, its references, and what the author must act
+on; reading ends when the claims are supported; what the map dropped stays out of the text.

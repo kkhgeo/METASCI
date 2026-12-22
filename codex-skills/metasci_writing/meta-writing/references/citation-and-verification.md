@@ -19,8 +19,7 @@
 > **소스 유형(Knowledge/PDF/Web)은 본문·References에 표기하지 않는다.**
 > APA 7에서 인용 형식은 "어디서 그 문헌을 읽었는지"와 무관하게 동일하다.
 > 별표(*)·단검표(†) 같은 출처 구분 기호를 본문에 붙이지 않는다.
-> 소스 유형 추적이 필요하면 **내부 검증용으로만** B) Source Summary와
-> 검증 보고서(아래 §3)의 표에 기록한다.
+> 소스 유형 추적이 필요하면 **내부 검증용으로만** 검증 보고서(아래 §3)의 표에 기록한다.
 
 ### 1.2 In-text Citation 형식
 
@@ -161,7 +160,7 @@ Knowledge에서 온 인용마다:
    없으면 삭제
 ```
 
-결과는 보고서의 "Derived-Number Check" 표에 남긴다.
+파생 수치는 계산과 가정을 함께 저자에게 알린다.
 
 ### Step 4: 소스별 검증
 
@@ -175,7 +174,10 @@ My Data:
   - 이미지 판독 수치가 근사(~) 표기되었는지 확인
 ```
 
-### Step 5: 검증 보고서 생성
+### Step 5: 보고
+
+평소에는 저자가 확인하거나 정해야 할 것만 한 번 알린다(SKILL.md §Output Format). 아래 표는 저자가
+요청하거나 섹션 전체를 마쳤을 때 쓰고, 해당하는 표만 채운다.
 
 ```markdown
 ## Reference Verification Report
@@ -250,68 +252,21 @@ My Data:
 
 ---
 
-## 4. Self-Assessment Checklist
-
-글쓰기 + 검증 완료 후 최종 품질 점검.
-
-> **이것은 자기 보고이며 품질 보증이 아니다.** 각 ✅에는 무엇을 근거로 확인했는지
-> (파일명·항목·페이지) 병기한다. 근거를 댈 수 없는 항목은 체크하지 않는다.
-> 산출물이 우수하다고 스스로 주장하는 표현은 쓰지 않는다.
-
-**English:**
-- [ ] All in-text citations have matching references
-- [ ] No orphan references (all refs cited in text)
-- [ ] Reference format validated (APA 7)
-- [ ] No missing fields in references
-- [ ] Each claim was checked against the source cited for it (Step 3)
-- [ ] Citations inherited from Knowledge files were traced to the original, or flagged
-- [ ] My Data references (Figure/Table) match actual files
-- [ ] Every supplied figure/table is referenced in the text (reverse check)
-- [ ] Values read from images are marked approximate
-- [ ] In-text citations use one uniform APA 7 form (no * / † source-type markers)
-- [ ] Source types tracked internally only (not in manuscript text or References)
-- [ ] Web search results verified for reliability
-- [ ] No fabricated DOIs, URLs, years, or authors
-- [ ] No verbatim source sentences carried into the manuscript without quotation marks
-- [ ] Each causal or mechanistic statement names what supports it: an analysis in this study, a
-      source that was read, or a stated assumption. A hypothesis is marked as one and gives its rationale
-
-**한국어:**
-- [ ] 모든 본문 인용이 참고문헌에 존재
-- [ ] 고아 참고문헌 없음
-- [ ] 참고문헌 형식 검증됨 (APA 7)
-- [ ] 참고문헌에 누락 필드 없음
-- [ ] 각 주장을 그 인용 원본과 대조함 (Step 3)
-- [ ] Knowledge 경유 인용을 원문 확인했거나 2차 인용으로 표시함
-- [ ] 내 데이터 참조(Figure/Table)가 실제 파일과 일치
-- [ ] 제공된 모든 그림·표가 본문에 언급됨 (역방향 확인)
-- [ ] 이미지에서 읽은 수치를 근사값으로 표기함
-- [ ] 본문 인용이 단일 APA 7 형식 (소스타입 */† 마커 없음)
-- [ ] 소스 유형은 내부 검증용으로만 기록 (본문·References 미표기)
-- [ ] Web 검색 결과 신뢰성 확인
-- [ ] DOI/URL/연도/저자 조작 없음
-- [ ] 소스 원문 문장을 따옴표 없이 그대로 옮긴 곳 없음
-- [ ] 인과·기전 진술마다 무엇이 뒷받침하는지 밝힘: 이 연구의 분석, 읽은 문헌, 또는 명시한 가정.
-      가설은 가설로 표시하고 그렇게 보는 까닭을 적음
-
----
-
-## 5. 검증 후 수정 규칙
+## 4. 검증 후 수정 규칙
 
 고치거나 지운 문장은 그 단락 안에서 다시 읽는다. 주장이 달라졌으면 Step 3 또는 3b를 다시 한다.
 한국어 번역은 이 확인이 끝난 뒤에 한다.
 
-**대원칙:** *이미 존재하는 정보의 재포맷*은 자동, *새로운 사실의 추가*는
-**검증된 원본(제공된 Knowledge/PDF)이 있을 때만 + 사용자 확인** 후 수행한다.
-어떤 경우에도 DOI·URL·연도·저자·페이지를 추론하거나 지어내지 않는다.
-이는 §4의 "DOI/URL/연도/저자 조작 없음" 원칙을 강제하기 위함이다.
+**대원칙:** 직접 연 원본(Knowledge, PDF, 웹에서 찾은 논문)에 보이는 정보만 더한다. DOI·URL·연도·저자·
+페이지를 추론하거나 지어내지 않는다. 참고문헌 목록은 본문에 맞춰 스스로 정리하고 한 줄로 알린다.
+저자가 준 목록의 항목과 주장이 달라지는 일만 저자에게 묻는다.
 
 | 문제 | 처리 | 사용자 확인 |
 |------|------|------------|
 | APA 7 형식 오류 (기존 정보 재배열) | 자동 재포맷 (새 사실 추가 없음) | 불필요 |
-| 누락 필드 | 제공된 원본에 있으면 보완, 없으면 `[missing: field]` 유지 (추측 금지) | 보완 시 ✅ |
-| 누락된 참고문헌 | 제공된 원본에 메타데이터가 있을 때만 추가 제안, 없으면 추가하지 않음 | ✅ (필수) |
-| 고아 참고문헌 | 자동 삭제 금지 — 삭제/인용 추가 중 선택 요청 | ✅ |
+| 누락 필드 | 연 원본에 있으면 보완, 없으면 `[missing: field]` 유지 (추측 금지) | 불필요 (보고는 함) |
+| 누락된 참고문헌 | 연 원본에 서지가 있으면 추가, 없으면 보이는 필드만 적고 나머지는 `[missing: field]` | 불필요 (보고는 함) |
+| 고아 참고문헌 | 이번 실행에서 만든 항목이면 삭제. 저자가 준 항목이면 지우지 않고 묻는다 | 저자가 준 항목만 ✅ |
 | Figure/Table 번호 불일치 | 자동 변경 금지 — 확인 요청 | ✅ |
 | 주장이 인용 원본보다 강함 (과장) | 원본이 지지하는 수준으로 문장 약화 (자동) | 불필요 (보고는 함) |
 | 주장을 원본에서 확인 불가 | 문장 삭제 금지 — `[unverified claim]` 표기 후 보고 | ✅ |
@@ -327,4 +282,4 @@ My Data:
 
 ---
 
-**Version**: 1.2.0
+**Version**: 1.3.0

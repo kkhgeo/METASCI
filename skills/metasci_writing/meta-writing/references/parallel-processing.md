@@ -1,17 +1,8 @@
 # Parallel Processing (Subagent)
 
-Read this when Loop 1 counts enough sources to make parallel reading worthwhile.
-For one or two sources, run sequentially — dispatch overhead exceeds the saving.
-
-## Dispatch thresholds
-
-| Condition | Action |
-|---|---|
-| 3 or more Knowledge files | Dispatch one subagent per file |
-| 2 or more PDFs | Dispatch one subagent per file |
-| Figures and tables both present | Dispatch one subagent per data type |
-| 2 or more web queries | Dispatch one subagent per query |
-| 1-2 sources total | Run sequentially |
+Read the author's figures, tables, and data yourself, together: what one shows changes how the other
+reads. Consider subagents only for a large set of papers, or of web queries, that can be read
+independently. A handful is quicker to read directly.
 
 ## What parallelises, and what does not
 
@@ -19,13 +10,12 @@ For one or two sources, run sequentially — dispatch overhead exceeds the savin
 |---|---|---|
 | Reading several Knowledge files | Yes | Independent inputs |
 | Reading several PDFs | Yes | Independent inputs |
-| Analysing My Data (figures + tables) | Yes | Independent inputs |
+| Analysing My Data (figures + tables) | No | Read together, each informs the other |
 | Web search across several queries | Yes | Independent inputs |
 | Skeleton and writing (Phase 3) | No | Requires the merged source set |
 | Verification (Phase 4) | No | Depends on the finished draft |
 
-Parallelise within a loop, not across loops: the patterns found in My Data decide which literature
-to read. Derived analysis (Loop 4), Phase 3, and Phase 4 are sequential.
+Where My Data comes first, look at it before dispatching: its patterns decide which literature to read. Derived analysis (Loop 4), Phase 3, and Phase 4 are sequential.
 
 ## Subagent prompt — Knowledge file reading
 

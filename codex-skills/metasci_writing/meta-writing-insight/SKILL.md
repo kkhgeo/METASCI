@@ -58,8 +58,8 @@ shared manuals cannot drift.
 
 | Reads | Path | For |
 |---|---|---|
-| Exploration and output formats | `../meta-writing/references/writing_template.md` | Loops 1–5, §골격 확정 skeleton table, output blocks A–G |
-| Parallel dispatch rules | `../meta-writing/references/parallel-processing.md` | Subagent thresholds |
+| Exploration and output formats | `../meta-writing/references/writing_template.md` | Loops 1–5, §골격 확정 skeleton table, output templates |
+| Parallel dispatch rules | `../meta-writing/references/parallel-processing.md` | When to use subagents, prompts |
 | Section settings | `../meta-writing/references/section_guides/common.md`; `figures_tables.md` in the same folder when describing a figure or table | When to cite, tense, voice |
 | Section manual | `../meta-writing/references/claude_writing_manual/` | `00_universal.md` + the file for the section: contents, structure, wording |
 | Citation verification | `../meta-writing/references/citation-and-verification.md` | Phase 6 |
@@ -269,7 +269,7 @@ Run `meta-writing` Phase 4 in full: Steps 1–5 and the Verification Checklist. 
 (claim-source fidelity) is not optional. Add two checks:
 
 - **Numbers.** Every number in the text matches a value in My Data or the brief, with
-  the same unit. A derived value (a ratio, a percent change) lists its calculation in F).
+  the same unit. A derived value (a ratio, a percent change) lists its calculation in the notes to the author.
   Values read from a figure image keep `~` as `meta-writing` §My Data Handling requires.
 - **Author statements.** Using the working copy's marks, every `[AUTHOR]` sentence reads
   as the author's own statement ("we observed", "this study") and carries no citation.
@@ -280,16 +280,16 @@ Then remove the provenance marks and write `insight/final.md`.
 
 ## Output
 
-The seven `meta-writing` blocks (A–G, templates in `writing_template.md` §출력 형식 상세),
-plus one:
+The `meta-writing` output blocks, including the full record (templates in `writing_template.md`
+§출력 형식 상세), plus one:
 
 | Block | Content |
 |---|---|
-| A–F | As in `meta-writing`. In draft mode, A) links to `insight/changes.md` |
-| G) AI Assistance Log | Check **전환적** (transformative) as the intervention level, because the skill proposed the argument frames. List what the author supplied (the brief, the frame choice, the rewritten paragraphs) separately from what the model produced. |
-| **H) Brief Preservation** | Each `[MUST-KEEP]` with the sentence that carries it; each `[BOUNDARY]`; the `[OPEN]` items still awaiting the author; the frames not chosen, kept for revision rounds |
+| Main Text, References, Notes to the author, Full record | As in `meta-writing`. In draft mode, the notes link to `insight/changes.md` |
+| AI Assistance Log | Choose **전환적** (transformative) as the intervention level, because the skill proposed the argument frames. List what the author supplied (the brief, the frame choice, the rewritten paragraphs) separately from what the model produced. |
+| **Brief Preservation** | Each `[MUST-KEEP]` with the sentence that carries it; each `[BOUNDARY]`; the `[OPEN]` items still awaiting the author; the frames not chosen, kept for revision rounds |
 
-Label C) Main Text as a draft.
+Label the Main Text as a draft.
 
 ---
 
@@ -297,7 +297,7 @@ Label C) Main Text as a draft.
 
 - **Human-like is not detector evasion.** Never use or optimise against an AI detector,
   and never strip provenance marks, hidden characters, C2PA data, or document metadata.
-  G) must disclose AI assistance.
+  The AI Assistance Log must disclose AI assistance.
 - **Originality never comes from unsupported claims.** A sentence that is new because it
   asserts something no source or brief fragment supports is removed or marked
   `[interpretation needed — no supporting source]`.
@@ -319,7 +319,7 @@ insight/
 ├── draft_working.md     Phase 4, draft with [F#] provenance marks
 ├── changes.md           Phase 4, changed sentences and reasons (draft mode only)
 ├── brief_check.md       Phase 4, result of the brief check
-└── final.md             Phase 6, output blocks A–H
+└── final.md             Phase 6, all output blocks
 ```
 
 ---

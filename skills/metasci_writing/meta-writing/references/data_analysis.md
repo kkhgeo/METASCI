@@ -54,7 +54,7 @@ could do, never estimated.
 
 - **Compute, don't eyeball.** When a data file (CSV/Excel) exists, compute
   every derived value with `scripts/derive.py` or a short Bash command, and
-  keep the command in the Approach Checklist. Arithmetic done in the head is
+  give the command in the notes to the author. Arithmetic done in the head is
   the most common source of a derived number that contradicts the draft's own
   figures.
 - **Grade each number.** Exact (from a data file), approximate (read off an

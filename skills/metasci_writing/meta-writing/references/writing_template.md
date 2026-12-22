@@ -38,9 +38,8 @@
    - 파일명으로 관련성 판단
 
 5. **탐색 계획 수립**
-   - 어떤 파일을 어떤 순서로 읽을지
+   - 어떤 파일을 먼저 읽을지
    - My Data 중 분석 대상 확정
-   - 예상 소요 루프 수
 
 ---
 
@@ -52,7 +51,8 @@
 출력: 패턴과 수치 정보 (정확/근사 등급)
 ```
 
-Results·통합형·Discussion은 이 단계를 문헌보다 먼저 한다. Introduction은 Loop 3을 먼저 한다.
+Results·통합형·Discussion은 데이터를 문헌보다 먼저 본다. Introduction은 문헌을 먼저 읽는다. 그 밖에는
+필요에 따라 Loop 사이를 오간다.
 
 **그림(Figure) 처리:**
 ```
@@ -104,13 +104,13 @@ Results·통합형·Discussion은 이 단계를 문헌보다 먼저 한다. Intr
 
 ```
 목적: Knowledge 마크다운 파일에서 선행연구 지식 추출
-입력: 선별된 Knowledge 파일 (최대 5개)
+입력: 선별된 Knowledge 파일과 PDF
 출력: 중간 결과 A
 ```
 
 ### 작업 절차
 
-1. Knowledge 파일 순차 읽기 (Loop 2의 패턴과 섹션 매뉴얼이 요구하는 내용을 기준으로 고른다)
+1. Knowledge 파일 읽기 (Loop 2의 패턴과 섹션 매뉴얼이 요구하는 내용을 기준으로 고른다)
 2. 요청 섹션/주제 관련 카테고리 추출:
    - Theoretical Foundations (이론적 기반)
    - Empirical Precedents (실증적 선례)
@@ -129,18 +129,10 @@ Results·통합형·Discussion은 이 단계를 문헌보다 먼저 한다. Intr
 | [방법론 정보] | Author2 et al. (Year) | Methodological Heritage | Knowledge |
 ```
 
-### 추가 소스 읽기
+### 원문 읽기
 
-```
-1. 남은 Knowledge 파일 읽기 (있으면)
-2. PDF 읽기 필요 여부 판단:
-   - Knowledge에서 커버 안 된 주제?
-   - 사용자가 특정 PDF 지정?
-   - 내 데이터 해석에 필요한 추가 정보?
-3. PDF 읽기 (필요시)
-   - 관련 섹션에서 정보 추출
-   - 소스 표기: [PDF]
-```
+Knowledge 파일은 무엇이 어디에 있는지 찾는 색인으로 쓴다. 단락이 기대는 주장은 논문을 구할 수 있으면
+원문을 열어 확인한다. Knowledge가 다루지 않는 주제와 저자가 지정한 PDF도 읽는다(소스 표기: [PDF]).
 
 ---
 
@@ -195,7 +187,7 @@ Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **
 ```
 목적: 지식 갭 식별 + Web 검색으로 보완
 입력: 중간 결과 A + B, Web 검색 허용 여부
-출력: 중간 결과 C + 갭 보고서
+출력: 중간 결과 C + 채우지 못한 공백
 ```
 
 ### 갭 체크 항목
@@ -203,38 +195,13 @@ Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **
 ```
 □ 선행연구에 기대는 주장마다 그것을 뒷받침하는 문헌을 읽었는가?
 □ 핵심 키워드 모두 커버?
-□ 최신 연구 포함? (최근 3년)
-□ 지역별 데이터 균형?
+□ 연구 공백이나 새로움처럼 분야의 현재 상태에 기대는 주장이면, 최근 연구를 확인했는가?
 □ 방법론 정보 충분?
 □ 내 데이터의 모든 주요 패턴에 대해 비교할 선행연구가 있는가?
 □ Results·통합형·Discussion에서 계획한 해석의 근거가 충분한가?
 ```
 
-### 갭 분석 보고서 템플릿
-
-```markdown
-## 갭 분석 보고서
-
-### 현재 수집된 지식
-- Knowledge: N claims from N files
-- PDF: N claims from N files
-- My Data: Figure N개, Table N개 분석 완료
-- Total: N claims
-
-### 갭 체크 결과
-
-| 항목 | 상태 | 조치 |
-|------|------|------|
-| 선행연구에 기대는 주장의 근거 | ✅ / ❌ [근거가 없는 주장] | - / PDF/Web 검색 |
-| 내 데이터 비교 대상 확보 | ✅ / ❌ | - / Web 검색 |
-| 최근 3년 연구 | ✅ / ❌ | - / Web 검색 |
-| 해석 근거 충분 | ✅ / ❌ | - / PDF/Web 검색 |
-
-### Web 검색 계획 (필요시)
-- 쿼리: "[주제 키워드]"
-- 대상: Google Scholar, ScienceDirect
-- 목표: [부족한 정보] 보완
-```
+채우지 못한 공백은 저자에게 전할 말에 한 번 적는다.
 
 ### Web 검색 실행 규칙
 
@@ -244,7 +211,6 @@ Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **
 3. 신뢰성 체크:
    □ 학술 저널/기관 출처?
    □ 저자 정보 확인 가능?
-   □ 최근 5년 이내 발행?
    □ DOI 또는 영구 URL?
 4. 접근 날짜 표기
 5. 신뢰할 수 없는 소스 제외
@@ -259,7 +225,7 @@ Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **
 
 모은 자료를 합치되 내 데이터와 선행연구를 구분해 둔다. 중복은 지우고 소스 유형 태그는 유지한다.
 문장을 쓰기 전에 단락별 논지를 한 줄씩 정한다. 확인을 기다리지 않고 초안으로 넘어가며, 표는
-출력 A)에 실어 저자가 나중에 볼 수 있게 한다. 이 골격이 Phase 3.5의
+지도 없이 쓸 때 출력에 실어 저자가 나중에 볼 수 있게 한다. 이 골격이 Phase 3.5의
 판정 기준이 된다. 구조 지도가 있으면 지금 쓰는 단락의 줄만 옮겨
 근거와 인용을 채우고 한 단락씩 쓴다(SKILL.md §Writing from a Structure Map). 없으면 섹션 매뉴얼의 순서를 따른다.
 
@@ -295,55 +261,11 @@ Core message: [이 글이 관철해야 할 단 하나의 주장]
 
 ## 출력 형식 상세
 
-### A) Approach Checklist (접근법 체크리스트)
+각 블록을 언제 내는지는 SKILL.md §Output Format이 정한다. 같은 내용을 두 블록에 적지 않는다.
 
-3~8개 단계로 수행한 작업 요약. 영어 + 한국어. 그 아래에 골격 표를 싣고, 스스로 도출한
-Core message, 소스가 정해 주지 않는 해석, 빠진 사실을 표시한다.
+### Main Text (본문)
 
-```markdown
-**English:**
-- [1] Started from [structure map / writing.local.md / files in the working folder]
-- [2] Analyzed Figure N ([그림 설명])
-- [3] Read N Knowledge files ([파일명 목록])
-- [4] Gap check: [부족 항목] → [보완 방법]
-- [5] Synthesized all sources → wrote [섹션명]
-- [6] Reference verification → [N of N citations confirmed; what could not be confirmed]
-
-**한국어:**
-- [1] [구조 지도 / writing.local.md / 작업 폴더의 파일]에서 시작
-- [2] Figure N 분석 ([그림 설명])
-- [3] Knowledge 파일 N개 읽기
-- [4] 갭 체크: [부족 항목] → [보완 방법]
-- [5] 모든 소스 종합 → [섹션명] 작성
-- [6] 레퍼런스 검증 → [N개 중 N개 확인, 확인하지 못한 것]
-```
-
-### B) Source Summary (소스 요약)
-
-```markdown
-## 사용된 소스
-
-### My Data (본 연구)
-| 유형 | 파일 | 섹션 배치 |
-|------|------|----------|
-| Figure | [파일명] | [섹션] |
-| Table | [파일명] | [섹션] |
-
-### Knowledge Sources (선행연구)
-| 소스 유형 | 파일/쿼리 | 추출 항목 수 |
-|-----------|----------|-------------|
-| Knowledge | [파일명 목록] | N claims |
-| PDF | [파일명 목록] | N claims |
-| Web Search | "[검색 쿼리]" | N claims |
-
-### 갭 보고
-- [해결됨/미해결] [항목 설명]
-- [보완 방법] [추가된 내용 설명]
-```
-
-### C) Main Text (본문)
-
-영어 + 한국어 이중 출력. 한국어는 검증이 끝난 영어를 옮긴다. (소스 유형은 본문에 표기하지 않는다 — 내부 추적은 B) Source Summary에만 기록.)
+영어 + 한국어 이중 출력. 한국어는 검증이 끝난 영어를 옮긴다. (소스 유형은 본문에 표기하지 않는다.)
 
 > **AI 생성 초안 — 저자 검증·개작 필요.** 논지 선택과 해석의 타당성, 최종 문장은 저자가
 > 결정한다. 소스가 결정해 주지 않는 판단이 들어간 문장에는
@@ -360,29 +282,35 @@ Core message, 소스가 정해 주지 않는 해석, 빠진 사실을 표시한�
 [단락]
 ```
 
-### D) References (APA 7)
+### References (APA 7)
 
 저자 알파벳순 **단일 통합 목록**. `citation-and-verification.md` §2.1 형식 참조.
 
-### E) Self-Assessment
+### Notes to the author (저자에게 전할 말)
 
-`citation-and-verification.md`의 체크리스트 참조.
+저자가 확인하거나 정해야 할 것만, 중요한 순서로 적는다. 통과한 점검은 적지 않는다. 해당하는 것만 쓴다.
 
-### F) Reference Verification Report
+- 확인하지 못한 주장과 인용 (어디를 보면 되는지)
+- 그림에서 읽은 근사값, 빠진 사실
+- 파생 수치: 값, 계산, 가정
+- 스스로 정한 핵심 메시지나 해석, 지도와 달라진 곳과 까닭
+- 질문, 지도에 기록할 결정
 
-`citation-and-verification.md`의 검증 보고서 템플릿 참조.
+### Full record (전체 기록)
 
-### G) AI Assistance Log
+저자가 요청하거나 섹션 전체를 마쳤을 때만 낸다. 골격 표(§골격 확정), 읽은 자료의 목록, 그리고
+`citation-and-verification.md` §3 Step 5의 검증 표를 싣는다.
 
-투고 시 AI 사용 공개(disclosure)를 요구하는 저널이 늘고 있다. A) Approach Checklist에
-재료가 이미 있으므로 그것을 공개용 형식으로 정리한다.
+### AI Assistance Log
+
+투고 시 AI 사용 공개(disclosure)를 요구하는 저널이 늘고 있다. 섹션마다 한 번 적는다.
 
 이번 실행에서 실제로 한 일과 하지 않은 일만, 실행 기록을 보고 적는다: 읽은 자료, 계산한 값,
 제안한 해석, 끝낸 확인과 끝내지 못한 확인. 저자가 이 내용을 투고용 공개문에 옮길 수 있으므로,
 여기의 틀린 줄은 학술지에 내는 거짓 진술이 된다.
 
 ```markdown
-## G) AI Assistance Log
+## AI Assistance Log
 
 ### 개입 층위
 [이번 실행에 맞는 것을 고른다]
@@ -401,15 +329,10 @@ Core message, 소스가 정해 주지 않는 해석, 빠진 사실을 표시한�
 ### 수행하지 않은 작업
 - [하지 않았거나 끝내지 못한 확인, 읽지 못한 자료]
 
-### 저자 확인이 필요한 항목
-- [근사값으로 표기된 수치 목록]
-- [unverified secondary citation 목록]
-- [interpretation needed 표시 위치]
-
 ### 저널 제출용 disclosure 초안
 "During the preparation of this work the author(s) used [tool] to draft and edit
 sections of the manuscript [and to: compute derived values / propose interpretations / search
-the literature — keep what this run did]. The author(s)
+the literature — keep everything this run did, dropping only what it did not]. The author(s)
 reviewed and edited the content and take full responsibility for the content of the
 publication."
 > 실제 문구는 투고처 정책에 맞춰 저자가 조정하십시오.
@@ -487,4 +410,4 @@ publication."
 
 ---
 
-**Version**: 1.2.0
+**Version**: 1.3.0

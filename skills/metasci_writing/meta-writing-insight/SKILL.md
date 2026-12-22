@@ -66,7 +66,7 @@ that `meta-writing` is missing. Never invent a substitute for a missing file.
 
 ## Phase 0 — Setup
 
-Load `writing.local.md` exactly as `meta-writing` §Project Settings Load does, and build
+Find the inputs as `meta-writing` §Starting Point does, and build
 the `meta-writing` `<task_spec>`. Use `./insight/` as the working folder.
 
 **Draft mode.** If the user supplies an existing draft of the section, copy it to

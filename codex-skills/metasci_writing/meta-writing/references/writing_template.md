@@ -11,15 +11,16 @@
 
 ```
 목적: 사용 가능한 소스 파악 및 탐색 계획
-입력: writing.local.md 설정 또는 사용자 지정 경로
+입력: 구조 지도(맵핑 결과), 사용자 지정 경로, writing.local.md 가운데 있는 것
 출력: 탐색 계획
 ```
 
 ### 작업 절차
 
-1. **프로젝트 설정 확인**
-   - writing.local.md가 있으면 읽고 경로 설정 로드
-   - 없으면 사용자에게 소스 경로 질문
+1. **시작 자료 확인** (SKILL.md §Starting Point)
+   - 구조 지도가 있으면 단락마다 기대는 자료의 이름을 뽑아 실제 파일을 찾는다
+   - writing.local.md가 있으면 경로 설정 로드. 없다고 묻거나 만들라고 권하지 않는다
+   - 필요한 자료를 작업 폴더에서도 찾지 못했을 때만 경로를 묻는다
 
 2. **My Data 폴더 확인**
    - figures/ 내 이미지 파일 목록
@@ -259,7 +260,8 @@ Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **
 모은 자료를 합치되 내 데이터와 선행연구를 구분해 둔다. 중복은 지우고 소스 유형 태그는 유지한다.
 문장을 쓰기 전에 단락별 논지를 한 줄씩 정한다. 확인을 기다리지 않고 초안으로 넘어가며, 표는
 출력 A)에 실어 저자가 나중에 볼 수 있게 한다. 이 골격이 Phase 3.5의
-판정 기준이 된다. 단락의 순서는 섹션 매뉴얼과 맵핑에서 받은 내용을 따른다.
+판정 기준이 된다. 구조 지도가 있으면 그 단락과 순서를 그대로 옮기고 근거와 인용을 채운다. 없으면
+섹션 매뉴얼의 순서를 따른다.
 
 ```
 Core message: [이 글이 관철해야 할 단 하나의 주장]
@@ -272,6 +274,7 @@ Core message: [이 글이 관철해야 할 단 하나의 주장]
 ```
 
 - Core message 기여를 한 줄로 못 쓰는 단락은 골격 단계에서 뺀다. 쓰고 나서 빼는 것보다 싸다.
+  구조 지도에 있는 단락은 빼지 말고 출력 A)에 문제를 적는다.
 - `claude_writing_manual/` 섹션 파일의 구성 항목은 *일반 템플릿*이다. 이 표는 *이번 원고*의 논지다.
 - 근거 소스가 비어 있는 단락이 있으면 Loop 5로 돌아가 보완하거나 범위를 줄인다.
 
@@ -300,7 +303,7 @@ Core message, 소스가 정해 주지 않는 해석, 빠진 사실을 표시한�
 
 ```markdown
 **English:**
-- [1] Loaded project settings from writing.local.md
+- [1] Started from [structure map / writing.local.md / files in the working folder]
 - [2] Analyzed Figure N ([그림 설명])
 - [3] Read N Knowledge files ([파일명 목록])
 - [4] Gap check: [부족 항목] → [보완 방법]
@@ -308,7 +311,7 @@ Core message, 소스가 정해 주지 않는 해석, 빠진 사실을 표시한�
 - [6] Reference verification → all citations validated
 
 **한국어:**
-- [1] writing.local.md에서 프로젝트 설정 로드
+- [1] [구조 지도 / writing.local.md / 작업 폴더의 파일]에서 시작
 - [2] Figure N 분석 ([그림 설명])
 - [3] Knowledge 파일 N개 읽기
 - [4] 갭 체크: [부족 항목] → [보완 방법]

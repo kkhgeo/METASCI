@@ -4,7 +4,8 @@ description: >
   Draft a manuscript section that does not exist yet, from the user's own figures,
   tables, and data together with prior-literature sources. Use when the user asks
   for a section to be written ("글쓰기", "섹션 작성", "Results 써줘",
-  "Discussion 작성", "Results and Discussion 작성", "선행연구 정리"), or for a figure or table to be turned into
+  "Discussion 작성", "Results and Discussion 작성", "선행연구 정리"), for a structure map or
+  outline.md to be written up ("맵핑 결과로 써줘", "이 구성대로 써줘"), or for a figure or table to be turned into
   prose ("이 그림 기반으로 써줘", "Figure 해석해줘").
   Not for text that already exists — rewriting a paragraph goes to meta-rewriting,
   argument review against reference papers and a sentence check to meta-review,
@@ -42,13 +43,51 @@ to write academic paper sections.
 
 ---
 
-## Project Settings Load
+## Starting Point
 
-Before starting, search for `writing.local.md` in the current directory.
+Take what the run needs from these places, in this order. What the user says in the request wins.
 
-- **If found**: Load it. Do not stop for confirmation.
-- **If not found**: Ask for the source paths, and mention that copying `writing.local.template.md` to `writing.local.md` saves them for next time.
-- **If the user explicitly specifies paths**: These take priority over writing.local.md.
+1. **A structure map** from `meta-writing-mapping`: in the conversation, a file the user names, or
+   `outline.md` in the working folder. When one covers the requested
+   section, start from it (next section).
+2. **`writing.local.md`** in the working folder, if it exists: paths and writing settings.
+3. **The working folder itself:** look for the figures, tables, data, Knowledge files, and PDFs.
+
+`writing.local.md` is optional. When it is missing, use the defaults in the task spec. Do not ask
+for it or suggest making one. Ask for a path only when a source the section needs is in none of
+these places.
+
+### Starting from a structure map
+
+The map holds a table of paragraphs (단락, 맡은 일, 말하는 바), a description of each paragraph,
+and the questions left for the author. Read it into the task spec:
+
+| In the map | Use it as |
+|---|---|
+| Title and opening lines | Section, scope, and the material the map was based on |
+| Rows of the table and their order | The paragraphs to write, their number, and their order |
+| 맡은 일, 말하는 바 | The role and the claim of each paragraph |
+| First part of a description (written in -다) | What the paragraph must convey, its scope, and its certainty |
+| Second part (written in -습니다) | The evidence it rests on, what is missing, and which points are only proposals. These are notes to the author; keep them out of the manuscript |
+| Effects outside this scope | What to leave for another section |
+
+- **Do not redesign the map.** Its paragraph count replaces the `paragraphs` setting. If the map
+  gives sections only, plan the paragraphs of the requested section within the role it assigns. If
+  it gives sentences, keep their order within that paragraph.
+- **Find the files yourself.** The map names its sources but seldom gives paths. Look for them in
+  the conversation, next to the map file, and in the working folder.
+- **`Core message`:** the map has no such field. Use the one agreed in the conversation, or derive
+  it from the map's claims.
+- **Open questions:** use the answers given in the conversation. Ask only about one whose answer
+  would change the section's main claim. For the others, write no more than the evidence supports
+  and list the question in output block A.
+- **The map is a plan, not evidence.** Check its numbers and claims against the sources, and write
+  the paragraph from the sources instead of translating the description. Where a source does not
+  support the map, narrow the claim and say so in block A.
+- **If the map compares itself with a draft** (초고와 견주면), read the draft too. Keep a paragraph
+  marked 그대로 as it is, and write the others.
+
+If the map covers several sections and the request does not say which to write, ask which one.
 
 ---
 
@@ -56,7 +95,7 @@ Before starting, search for `writing.local.md` in the current directory.
 
 | Step | Do | Read at this point |
 |---|---|---|
-| 1 | Load settings, fill in the task spec, ask only for what is missing (Phase 1) | The section manual and `section_guides/common.md` |
+| 1 | Read the structure map or settings if there are any, fill in the task spec, ask only for what is missing (Phase 1) | The section manual and `section_guides/common.md` |
 | 2 | Scan, read, and analyse the sources (Phase 2) | `writing_template.md` for formats; `figures_tables.md` for figures and tables; `data_analysis.md` for derived analysis |
 | 3 | Write the skeleton, check its key citations (Phase 3) | `00_universal.md`, just before the skeleton |
 | 4 | Draft in English (Phase 3) | |
@@ -70,7 +109,7 @@ The rules under **Constraints** hold from the first step to the last.
 
 ## Input Parsing (Phase 1)
 
-Fill in the task spec from the request and the settings, then read the section manual (below). Ask
+Fill in the task spec from the request, the map, and the settings, then read the section manual (below). Ask
 only for what is missing and cannot be found in the files, in one message. Otherwise go on without
 stopping.
 
@@ -81,8 +120,8 @@ Section: [Introduction/Methods/Results/Results and Discussion/Discussion/Conclus
 Scope: [full section/specific part]
 Focus: [perspective/objective]
 Core message: [the single central claim this text must land — one sentence; "to be derived" if not supplied]
-Mapping handoff: [available paragraph roles, interpretation purposes, supporting evidence,
-  claim limits, and planned Discussion extensions; or "not provided"]
+Structure map: [where it is; per paragraph: name, role, claim, evidence, claim limits, what Discussion
+  will add; open questions; or "not provided"]
 Target reader: [specialist / adjacent-field / general — default: adjacent-field]
 Target journal: [name, with its word limit and format rules if known; or "not decided"]
 Request type: [topic/figure/table]
@@ -96,14 +135,14 @@ My Data:
 Knowledge Sources:
   knowledge_folder: [path or "none"]
   pdf_folder: [path or "none"]
-  web_search: [allowed/not allowed]
+  web_search: [allowed/not allowed, default allowed]
 
 Settings:
   min_citations: [distinct sources across the whole section, default 5; not applied to Results, combined Results and Discussion, Conclusion, or Abstract]
-  paragraphs: [1-3, default 2; an Abstract is one paragraph within the journal's limit]
-  words_per_paragraph: [150-250]
+  paragraphs: [as in the structure map; without one 1-3, default 2; an Abstract is one paragraph within the journal's limit]
+  words_per_paragraph: [default 150-250]
   citation_style: APA 7
-  language: [bilingual/english]
+  language: [bilingual/english, default bilingual]
   results_style: [data-only / with-comparison / with-interpretation, default with-interpretation; for separate Results only]
 </task_spec>
 ```
@@ -111,8 +150,8 @@ Settings:
 > `Core message` is the organizing constraint for the whole draft: every paragraph must
 > advance it, and anything that does not is cut in Phase 3.5. If the user did not supply
 > one, derive a candidate from the sources in Phase 2 and mark it as derived in the output.
-> `Target reader` sets how much jargon is unpacked. Respect an existing mapping handoff
-> and the user's chosen Results format without reconfirming settled decisions.
+> `Target reader` sets how much jargon is unpacked. Keep the decisions settled in the
+> structure map and the user's chosen Results format without reconfirming them.
 > `data-only` reports findings and necessary orientation; `with-comparison` also allows
 > factual comparisons with prior work; `with-interpretation` additionally allows
 > evidence-supported explanation needed to understand or evaluate the findings.
@@ -150,7 +189,8 @@ step needs a format or a rule the summary does not supply.
 
 ```
 Loop 1: Source Scan
-  - List My Data files, Knowledge files (index.md first), and PDFs; choose what to read
+  - List My Data files, Knowledge files (index.md first), and PDFs; choose what to read,
+    starting with the sources the structure map names
 
 Loop 2: My Data Description
   - Read figures/tables/data: ranges, groups, patterns, anomalies
@@ -199,8 +239,9 @@ Finish one loop before starting the next. One or two sources run sequentially.
 
 Read `references/claude_writing_manual/00_universal.md`, the principles that hold in every
 section. Then write the skeleton: the `Core message`, and for each paragraph one line of claim and
-its evidence, in the table of `references/writing_template.md` §골격 확정. Follow the section
-manual or the mapping handoff for order.
+its evidence, in the table of `references/writing_template.md` §골격 확정. With a
+structure map, its rows are the skeleton: add the evidence and citations found in Phase 2. Without
+one, follow the section manual for order.
 
 Before drafting, check the claims the skeleton rests on against their sources. A claim taken
 from a Knowledge file is secondhand (Constraints, Secondary citations). Drop or narrow what the
@@ -208,7 +249,8 @@ source does not support.
 
 Do not stop for confirmation. Go straight on to the draft, and give the skeleton table in output
 block A so that the author can check the argument afterwards. Mark there a `Core message` you
-derived yourself, any interpretation the sources do not settle, and any missing facts.
+derived yourself, any interpretation the sources do not settle, any missing facts, and any place
+where the text departs from the structure map.
 
 ### Step 2. Draft
 
@@ -260,10 +302,11 @@ about to be deleted is wasted effort. Revise the English only.
 ### Global pass (logic and focus)
 
 - [ ] **Core message test** — name in one clause what each paragraph adds to the `Core message`.
-      Delete a paragraph with no answer, or one whose removal loses nothing.
-- [ ] **Interpretation placement** — does it follow `04_results.md` part 3 and the mapping handoff?
+      Delete a paragraph with no answer, or one whose removal loses nothing. If it comes from
+      the structure map, keep it and report the problem in block A.
+- [ ] **Interpretation placement** — does it follow `04_results.md` part 3 and the structure map?
       Do not remove an explanation simply because the heading is Results.
-- [ ] **Order** — do the paragraphs follow the skeleton and the section manual?
+- [ ] **Order** — do the paragraphs follow the skeleton (and the section manual, without a map)?
       Do Results and Discussion follow the same sequence as Methods?
 - [ ] **Coverage** — is any claim in the section left unsupported, and is any collected
       source left unused for no reason?
@@ -420,5 +463,5 @@ the numbers themselves.
 
 ---
 
-**Version**: 1.7.0 (2026-12-22) — the section manual is read before the sources, My Data before
-the literature for Results and Discussion, and the Korean translation follows verification.
+**Version**: 1.8.0 (2026-12-22) — a structure map from `meta-writing-mapping` is a direct starting
+point, and `writing.local.md` is optional.

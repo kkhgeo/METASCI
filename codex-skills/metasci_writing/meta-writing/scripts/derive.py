@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derived quantities from a My Data CSV, for meta-writing Loop 3, step 3-2.
+"""Derived quantities from a My Data CSV, for meta-writing Loop 4.
 
 Standard library only. Missing values (empty, NA, NaN, n.d., -) stay missing:
 nothing is interpolated.

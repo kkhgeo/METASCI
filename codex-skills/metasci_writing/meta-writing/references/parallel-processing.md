@@ -21,10 +21,11 @@ For one or two sources, run sequentially — dispatch overhead exceeds the savin
 | Reading several PDFs | Yes | Independent inputs |
 | Analysing My Data (figures + tables) | Yes | Independent inputs |
 | Web search across several queries | Yes | Independent inputs |
-| Writing (Loop 5) | No | Requires the merged source set |
+| Skeleton and writing (Phase 3) | No | Requires the merged source set |
 | Verification (Phase 4) | No | Depends on the finished draft |
 
-Loops 2, 3, and 4 hold the parallelisable work. Loop 5 and Phase 4 are sequential.
+Parallelise within a loop, not across loops: the patterns found in My Data decide which literature
+to read. Derived analysis (Loop 4), Phase 3, and Phase 4 are sequential.
 
 ## Subagent prompt — Knowledge file reading
 
@@ -63,7 +64,7 @@ against the original during Phase 4 Step 3.
 
 ## Merging returns
 
-Collect every subagent's table into one list before Loop 5 begins. Where two
+Collect every subagent's table into one list before the skeleton. Where two
 subagents returned the same Claim from different sources, keep both rows —
-independent support for one claim is worth recording, and Loop 5 decides
+independent support for one claim is worth recording, and the skeleton decides
 whether to cite one or both.

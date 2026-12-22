@@ -26,9 +26,9 @@
 
 | 항목 | 값 | 비고 |
 |------|-----|------|
-| default_language | bilingual | bilingual / english / korean |
-| min_citations | 5 | 단락당 최소 인용 수 |
-| paragraphs_per_section | 2-3 | 섹션당 단락 수 |
+| default_language | bilingual | bilingual / english |
+| min_citations | 5 | 섹션 전체에서 서로 다른 문헌의 최소 수 |
+| paragraphs_per_section | 2 | 섹션당 단락 수 (1-3) |
 | words_per_paragraph | 150-250 | 단락당 단어 수 |
 | citation_style | APA 7 | APA 7 고정 |
 

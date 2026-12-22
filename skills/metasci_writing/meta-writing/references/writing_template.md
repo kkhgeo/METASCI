@@ -1,6 +1,6 @@
 # Meta Writing Template
 
-## 5-Loop 상세 실행 절차
+## 상세 실행 절차
 
 이 파일은 SKILL.md Phase 2~3에서 참조하는 상세 실행 절차이다.
 소스별 처리 방법, 갭 분석, 출력 형식 상세를 포함한다.
@@ -43,46 +43,15 @@
 
 ---
 
-## Loop 2: Knowledge Reading
+## Loop 2: My Data Description
 
 ```
-목적: Knowledge 마크다운 파일에서 선행연구 지식 추출
-입력: 선별된 Knowledge 파일 (최대 5개)
-출력: 중간 결과 A
+목적: 내 데이터가 무엇을 보여 주는지 기술
+입력: My Data 파일
+출력: 패턴과 수치 정보 (정확/근사 등급)
 ```
 
-### 작업 절차
-
-1. Knowledge 파일 순차 읽기
-2. 요청 섹션/주제 관련 카테고리 추출:
-   - Theoretical Foundations (이론적 기반)
-   - Empirical Precedents (실증적 선례)
-   - Methodological Heritage (방법론적 유산)
-   - Contextual Knowledge (맥락 지식)
-   - Critical Discourse (비판적 담론)
-3. Claim + Citation 쌍으로 저장
-4. 소스 표기: [Knowledge]
-
-### 추출 형식
-
-```markdown
-| Claim | Citation | Category | Source |
-|-------|----------|----------|--------|
-| [주요 발견/사실] | Author1 et al. (Year) | Empirical Precedents | Knowledge |
-| [방법론 정보] | Author2 et al. (Year) | Methodological Heritage | Knowledge |
-```
-
----
-
-## Loop 3: My Data Analysis + Additional Sources
-
-```
-목적: 내 데이터 분석 + 추가 Knowledge/PDF로 보완
-입력: My Data 파일 + 추가 Knowledge/PDF 파일
-출력: 중간 결과 B
-```
-
-### 3-1. 내 데이터 분석
+Results·통합형·Discussion은 이 단계를 문헌보다 먼저 한다. Introduction은 Loop 3을 먼저 한다.
 
 **그림(Figure) 처리:**
 ```
@@ -128,13 +97,67 @@
 4. 출력: 통계 요약 + 패턴
 ```
 
-### 3-2. 파생 분석 (Results·Discussion·그림/표 해석 요청일 때 필수)
+---
 
-3-1은 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **보여 줄 수 있는지** 묻는다.
+## Loop 3: Literature Reading
+
+```
+목적: Knowledge 마크다운 파일에서 선행연구 지식 추출
+입력: 선별된 Knowledge 파일 (최대 5개)
+출력: 중간 결과 A
+```
+
+### 작업 절차
+
+1. Knowledge 파일 순차 읽기 (Loop 2의 패턴과 섹션 매뉴얼이 요구하는 내용을 기준으로 고른다)
+2. 요청 섹션/주제 관련 카테고리 추출:
+   - Theoretical Foundations (이론적 기반)
+   - Empirical Precedents (실증적 선례)
+   - Methodological Heritage (방법론적 유산)
+   - Contextual Knowledge (맥락 지식)
+   - Critical Discourse (비판적 담론)
+3. Claim + Citation 쌍으로 저장
+4. 소스 표기: [Knowledge]
+
+### 추출 형식
+
+```markdown
+| Claim | Citation | Category | Source |
+|-------|----------|----------|--------|
+| [주요 발견/사실] | Author1 et al. (Year) | Empirical Precedents | Knowledge |
+| [방법론 정보] | Author2 et al. (Year) | Methodological Heritage | Knowledge |
+```
+
+### 추가 소스 읽기
+
+```
+1. 남은 Knowledge 파일 읽기 (있으면)
+2. PDF 읽기 필요 여부 판단:
+   - Knowledge에서 커버 안 된 주제?
+   - 사용자가 특정 PDF 지정?
+   - 내 데이터 해석에 필요한 추가 정보?
+3. PDF 읽기 (필요시)
+   - 관련 섹션에서 정보 추출
+   - 소스 표기: [PDF]
+```
+
+---
+
+## Loop 4: Derived Analysis and Comparison
+
+```
+목적: 경쟁하는 설명을 가르고 선행연구와 비교
+입력: Loop 2의 데이터 기술 + 중간 결과 A
+출력: 중간 결과 B
+```
+
+### 4-1. 파생 분석 (Results·Discussion·그림/표 해석 요청일 때 필수)
+
+Loop 2는 데이터를 **기술**한다. 이 단계는 데이터가 무엇을 **보여 줄 수 있는지** 묻는다.
 절차와 지구화학용 분석 메뉴는 `references/data_analysis.md`에 있다 — 이 단계에 들어서면 읽는다.
 
 ```
-1. 경쟁 설명 2–4개를 먼저 적는다 (Core message, Loop 2의 Knowledge claim, 그림을 본
+1. 경쟁 설명 2–4개를 먼저 적는다 (Core message, Loop 3의 Knowledge claim, 그림을 본
    독자가 물을 질문에서). 예: 하류 감소 → 희석 / 제거 / 공급원 변화
 2. 각 설명 쌍을 가르는 파생량을 고른다 (보존성 추적자 비, 희석만 가정한 예측값,
    fold-change, 거리당 감쇠 상수, 원소비, 혼합 비율, 기준 초과 등)
@@ -151,11 +174,11 @@
 > 파생량을 만들지 않는다.
 > 병렬 처리 시에도 이 단계는 그림·표 서브에이전트 결과를 합친 뒤 메인에서 한 번 수행한다.
 
-### 3-3. 내 데이터와 Knowledge 매칭
+### 4-2. 내 데이터와 Knowledge 매칭
 
 ```
 내 데이터에서 추출한 수치/패턴에 대해:
-1. Knowledge 중간 결과 A에서 비교 가능한 데이터 검색
+1. 중간 결과 A에서 비교 가능한 데이터 검색
 2. 비교 쌍 생성:
 
 | 내 데이터 | 선행연구 | 비교 유형 |
@@ -164,23 +187,9 @@
 | [관찰된 패턴] | Author2(Year): [선행 패턴] | 유사/차이/신규 |
 ```
 
-### 3-4. 추가 소스 읽기
-
-```
-1. 남은 Knowledge 파일 읽기 (있으면)
-2. PDF 읽기 필요 여부 판단:
-   - Knowledge에서 커버 안 된 주제?
-   - 사용자가 특정 PDF 지정?
-   - 내 데이터 해석에 필요한 추가 정보?
-3. PDF 읽기 (필요시)
-   - 관련 섹션에서 정보 추출
-   - 소스 표기: [PDF]
-4. 중간 결과 B 저장
-```
-
 ---
 
-## Loop 4: Gap Check + Web Search
+## Loop 5: Gap Check + Web Search
 
 ```
 목적: 지식 갭 식별 + Web 검색으로 보완
@@ -191,9 +200,9 @@
 ### 갭 체크 항목
 
 ```
-□ 최소 인용 수 충족?
+□ 최소 인용 수 충족? (Results·통합형·Conclusion·Abstract는 해당 없음)
 □ 핵심 키워드 모두 커버?
-□ 최신 연구 포함? (2023년 이후)
+□ 최신 연구 포함? (최근 3년)
 □ 지역별 데이터 균형?
 □ 방법론 정보 충분?
 □ 내 데이터의 모든 주요 패턴에 대해 비교할 선행연구가 있는가?
@@ -217,7 +226,7 @@
 |------|------|------|
 | 최소 인용 수 (5개) | ✅ / ❌ | - / Web 검색 |
 | 내 데이터 비교 대상 확보 | ✅ / ❌ | - / Web 검색 |
-| 2023년 이후 연구 | ✅ / ❌ | - / Web 검색 |
+| 최근 3년 연구 | ✅ / ❌ | - / Web 검색 |
 | 해석 근거 충분 | ✅ / ❌ | - / PDF/Web 검색 |
 
 ### Web 검색 계획 (필요시)
@@ -243,17 +252,13 @@
 
 ---
 
-## Loop 5: Synthesis & Writing
+## Phase 3: 골격과 초안
 
-```
-목적: 모든 소스 종합 + 최종 글쓰기
-입력: 중간 결과 A + B + C + My Data 분석 결과
-출력: 최종 글
-```
+### 골격 확정
 
-### 5-0. 골격 확정 (산문화 이전)
-
-문장을 만들기 전에 단락별 논지를 한 줄씩 확정한다. 이 골격이 Phase 3.5의 판정 기준이 된다.
+모은 자료를 합치되 내 데이터와 선행연구를 구분해 둔다. 중복은 지우고 소스 유형 태그는 유지한다.
+문장을 쓰기 전에 단락별 논지를 한 줄씩 정하고, 저자에게 확인받는다. 이 골격이 Phase 3.5의
+판정 기준이 된다. 단락의 순서는 섹션 매뉴얼과 맵핑에서 받은 내용을 따른다.
 
 ```
 Core message: [이 글이 관철해야 할 단 하나의 주장]
@@ -267,71 +272,9 @@ Core message: [이 글이 관철해야 할 단 하나의 주장]
 
 - Core message 기여를 한 줄로 못 쓰는 단락은 골격 단계에서 뺀다. 쓰고 나서 빼는 것보다 싸다.
 - `claude_writing_manual/` 섹션 파일의 구성 항목은 *일반 템플릿*이다. 이 표는 *이번 원고*의 논지다.
-- 근거 소스가 비어 있는 단락이 있으면 Loop 4로 돌아가 보완하거나 범위를 줄인다.
+- 근거 소스가 비어 있는 단락이 있으면 Loop 5로 돌아가 보완하거나 범위를 줄인다.
 
-### 5-1. 소스 병합
-
-```
-1. Knowledge + PDF + Web 결과 통합 (선행연구)
-2. My Data 분석 결과 별도 유지 (본 연구)
-3. 중복 제거
-4. 소스 유형 태그 유지
-```
-
-### 5-2. My Data vs Knowledge 문장 구분 규칙
-
-**Results 섹션에서:**
-```
-내 데이터 (주어, 기술 대상):
-- "본 연구의 [변수] 값은 [범위] 범위를 보였다 (Figure N)."
-- "The [variable] values ranged from [X] to [Y] (Figure N)."
-
-선행연구 (비교 대상):
-- "이는 Author (Year)이 보고한 [범위]와 유사하다."
-- "comparable to the range reported by Author (Year)."
-```
-
-`with-interpretation`에서는 선행연구가 비교 대상뿐 아니라 해당 결과의 기작·대안 설명·
-해석상 한계를 뒷받침할 수 있다. 내 관측 결과, 문헌이 확립한 지식, 이번 자료에 대한
-저자의 추론을 구분한다. 배치와 근거의 기준은 `claude_writing_manual/04_results.md` 3번을 따른다.
-맵핑에서 전달된 설명의 역할·근거·범위와 Discussion에서 확장할 내용을 골격에 반영한다.
-
-**Discussion 섹션에서:**
-```
-내 데이터 (해석 대상):
-- "본 연구에서 관찰된 [패턴/현상]은..."
-- "The [pattern/phenomenon] observed in this study..."
-
-선행연구 (해석 근거):
-- "이는 Author (Year)이 제안한 [이론/모델]로 설명될 수 있다."
-- "This can be explained by the [theory/model] proposed by Author (Year)."
-```
-
-### 5-3. 정렬 원칙
-
-```
-시간순: foundational → recent
-지역순: global → regional → local
-논리순: Problem → Evidence → Application
-
-Results 내 정렬:
-1. 해당 단락의 핵심 결과 또는 이미 제시한 근거를 받는 해석
-2. 결과를 평가할 구체적인 자료와 비교
-3. 선택한 형식에서 필요한 설명·대안 검토·한정 (필요할 때만)
-
-Discussion 내 정렬:
-1. 주요 발견 요약
-2. 메커니즘 해석 (선행연구 근거)
-3. 함의 → 한계 → 향후 연구
-
-Results and Discussion 통합형:
-결과 묶음마다 근거와 필요한 해석·비교를 연결하고 적절한 곳에서 종합·함의·한계를 전개
-```
-
-이는 내용에 맞게 조정하는 흐름이며 필수 문장·단락 수가 아니다. 별도 Discussion에서는
-Results의 설명을 재나열하지 말고 연구 질문에 대한 종합과 확장으로 이어 간다.
-
-### 5-4. 그림/표 참조 삽입 규칙
+### 그림/표 참조 삽입 규칙
 
 ```
 본문 내 참조:
@@ -396,7 +339,7 @@ Results의 설명을 재나열하지 말고 연구 질문에 대한 종합과 �
 
 ### C) Main Text (본문)
 
-영어 + 한국어 이중 출력. (소스 유형은 본문에 표기하지 않는다 — 내부 추적은 B) Source Summary에만 기록.)
+영어 + 한국어 이중 출력. 한국어는 검증이 끝난 영어를 옮긴다. (소스 유형은 본문에 표기하지 않는다 — 내부 추적은 B) Source Summary에만 기록.)
 
 > **AI 생성 초안 — 저자 검증·개작 필요.** 논지 선택과 해석의 타당성, 최종 문장은 저자가
 > 결정한다. 소스가 결정해 주지 않는 판단이 들어간 문장에는

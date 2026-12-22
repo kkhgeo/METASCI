@@ -58,7 +58,7 @@ shared manuals cannot drift.
 
 | Reads | Path | For |
 |---|---|---|
-| Exploration and output formats | `../meta-writing/references/writing_template.md` | Loops 1–5, §5-0 skeleton table, output blocks A–G |
+| Exploration and output formats | `../meta-writing/references/writing_template.md` | Loops 1–5, §골격 확정 skeleton table, output blocks A–G |
 | Parallel dispatch rules | `../meta-writing/references/parallel-processing.md` | Subagent thresholds |
 | Section settings | `../meta-writing/references/section_guides/common.md`; `figures_tables.md` in the same folder when describing a figure or table | Citation density, tense, voice |
 | Section manual | `../meta-writing/references/claude_writing_manual/` | `00_universal.md` + the file for the section: contents, structure, wording |
@@ -96,8 +96,9 @@ and wait.
 Interview the author until the section's argument is theirs rather than the model's.
 
 **Facts first, from the files.** When Phase 1 begins, dispatch a subagent to run
-`meta-writing` Loops 1–3 (source scan, Knowledge reading, My Data analysis). Questions
-cite what it finds. Never ask the author for anything the files can answer. Loop 4 (gap
+`meta-writing` Loops 1–4 (source scan, My Data description, literature reading, derived
+analysis). Questions
+cite what it finds. Never ask the author for anything the files can answer. Loop 5 (gap
 check and web search) waits until the brief is confirmed, since it depends on the core
 message.
 
@@ -160,7 +161,7 @@ each fragment:
 
 ## Phase 2 — Knowledge exploration
 
-Complete `meta-writing` Phase 2 (Loops 1–4 and the Gap Check), reusing what already ran
+Complete `meta-writing` Phase 2 (Loops 1–5 and the Gap Check), reusing what already ran
 in Phase 1. Two additions:
 
 - For each `[MUST-KEEP]` claim that touches the literature, find the specific source it
@@ -179,7 +180,7 @@ written as a skeleton table like the others. Add two alternatives. If the author
 Current, the structure stays and Phase 4 changes sentences only.
 
 Write three frames (four if the brief clearly supports it) as skeletons in the
-`writing_template.md` §5-0 table format — no prose yet. Every frame carries every
+`writing_template.md` §골격 확정 table format — no prose yet. Every frame carries every
 `[MUST-KEEP]` claim and crosses no `[BOUNDARY]`. Frames differ in the move that opens and
 organises the section, and no two share the same paragraph order:
 
@@ -207,7 +208,8 @@ one.** Save all frames and the choice to `insight/frames.md`.
 
 ## Phase 4 — Draft
 
-Write prose for the chosen skeleton under every `meta-writing` Phase 3 rule (Core Rules,
+The chosen frame is the confirmed skeleton, so do not stop for `meta-writing` Phase 3 Step 2 again.
+Write prose for it under every `meta-writing` Phase 3 rule (Core Rules,
 Source Language Discipline), reading `section_guides/common.md`, and
 `00_universal.md` plus the section file in the manual. Then run `meta-writing`
 Phase 3.5 once. While drafting:

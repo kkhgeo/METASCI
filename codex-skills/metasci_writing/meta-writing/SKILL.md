@@ -46,28 +46,47 @@ to write academic paper sections.
 
 Before starting, search for `writing.local.md` in the current directory.
 
-- **If found**: Load settings and present a summary to the user for confirmation.
-- **If not found**: Guide the user to copy `writing.local.template.md` to create `writing.local.md`. If the user declines, ask for source paths directly.
+- **If found**: Load it. Do not stop for confirmation.
+- **If not found**: Ask for the source paths, and mention that copying `writing.local.template.md` to `writing.local.md` saves them for next time.
 - **If the user explicitly specifies paths**: These take priority over writing.local.md.
+
+---
+
+## Order of Work
+
+| Step | Do | Read at this point |
+|---|---|---|
+| 1 | Load settings, fill in the task spec, ask only for what is missing (Phase 1) | The section manual and `section_guides/common.md` |
+| 2 | Scan, read, and analyse the sources (Phase 2) | `writing_template.md` for formats; `figures_tables.md` for figures and tables; `data_analysis.md` for derived analysis |
+| 3 | Write the skeleton, check its key citations, **stop for the author** (Phase 3) | `00_universal.md`, just before the skeleton |
+| 4 | Draft in English (Phase 3) | |
+| 5 | Revise (Phase 3.5) | |
+| 6 | Verify, correct, recheck what changed (Phase 4) | `citation-and-verification.md` |
+| 7 | Translate into Korean if bilingual, then assemble the output | `writing_template.md` §출력 형식 상세 |
+
+The rules under **Constraints** hold from the first step to the last.
 
 ---
 
 ## Input Parsing (Phase 1)
 
-Analyze the user request to determine the items below.
-After parsing, confirm with the user before proceeding.
+Fill in the task spec from the request and the settings, then read the section manual (below). Ask
+only for what is missing and cannot be found in the files, in one message. Otherwise go on without
+stopping. The author confirms the argument later, at the skeleton.
 
 ```xml
 <task_spec>
 Core topic: [topic]
-Section: [Introduction/Methods/Results/Results and Discussion/Discussion]
+Section: [Introduction/Methods/Results/Results and Discussion/Discussion/Conclusion/Abstract]
 Scope: [full section/specific part]
 Focus: [perspective/objective]
-Core message: [the single central claim this text must land — one sentence]
+Core message: [the single central claim this text must land — one sentence; "to be derived" if not supplied]
 Mapping handoff: [available paragraph roles, interpretation purposes, supporting evidence,
   claim limits, and planned Discussion extensions; or "not provided"]
 Target reader: [specialist / adjacent-field / general — default: adjacent-field]
+Target journal: [name, with its word limit and format rules if known; or "not decided"]
 Request type: [topic/figure/table]
+Finished sections: [paths of sections already written — Results for a Discussion, the paper for a Conclusion or Abstract; or "none"]
 
 My Data:
   figures: [file path list, section placement]
@@ -80,8 +99,8 @@ Knowledge Sources:
   web_search: [allowed/not allowed]
 
 Settings:
-  min_citations: [distinct sources across the whole section, default 5; not applied to Results or combined Results and Discussion]
-  paragraphs: [1-3, default 2]
+  min_citations: [distinct sources across the whole section, default 5; not applied to Results, combined Results and Discussion, Conclusion, or Abstract]
+  paragraphs: [1-3, default 2; an Abstract is one paragraph within the journal's limit]
   words_per_paragraph: [150-250]
   citation_style: APA 7
   language: [bilingual/english]
@@ -91,99 +110,23 @@ Settings:
 
 > `Core message` is the organizing constraint for the whole draft: every paragraph must
 > advance it, and anything that does not is cut in Phase 3.5. If the user did not supply
-> one, derive a candidate from the sources and confirm it before writing.
+> one, derive a candidate from the sources in Phase 2 and confirm it with the skeleton.
 > `Target reader` sets how much jargon is unpacked. Respect an existing mapping handoff
 > and the user's chosen Results format without reconfirming settled decisions.
 > `data-only` reports findings and necessary orientation; `with-comparison` also allows
 > factual comparisons with prior work; `with-interpretation` additionally allows
 > evidence-supported explanation needed to understand or evaluate the findings.
-> None requires a fixed number of interpretive sentences or a closing interpretation.
 > Combined Results and Discussion is a separate section type, not a results_style option.
 > `min_citations` counts **distinct sources across the section**. Citations *per paragraph*
 > vary by section and are set in one place only — `section_guides/common.md` §인용 밀도.
-> Use that table, not a single global number. Results and combined Results and Discussion
-> have no citation quota or cap: cite the support each comparison or explanation needs,
-> without adding citations or commentary merely to reach a count.
+> Use that table, not a single global number.
 
-### Section Reference
+### Read the section manual now
 
-| Section | Content | My Data Role | Knowledge Role |
-|---------|---------|-------------|----------------|
-| Introduction | Background, prior research, gap, objectives | Minimal | Primary (synthesis of prior research) |
-| Methods | Methods, techniques, samples | Sample/instrument information | Methodology references/citations |
-| Results | Findings and their supported interpretation, within the chosen format | **Primary** (subject of description and interpretation) | Comparison and explanatory support when needed |
-| Results and Discussion | Findings connected to interpretation, synthesis and implications | **Primary** (evidence for the argument) | Support for explanation, comparison and wider context |
-| Discussion | Interpretation, implications, limitations | **Primary** (subject of interpretation) | Basis for interpretation |
+The manual says what the section must contain, so read it before the sources: it tells you what
+to look for and what to ask the author.
 
----
-
-## Knowledge Exploration and Analysis (Phase 2)
-
-Explore and analyze sources using the 5-Loop process.
-
-The Loop Summary below is the step sequence — follow it directly. Loops 1-4 of
-`references/writing_template.md` add what the summary leaves out: the Claim+Citation
-extraction format, the My Data analysis procedure, the gap-report template, web-search
-rules, and per-source handling for Knowledge markdown, PDFs, and web results. Open it
-when a step needs a format or a rule the summary does not supply.
-
-### Loop Summary
-
-```
-Loop 1: Source Scan and Planning
-  - Load writing.local.md (if available)
-  - Check My Data folder (list figures/tables/data)
-  - Check Knowledge folder (index.md, select relevant files)
-  - Check PDF folder
-  - Establish exploration plan
-
-Loop 2: Knowledge Reading
-  - Read selected Knowledge markdown files (up to 5)
-  - Extract Claim + Citation pairs
-  - Intermediate Result A
-
-Loop 3: My Data Analysis + Additional Sources
-  - Analyze My Data figures/tables (extract patterns, values)
-  - Derived analysis: name the competing explanations, compute the quantities
-    that separate them (writing_template §3-2, references/data_analysis.md)
-  - Generate comparison pairs between My Data and Knowledge
-  - Read additional Knowledge/PDF files
-  - Intermediate Result B
-
-Loop 4: Gap Check + Web Search
-  - Verify citation count, topic coverage, recent research, comparison data
-  - If insufficient, supplement with Web search (if allowed)
-  - Intermediate Result C + Gap Report
-```
-
-Loop 1 counts the sources. At 3 or more Knowledge files, 2 or more PDFs, or figures and
-tables both present, read `references/parallel-processing.md` and run Loops 2-4 as
-subagents — it carries the thresholds and the subagent prompts. One or two sources run
-sequentially.
-
-### Gap Check Criteria
-
-| Gap Type | Judgment Criteria | Response |
-|----------|------------------|----------|
-| Insufficient citations | Below minimum citation count (not checked for Results or combined Results and Discussion) | Additional PDF/Web search |
-| Insufficient comparison data | No prior studies matching My Data patterns | Web search |
-| Insufficient recent research | No studies after 2023 | Web search |
-| Insufficient interpretation basis | A planned explanation in Results, combined Results and Discussion, or Discussion lacks necessary support | Identify the missing support; consult sources or narrow/defer the explanation |
-
----
-
-## Writing (Phase 3)
-
-Read four things before drafting each section, in this order:
-
-| Read | For |
-|---|---|
-| `references/writing_template.md` §Loop 5 | The drafting procedure — settle the skeleton, then write prose |
-| `references/section_guides/common.md` | Settings that change by section — citation density, tense, voice — plus reporting verbs, abbreviations, wording to replace |
-| `references/claude_writing_manual/00_universal.md` | The principles that hold in every section — clarity, paragraph, sentence, word choice, scholarly argument |
-| The matching section file in `references/claude_writing_manual/` | What this section must contain and how to write it — organisation, required elements, weak and better examples, wording |
-
-| Section | File |
+| Section | File in `references/claude_writing_manual/` |
 |---|---|
 | Introduction | `02_introduction.md` |
 | Methods | `03_methods.md` |
@@ -193,19 +136,93 @@ Read four things before drafting each section, in this order:
 | Conclusion | `06_conclusion.md` |
 | Abstract, title, keywords | `01_title_abstract.md` |
 
-Open only the file for the section being written, not the folder. When the section describes a
-figure or table, also read `references/section_guides/figures_tables.md`. Interpretation placement
-is set in `04_results.md` part 3.
+Open only the file for the section being written, not the folder. Read
+`references/section_guides/common.md` with it: citation density, tense, voice, reporting verbs,
+abbreviations. Then add to the task spec what the section needs and the inputs lack.
 
-Files `00` to `06` state the rules in force and carry no sources. When the user asks why a rule
-holds, or needs a source to give a supervisor or reviewer, look in
+---
+
+## Exploration and Analysis (Phase 2)
+
+Follow the five loops below. `references/writing_template.md` §Loop 1-5 adds the extraction
+format, the My Data procedure, the gap-report template, and per-source handling. Open it when a
+step needs a format or a rule the summary does not supply.
+
+```
+Loop 1: Source Scan
+  - List My Data files, Knowledge files (index.md first), and PDFs; choose what to read
+
+Loop 2: My Data Description
+  - Read figures/tables/data: ranges, groups, patterns, anomalies
+    (section_guides/figures_tables.md); grade each number exact or approximate
+
+Loop 3: Literature Reading
+  - Read up to 5 Knowledge files first, then more Knowledge/PDF as needed, chosen by the
+    patterns found in Loop 2 and by what the section manual requires
+  - Extract Claim + Citation pairs
+
+Loop 4: Derived Analysis and Comparison
+  - Name the competing explanations, compute the quantities that separate them
+    (references/data_analysis.md)
+  - Pair My Data patterns with comparable prior work
+
+Loop 5: Gap Check + Web Search
+  - Check against the criteria below; search the web if allowed
+    (section_guides/web_search.md)
+```
+
+**The order of Loops 2 and 3 depends on the section.** Results, combined Results and Discussion,
+and Discussion read My Data first, so that its patterns decide which literature to read.
+Introduction reads the literature first. Methods starts from the facts the author supplies about
+samples and instruments, then reads the method references. Conclusion and Abstract start from the
+finished sections of the paper, and use Loops 2-5 only to fill a gap. Loop 4 applies wherever the
+section reports or interprets My Data.
+
+Loop 1 counts the sources. At 3 or more Knowledge files, 2 or more PDFs, or figures and
+tables both present, read `references/parallel-processing.md` and use subagents within a loop.
+Finish one loop before starting the next. One or two sources run sequentially.
+
+### Gap Check Criteria
+
+| Gap Type | Judgment Criteria | Response |
+|----------|------------------|----------|
+| Insufficient citations | Below minimum citation count (where `min_citations` applies) | Additional PDF/Web search |
+| Insufficient comparison data | No prior studies matching My Data patterns | Web search |
+| Insufficient recent research | No studies from the last three years | Web search |
+| Insufficient interpretation basis | A planned explanation in Results, combined Results and Discussion, or Discussion lacks necessary support | Identify the missing support; consult sources or narrow/defer the explanation |
+
+---
+
+## Writing (Phase 3)
+
+### Step 1. Skeleton
+
+Read `references/claude_writing_manual/00_universal.md`, the principles that hold in every
+section. Then write the skeleton: the `Core message`, and for each paragraph one line of claim and
+its evidence, in the table of `references/writing_template.md` §골격 확정. Follow the section
+manual or the mapping handoff for order.
+
+Before showing it, check the claims the skeleton rests on against their sources. A claim taken
+from a Knowledge file is secondhand (Constraints, Secondary citations). Drop or narrow what the
+source does not support.
+
+### Step 2. Stop for the author
+
+Show the skeleton and ask for confirmation once. Include the `Core message`, any interpretation
+the sources do not settle, and any missing facts the section needs. Do not ask again about what the
+author has already settled, for example in a mapping handoff or a chosen frame; if everything is
+settled, go on. If nobody can answer in this run, go on and state in the output that the skeleton
+was not confirmed.
+
+### Step 3. Draft
+
+Turn the confirmed skeleton into English prose, following the universal principles, the section
+manual, and `common.md`. If they are no longer in context, read them again. Do not translate yet.
+
+Files `00` to `06` of the manual state the rules in force and carry no sources. When the user asks
+why a rule holds, or needs a source to give a supervisor or reviewer, look in
 `../meta-rewriting/references/source-records/`, which keeps the original entries with their quotes.
 If `meta-rewriting` is not installed, say that the source record is not available here.
-
-Abstract length, title length, and abstract voice are settled by the target journal.
-`01_title_abstract.md` says what to ask. Record the answer in the draft. Open
-`claude_writing_manual/DECISIONS.md` only when the user asks for the sources behind the
-disagreement.
 
 ### Core Rules
 
@@ -215,28 +232,19 @@ disagreement.
 - When mixing My Data and Knowledge in a single sentence, clearly indicate which is original research and which is prior literature.
 
 **Derived Analysis Rule (Results, combined Results and Discussion, Discussion, figure/table requests):**
-- Description is not enough. Before drafting, run writing_template §3-2: list the
-  explanations the data must choose between and compute the quantities that separate
-  them, following `references/data_analysis.md`.
+- Description is not enough. In Loop 4, list the explanations the data must choose between and
+  compute the quantities that separate them, following `references/data_analysis.md`.
 - Compute with `scripts/derive.py` or Bash when a data file exists. Never do the
   arithmetic in your head. Values derived from figure readings are approximate (`~`).
 - State each derived result's assumption inline, for example
   `[author judgement: SO4 treated as conservative]`. Where the data cannot separate two
   explanations, say so. That is a result.
-- What the derived quantities show about this data set belongs with the finding.
-  Evidence-supported explanations, including literature-based mechanisms, may also
-  belong in Results when needed to understand or evaluate that finding. Use
-  `claude_writing_manual/04_results.md` part 3 for placement,
-  evidence and scope; reserve broader synthesis
-  and extensions for Discussion when separate. Do not invent a mechanism merely to
-  give a derived result an interpretation.
-
-**Writing principles** for paragraphs, sentences, words, and scholarly argument are in
-`claude_writing_manual/00_universal.md`. They are kept only there.
+- Where derived results and their explanation go is set in `04_results.md` part 3. Do not invent
+  a mechanism merely to give a derived result an interpretation.
 
 **Source Language Discipline** — guards against plagiarism and against distorting what a
 source said:
-- Restate everything you borrow in your own wording. The Claim strings collected in Loop 2
+- Restate everything you borrow in your own wording. The Claim strings collected in Loop 3
   are *notes*, not draft text. A sentence from a Knowledge markdown, PDF, or web page
   reaches the manuscript only as a marked quotation.
 - Where exact wording genuinely carries the point, quote it — quotation marks, the source,
@@ -245,30 +253,21 @@ source said:
   sample-level; a hedged finding stays hedged. This is the one place that rule lives —
   it governs Phase 3 drafting and Phase 4 Step 3 alike.
 
-**Bilingual Output:**
-- English first, followed by Korean translation
-- Maintain consistency of academic terminology
-- Keep (Author, Year) citations in English even in Korean text
-
 ---
 
 ## Revision (Phase 3.5)
 
 The draft from Phase 3 is a first pass, not the output. Run one revision pass before
 verification. **Work global-first, local-last** — fixing commas in a paragraph that is
-about to be deleted is wasted effort.
+about to be deleted is wasted effort. Revise the English only.
 
 ### Global pass (logic and focus)
 
-- [ ] **Core message test** — does every paragraph advance the `Core message`? Name the
-      contribution of each paragraph in one clause. A paragraph with no answer gets cut.
-- [ ] **Interpretation placement** — retain explanations needed to understand or
-      evaluate a finding, consistent with the chosen format and mapping handoff. Check
-      their evidence and scope; do not remove them simply because the heading is Results.
-      Where Discussion repeats an explanation, identify what new synthesis it adds.
-- [ ] **Deletion test** — remove each paragraph in turn. If nothing downstream breaks and
-      no information is lost, delete it permanently.
-- [ ] **Order** — do the paragraphs follow the order set in `writing_template.md` §5-3?
+- [ ] **Core message test** — name in one clause what each paragraph adds to the `Core message`.
+      Delete a paragraph with no answer, or one whose removal loses nothing.
+- [ ] **Interpretation placement** — does it follow `04_results.md` part 3 and the mapping handoff?
+      Do not remove an explanation simply because the heading is Results.
+- [ ] **Order** — do the paragraphs follow the confirmed skeleton and the section manual?
       Do Results and Discussion follow the same sequence as Methods?
 - [ ] **Coverage** — is any claim in the section left unsupported, and is any collected
       source left unused for no reason?
@@ -280,7 +279,6 @@ about to be deleted is wasted effort.
 
 - [ ] The draft holds up against `claude_writing_manual/00_universal.md`, the section file, and the
       settings in `section_guides/common.md`
-- [ ] The English and Korean versions still say the same thing
 
 Record what changed in this pass — it feeds A) Approach Checklist.
 
@@ -311,6 +309,10 @@ correctly. They cannot catch misattribution — citing a real paper for a claim 
 make. For every claim-citation pair, go back to the source text and confirm the source
 states it. Mark anything you cannot confirm as `[unverified claim]` and report it.
 
+**Before the Step 5 report, recheck what verification changed.** Read each corrected or deleted sentence in its
+paragraph: the paragraph must still hold together, and the correction must not contradict another
+sentence. Repeat Step 3 or 3b for a sentence that now makes a different claim.
+
 ### Verification Checklist
 - [ ] All in-text citations exist in References
 - [ ] No orphan references
@@ -326,6 +328,16 @@ states it. Mark anything you cannot confirm as `[unverified claim]` and report i
 - [ ] No r, R², slope or p value appears unless the data or a stated computation supplies it
 - [ ] No fabrication of DOI/URL/year/author
 - [ ] No verbatim sentences carried over from sources without quotation marks
+
+---
+
+## Korean Translation
+
+For bilingual output, translate once the English is verified.
+
+- Say what the English says, at the same strength and scope. If the translation shows a problem in
+  the English, correct the English first.
+- Keep academic terms consistent, and keep (Author, Year) citations in English.
 
 ---
 
@@ -380,11 +392,6 @@ that each check was verified against rather than asserting quality in the abstra
   `[interpretation needed — no supporting source]` and identify the needed evidence.
   Moving an unsupported explanation to Discussion does not resolve the problem.
 
-### Quality Standards
-- Spread the section's support across several sources rather than leaning on one
-- Cite selectively — carry the claims the argument rests on. Statements the field treats
-  as self-evident stand without a citation
-
 ### My Data Handling
 
 Citation form for My Data is set once, in Phase 3 Core Rules. What follows is about
@@ -405,17 +412,18 @@ the numbers themselves.
 
 | File | Read when | What only this file has |
 |------|-----------|-------------------------|
-| `references/writing_template.md` | Phase 2-3 | Extraction formats, My Data analysis procedure, gap-report template, web-search rules, per-source handling, output templates |
-| `references/data_analysis.md` | Loop 3 §3-2 — Results, Discussion, figure/table requests | Competing-explanation procedure, menu of derived quantities with the assumption each needs, where derived results go |
-| `scripts/derive.py` | Loop 3 §3-2 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
+| `references/writing_template.md` | Phase 2, the skeleton, and the output | Extraction formats, My Data analysis procedure, gap-report template, skeleton table, per-source handling, output templates |
+| `references/data_analysis.md` | Loop 4 — Results, Discussion, figure/table requests | Competing-explanation procedure, menu of derived quantities with the assumption each needs |
+| `scripts/derive.py` | Loop 4 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
 | `references/parallel-processing.md` | Loop 1 counts 3+ Knowledge files, 2+ PDFs, or figures and tables both | Dispatch thresholds, subagent prompts, merge rule |
-| `references/section_guides/common.md` | Phase 3, 3.5 — every section | Citation density, tense table, voice policy, reporting verbs, abbreviations, wording to replace |
-| `references/section_guides/figures_tables.md` | Phase 3 — when describing a figure or table | Figure and table reading steps, description patterns by figure type, combined interpretation |
-| `references/section_guides/web_search.md` | Loop 4 — when a web search is run | Query construction, trusted academic sources, source priority |
+| `references/section_guides/common.md` | Phase 1, before the sources — every section | Citation density, tense table, voice policy, reporting verbs, abbreviations, wording to replace |
+| `references/section_guides/figures_tables.md` | Loop 2 — when reading a figure or table | Figure and table reading steps, description patterns by figure type, combined interpretation |
+| `references/section_guides/web_search.md` | Loop 5 — when a web search is run | Query construction, trusted academic sources, source priority |
 | `references/citation-and-verification.md` | Phase 4 | APA 7 required fields, in-text forms per source type, Step 3 fidelity procedure, report template, post-verification correction rules |
-| `references/claude_writing_manual/` | Phase 3, 3.5 — `00_universal.md` + the section file | `00_universal.md`: the principles that hold in every section. Section files `01`–`06`: what the section must contain and how to write it; `04_results.md` sets interpretation placement and `05_discussion.md` part 7 covers combined Results and Discussion. `DECISIONS.md` only when the user asks for the sources behind a journal-bound question |
+| `references/claude_writing_manual/` | Section file in Phase 1; `00_universal.md` before the skeleton | `00_universal.md`: the principles that hold in every section. Section files `01`–`06`: what the section must contain and how to write it; `04_results.md` sets interpretation placement and `05_discussion.md` part 7 covers combined Results and Discussion. `DECISIONS.md` only when the user asks for the sources behind a journal-bound question |
 
 ---
 
-**Version**: 1.6.1 (2026-12-22) — `claude_writing_manual/00`–`06` trimmed: rules already in
-`SKILL.md` or `00_universal.md`, and wording tables, are no longer repeated.
+**Version**: 1.7.0 (2026-12-22) — the section manual is read before the sources, My Data before
+the literature for Results and Discussion, the author confirms the skeleton, and the Korean
+translation follows verification.

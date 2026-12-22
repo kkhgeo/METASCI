@@ -62,6 +62,7 @@ comes before accuracy: do not drop a condition or a qualifier to make a sentence
 ### 10. Support every claim
 - Replace vague statements with numbers taken from the data or the cited source. If there is
   no number, narrow the claim or remove it.
+- Cite the claims the argument rests on. What the field treats as self-evident needs no citation.
 
 ### 11. Keep observation, inference, and speculation distinct
 - Let the wording show which is which: what was measured, what follows from it, and what remains

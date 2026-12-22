@@ -1,7 +1,7 @@
 # Derived Analysis of My Data
 
-Read this in Loop 3, step 3-2, whenever the section is Results, combined Results and Discussion, or Discussion,
-or the request is to turn a figure or table into prose. Step 3-1 describes the
+Read this in Loop 4 whenever the section is Results, combined Results and Discussion, or Discussion,
+or the request is to turn a figure or table into prose. Loop 2 describes the
 data (ranges, medians, trends, outliers). This step asks what the data can
 *show*: which explanations they can tell apart, and what quantities computed
 from them do that.
@@ -15,7 +15,7 @@ assumptions inline, so the author can accept, change or drop it.
 
 Before computing anything, write down two to four explanations the data must
 choose between. Take them from the `Core message`, the Knowledge claims
-gathered in Loop 2, and what any reader of the figure would ask.
+gathered in Loop 3, and what any reader of the figure would ask.
 
 | Observation | Typical competing explanations |
 |---|---|
@@ -75,19 +75,7 @@ could do, never estimated.
 
 ## 4. Where derived results go
 
-- **Results:** what the derived quantity shows about *this* data set
-  ("As/SO4 fell from 0.17 to 0.02 µg/mg between S1 and S5, so dilution alone does
-  not account for the As decrease [author judgement: SO4 treated as
-  conservative]"). Brief interpretation of this kind belongs in Results.
-- **Results interpretation:** an explanation of why it happens, including a literature-
-  supported mechanism, can accompany the finding when needed for its understanding or
-  evaluation and permitted by the chosen Results format. Distinguish a process tested
-  by this analysis from a supported possibility. See `claude_writing_manual/04_results.md`
-  part 3.
-- **Discussion:** synthesize findings and develop broader explanations, implications
-  and limits. The presence of a mechanism or citation alone does not determine placement.
-- **Combined Results and Discussion:** connect derived evidence and interpretation
-  within each finding group, with synthesis where needed; do not require a mechanism
-  or closing interpretation for every computed quantity.
-- A derived result that tells two explanations apart can also be the topic
-  sentence of a Discussion paragraph, restated as the answer.
+What a derived quantity shows about this data set belongs with the finding, for example "As/SO4
+fell from 0.17 to 0.02 µg/mg between S1 and S5, so dilution alone does not account for the As
+decrease [author judgement: SO4 treated as conservative]". Placement of any further explanation is
+set in `claude_writing_manual/04_results.md` part 3.

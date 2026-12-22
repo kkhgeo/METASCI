@@ -9,6 +9,11 @@ Principles: **54** · Source: `Writing_Principles_Extraction/` (27 sources, 1,16
 > `ecarnot-2015` and `saver-2007`, which skipped adversarial verification during extraction,
 > were cross-checked against their source PDFs on 2026-08-09 — 94 quotes, zero unconfirmed.
 
+> **Archive (2026-12-22, meta-writing 1.5.0).** Not read for drafting. The rules in force are in
+> `../section_guides/common.md`. All 54 principles, quotes, and source records are kept here
+> unchanged, for looking up who said what. Six entries carry a `[superseded]` line because the
+> rule in force now differs.
+
 ---
 
 ### `paragraph-logic-1` — convergence 11
@@ -87,6 +92,8 @@ Open each paragraph with a topic sentence, tie every supporting sentence to it i
 
 > "All paragraphs need a topic sentence containing the main idea to be communicated within the paragraph. It makes sense in most cases for the topic sentence to be the first sentence of your paragraph."
 
+**[superseded]** Rule in force — `common.md` §단락과 문장 3: a closing sentence only when it adds needed meaning.
+
 **Sources (5):** b3-lund, b6-fess, hon-uf, tweets-01c, tweets-04
 **Scope:** Universal — applies to every section
 
@@ -94,6 +101,8 @@ Open each paragraph with a topic sentence, tie every supporting sentence to it i
 Eliminate redundancy and over-explanation; vary repeated words, but distinguish purposeful cohesive repetition from simply repeating yourself.
 
 > "Avoid redundancy, repetition and over-explanation of familiar techniques and terminology."
+
+**[superseded]** Rule in force — `common.md` §단락과 문장 6: technical terms and variable names are never varied.
 
 **Sources (5):** b3-lund, b6-fess, hengl-2002, perneger-2004, tweets-02
 **Scope:** Universal — applies to every section
@@ -151,6 +160,8 @@ Stay consistent throughout in tense, person, style, tone, terminology, and spell
 Choose person deliberately — third person for objectivity, first person for aims, methods, and forecasting structure — following your field's convention.
 
 > "In many fields, the first-person pronouns I, my and me are perfectly acceptable to use in an academic essay or research paper, especially when announcing the purpose or aims of the essay and when forecasting structure."
+
+**[superseded]** Rule in force — `common.md` §피해야 할 표현: first person carries decisions, interpretations, and arguments.
 
 **Sources (4):** b3-lund, b5-schulzrinne, b6-fess, tweets-02
 **Scope:** Universal — applies to every section
@@ -304,6 +315,8 @@ Avoid clichés and worn phrases; coin your own metaphors instead.
 
 > "Any phrases that you have heard and read too many times should be avoided, for example, needless to say, vicious circle, etc. Try to make the writing your own and come up with your own metaphors or phrases."
 
+**[superseded]** Rule in force — `common.md` §피해야 할 표현: drop clichés, but do not coin metaphors.
+
 **Sources (2):** b3-lund, b6-fess
 **Scope:** Universal — applies to every section
 
@@ -368,6 +381,8 @@ Use indentation, white space, bullets, and lists to mark emphasis and transition
 
 > "Indentation can be an effective way to emphasize a section or indicate a transition."
 
+**[superseded]** Rule in force — `common.md` §단락과 문장 11: manuscript prose is written in paragraphs, without bullets.
+
 **Sources (2):** b1-iufro, tweets-02
 **Scope:** Universal — applies to every section
 
@@ -399,6 +414,8 @@ State hypotheses realistically and precisely (not as null forms), capitalizing o
 Separate description from interpretation: report what you observed without commentary, and keep evaluative phrases such as "surprisingly" or "interestingly" out of the results — defer judgment to the discussion.
 
 > "It is also unnecessary to comment, or interpret, and phrases such as \"surprisingly...\" or \"interestingly\"... are generally deemed to be out of place in the results section."
+
+**[superseded]** Rule in force — `results.md` §해석의 배치와 범위: Results may carry interpretation needed to understand or evaluate a finding.
 
 **Sources (1):** ecarnot-2015
 **Scope:** Universal — applies to every section

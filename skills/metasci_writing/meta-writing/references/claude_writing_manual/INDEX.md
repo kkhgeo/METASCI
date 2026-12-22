@@ -50,12 +50,14 @@ different agents — do not conflate them. That folder remains the upstream sour
 
 ## Loading protocol
 
-Load **`00_universal.md` plus the one file for the section being worked on.** Nothing else.
+Load **the one file for the section being worked on.** Nothing else. General sentence and
+paragraph rules are in `../section_guides/common.md`; `00_universal.md` is their archive.
 
 | Task | Load |
 |---|---|
-| Drafting or revising a section | `00_universal.md` + that section's file |
-| Sentence/paragraph proofreading | `00_universal.md` (+ `meta-rewriting/references/principles.md` for reader-cognition theory) |
+| Drafting or revising a section | that section's file |
+| Looking up the source behind a general rule | `00_universal.md` |
+| Sentence/paragraph proofreading | `../section_guides/common.md` (+ `meta-rewriting/references/principles.md` for reader-cognition theory) |
 | Planning manuscript structure | `02_introduction.md` + the section files in play |
 | Deciding what goes where | this file's table below |
 | Preparing to submit | `09_submission.md` |
@@ -65,7 +67,7 @@ Load **`00_universal.md` plus the one file for the section being worked on.** No
 
 | File | Principles | Covers |
 |---|---:|---|
-| `00_universal.md` | 54 | Sentence and paragraph craft that applies everywhere — concision, active voice, topic sentences, transitions, register, tense |
+| `00_universal.md` | 54 | **Archive, not read for drafting.** Sentence and paragraph craft that applies everywhere — concision, active voice, topic sentences, transitions, register, tense |
 | `01_title_abstract.md` | 45 | Title, abstract, keywords |
 | `02_introduction.md` | 39 | Introduction, literature review, objectives, hypotheses |
 | `03_methods.md` | 26 | Methods — reproducibility, design, endpoints, ethics, statistics, instruments |

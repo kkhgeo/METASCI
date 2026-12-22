@@ -180,17 +180,18 @@ Read four things before drafting each section, in this order:
 |---|---|
 | `references/writing_template.md` §Loop 5 | The drafting procedure — settle the skeleton, then write prose |
 | `references/section_guides/<section>.md` | **How** to write this section — structure, transitions, worked phrasing, section rules |
-| `references/section_guides/common.md` | What applies to every section — citation density, tense, voice, reporting verbs, abbreviations, expressions to avoid |
-| `claude_writing_manual/00_universal.md` + the matching section file | **What must be in it** — required elements, anti-patterns, and the source behind each |
+| `references/section_guides/common.md` | What applies to every section — paragraph and sentence rules, citation density, tense, voice, reporting verbs, abbreviations, expressions to avoid |
+| The matching section file in `claude_writing_manual/` | **What must be in it** — required elements, anti-patterns, and the source behind each |
 
 `<section>` is `introduction`, `methods`, `results`, `discussion`, `abstract`, or `conclusion`.
 Open only the file for the section being written. When the section describes a figure or
 table, also read `section_guides/figures_tables.md`.
 
-The manual sits at `references/claude_writing_manual/`, inside this skill. Read those two
-files, not the folder. It holds 327 principles indexed by section, each carrying a verbatim source
+The manual sits at `references/claude_writing_manual/`, inside this skill. Read that one
+file, not the folder. The manual holds 327 principles indexed by section, each carrying a verbatim source
 quote, its supporting sources, and its verification status; 131 of them appear in no other
-reference here. Open `INDEX.md` when unsure which file covers a topic. When the user asks
+reference here. `00_universal.md` is an archive of the general principles and their sources;
+do not read it for drafting. Open `INDEX.md` when unsure which file covers a topic. When the user asks
 why a rule holds, or needs a source to give a supervisor or reviewer, quote the principle's
 own citation.
 
@@ -206,11 +207,6 @@ Three questions the corpus leaves open — **abstract length, title length, abst
 are settled by the target journal rather than by evidence. On reaching one, read
 `claude_writing_manual/DECISIONS.md`, put both positions to the user with their sources,
 and ask which applies. Record the answer in the draft.
-
-First person may carry decisions, interpretations, and arguments. Match claim strength
-to the particular evidence and study design; do not impose mid-range verbs on every
-claim. `claude_writing_manual/DIAGNOSTIC-MAP.md` records the historical decisions and
-the current precedence for Results interpretation.
 
 ### Core Rules
 
@@ -236,18 +232,8 @@ the current precedence for Results interpretation.
   and extensions for Discussion when separate. Do not invent a mechanism merely to
   give a derived result an interpretation.
 
-**Paragraph Writing Rules:**
-1. Topic sentence: Begin with the central claim
-2. Evidence: Cite Knowledge Sources at the density set for this section in
-   `section_guides/common.md` §인용 밀도
-3. Transitions: Connect to the previous paragraph's last idea
-4. Concluding sentence: Add an implication or transition only if it contributes needed
-   meaning; do not force a closing interpretation or repeat a completed finding
-5. Source diversity: Mix different source types when possible
-6. One idea per sentence: Split sentences that carry two independent claims
-7. Density: Every sentence must earn its place. Cut wording that adds no information
-8. Reader level: Unpack terms an `adjacent-field` reader would not know, unless
-   `Target reader: specialist` was set
+**Paragraph and sentence rules** are in `section_guides/common.md` §단락과 문장. They are
+kept only there.
 
 **Source Language Discipline** — guards against plagiarism and against distorting what a
 source said:
@@ -259,9 +245,6 @@ source said:
 - Restate at the original's scope, strength, and emphasis. A sample-level finding stays
   sample-level; a hedged finding stays hedged. This is the one place that rule lives —
   it governs Phase 3 drafting and Phase 4 Step 3 alike.
-- Choose each reporting verb to match what the cited author actually did, and a fresh verb
-  for each consecutive citation. The verb-to-action table is in
-  `section_guides/common.md` §Reporting verb 선택.
 
 **Bilingual Output:**
 - English first, followed by Korean translation
@@ -296,12 +279,8 @@ about to be deleted is wasted effort.
 
 ### Local pass (language)
 
-- [ ] Sentences carrying two claims are split (Rule 6)
-- [ ] Wording that adds no information is cut (Rule 7)
-- [ ] Reporting verbs are varied and match the cited author's stance
-- [ ] Terms unfamiliar to the `Target reader` are unpacked at first use
-- [ ] Tense and terminology are consistent across the whole section, and the English and
-      Korean versions still say the same thing
+- [ ] The draft holds up against each rule in `section_guides/common.md`
+- [ ] The English and Korean versions still say the same thing
 
 Record what changed in this pass — it feeds A) Approach Checklist.
 
@@ -431,11 +410,11 @@ the numbers themselves.
 | `scripts/derive.py` | Loop 3 §3-2 and Phase 4 Step 3b, when a CSV exists | Ratios, dilution-only predictions, step and cumulative change, first-order constants; missing values stay missing |
 | `references/parallel-processing.md` | Loop 1 counts 3+ Knowledge files, 2+ PDFs, or figures and tables both | Dispatch thresholds, subagent prompts, merge rule |
 | `references/section_guides/<section>.md` | Phase 3, 3.5 — only the section being written | **How** to write it: structure, transitions, worked phrasing, section rules. `results.md` also sets interpretation placement; `discussion.md` also covers combined Results and Discussion |
-| `references/section_guides/common.md` | Phase 3, 3.5 — every section | Citation density, tense table, voice policy, reporting verbs, abbreviations, expressions to avoid |
+| `references/section_guides/common.md` | Phase 3, 3.5 — every section | Paragraph and sentence rules, citation density, tense table, voice policy, reporting verbs, abbreviations, expressions to avoid |
 | `references/section_guides/figures_tables.md` | Phase 3 — when describing a figure or table | Figure and table reading steps, description patterns by figure type, combined interpretation |
 | `references/section_guides/web_search.md` | Loop 4 — when a web search is run | Query construction, trusted academic sources, source priority |
 | `references/citation-and-verification.md` | Phase 4 | APA 7 required fields, in-text forms per source type, Step 3 fidelity procedure, report template, post-verification correction rules |
-| `references/claude_writing_manual/` | Phase 3 — per section, `00_universal.md` + the section file | **What must be in it**: required elements, anti-patterns, and a verbatim source quote behind each. `DECISIONS.md` for the three journal-bound questions; `DIAGNOSTIC-MAP.md` when references appear to disagree |
+| `references/claude_writing_manual/` | Phase 3 — only the file for the section being written | **What must be in it**: required elements, anti-patterns, and a verbatim source quote behind each. `DECISIONS.md` for the three journal-bound questions; `DIAGNOSTIC-MAP.md` when references appear to disagree; `00_universal.md` only to look up the source behind a general rule |
 
 The section guides and the manual do not substitute for each other. Writing Methods,
 `methods.md` and `common.md` give the sentence patterns and the passive-voice policy; that the
@@ -446,5 +425,5 @@ the field, restating the abstract, chaining objectives together — are in the m
 
 ---
 
-**Version**: 1.4.1 (2026-12-22) — `section_guides.md` is split into one file per section
-under `references/section_guides/`; the guidance itself is unchanged.
+**Version**: 1.5.0 (2026-12-22) — General writing rules live once, in
+`section_guides/common.md`; `00_universal.md` is an archive and is not read for drafting.

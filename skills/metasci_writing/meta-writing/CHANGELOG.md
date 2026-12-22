@@ -1,5 +1,22 @@
 # CHANGELOG — meta-writing (metasci_writing / finalized)
 
+## 1.5.0 (2026-12-22)
+
+일반 글쓰기 원칙을 한 곳에만 두고 매번 읽는 분량을 줄였다 (사용자 결정: SKILL.md와 겹치면
+SKILL.md를 정리하고, 뻔한 원칙은 뺀다).
+
+- **`section_guides/common.md`에 §단락과 문장 신설** (11개 규칙). SKILL.md의 Paragraph
+  Writing Rules와 `00_universal.md`에서 집필에 필요한 것만 모았다. 지시어(7), 명사화(8),
+  독자에게 없는 맥락(9 뒷부분), 과잉 완화(10 뒷부분), 철자 체계(6), 짧은 문장의 연속(4)은
+  SKILL.md에 없던 내용이다.
+- **SKILL.md에서 제거:** Paragraph Writing Rules 8개, 1인칭·주장 강도 문단, 인용 동사 항목,
+  Phase 3.5 언어 점검의 중복 항목. 인용 밀도는 `common.md`, 소스 다양성은 Quality
+  Standards에 이미 있다. 인용·결측·근사값·해석 경계 규칙은 그대로 둔다.
+- **`00_universal.md`는 보관 파일로 전환.** 집필 때 읽지 않는다. 원칙 54개와 인용문·출처
+  기록은 그대로이며, 현행 규칙과 다른 6개(9·10·17·36·44·48)에 `[superseded]`를 표시했다.
+- `introduction.md`에 가설을 영가설 형태로 쓰지 않는다는 구절을 추가했다.
+- `INDEX.md`의 읽기 절차와 meta-writing-insight의 참조를 맞췄다.
+
 ## 1.4.1 (2026-12-22)
 
 - **`section_guides.md`를 섹션별 파일로 분리** (사용자 결정). 한 섹션을 쓸 때 다른 섹션의

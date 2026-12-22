@@ -1,5 +1,29 @@
 # 공통 주의사항
 
+## 단락과 문장
+
+어느 섹션을 쓰든 적용하고, 개고(Phase 3.5)에서 다시 대조한다.
+
+1. **주제문.** 단락은 중심 주장으로 시작한다. 이미 제시한 근거를 받는 해석형 주제문도 된다.
+2. **연결.** 앞 단락의 마지막 생각을 이어받는다. 연결어는 실제 논리 관계와 맞는 것을 쓴다.
+3. **닫는 문장.** 필요한 함의나 전환을 더할 때만 쓴다. 마무리 해석을 억지로 붙이거나 이미
+   끝난 결과를 되풀이하지 않는다.
+4. **한 문장에 한 주장.** 독립된 두 주장을 담은 문장은 나눈다. 다만 짧은 문장만 이어져
+   끊기지 않게, 인과나 대조로 묶인 두 절은 한 문장에 둔다.
+5. **밀도.** 모든 문장이 제 몫을 해야 한다. 정보를 더하지 않는 말은 뺀다.
+6. **용어.** 전문 용어와 변수 이름은 반복되어도 다른 말로 바꾸지 않는다. 영국식과 미국식
+   철자를 섞지 않는다.
+7. **지시어.** this, it, these가 무엇을 가리키는지 드러낸다. "This suggests"보다
+   "This decrease suggests"처럼 명사를 붙인다.
+8. **동사.** 행위는 명사가 아니라 동사로 쓰고, 주어 가까이에 둔다. 명사를 셋 넘게 잇지 않는다.
+   - 나쁨: "An investigation of the variation in X was performed."
+   - 좋음: "We investigated how X varied."
+9. **독자.** `Target reader`가 `specialist`가 아니면 인접 분야 독자가 모를 용어를 처음 나올 때
+   풀어 쓴다. 파일명, 제공받은 자료, 대화 내용을 독자도 아는 것처럼 쓰지 않는다.
+10. **주장 강도.** 근거와 연구 설계에 맞춘다. 모든 주장에 중간 강도의 동사를 일괄 적용하지
+    않으며, 근거가 충분한 결론을 지나치게 약하게 쓰지도 않는다.
+11. **형식.** 본문은 단락으로 쓴다. 글머리표나 목록으로 나열하지 않는다.
+
 ## 인용 밀도 (Knowledge Sources 기준)
 
 **단락당 인용 개수는 여기서만 정한다.** SKILL.md의 `min_citations`는 섹션 전체의
@@ -58,9 +82,9 @@
 
 ## 피해야 할 표현
 
-- "I think", "We believe" → "This suggests", "The data indicate"
+- "I think", "We believe" → "This pattern suggests", "The data indicate"
   **1인칭 자체를 피하라는 뜻이 아니다.** 걸러내는 것은 근거 대신 내놓는 자기 확신
-  진술("I think")이다. 무엇을 했고 왜 그렇게 결정했는지는 1인칭으로 쓴다
+  진술("I think")이다. 결정, 해석, 논증은 1인칭으로 쓴다
   ("We selected X because…", "We interpret this as…"). 1인칭을 전면 회피하면
   Sword가 말한 "zombie prose"가 된다 —
   `../claude_writing_manual/DIAGNOSTIC-MAP.md` §D2 참조.
@@ -69,5 +93,6 @@
 - 비학술적 표현 → 학술적 용어로 대체
 - 똑똑해 보이려는 거창한 어휘 → 평이하고 정확한 단어
 - 뭉뚱그린 일반화("many studies", "it is well known") → 구체적 대상 + 인용
+- 상투어("needless to say", "vicious circle") → 뺀다. 대신할 비유를 새로 만들지 않는다
 - 불필요한 jargon → 필요한 경우가 아니면 평이한 표현
   (단 "has been widely studied", "remains to be determined" 같은 학술 정형구는 허용)
